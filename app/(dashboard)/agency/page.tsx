@@ -68,7 +68,6 @@ export default function AgencyPage() {
     if (activeTab === 'leads') {
       fetchLeads();
       fetchCities();
-      fetchTeam();
     } else if (activeTab === 'bookings') fetchBookings();
     else fetchOrders();
   }, [activeTab]);
@@ -537,20 +536,13 @@ export default function AgencyPage() {
       {/* Members */}
       {activeTab === 'leads' && (
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => { setShowTeamModal(true); fetchTeam(); }}
-            className="inline-flex items-center px-3 py-1.5 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
-          >
-            <PlusIcon className="-ml-0.5 mr-1.5 h-4 w-4" />
-            Mitarbeiter
-          </button>
-          {teamMembers.map((member) => {
-            const count = leads.filter((l) => l.user_email === member.email).length;
-            const isActive = selectedMember === member.email;
+          {Array.from(new Set(leads.map((l) => l.user_email).filter((e): e is string => Boolean(e)))).map((email) => {
+            const count = leads.filter((l) => l.user_email === email).length;
+            const isActive = selectedMember === email;
             return (
               <button
-                key={member.id}
-                onClick={() => setSelectedMember(isActive ? null : member.email)}
+                key={email}
+                onClick={() => setSelectedMember(isActive ? null : email)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                   isActive
                     ? 'bg-purple-900/30 text-purple-400 border-purple-800'
@@ -558,7 +550,7 @@ export default function AgencyPage() {
                 }`}
               >
                 <UserGroupIcon className="h-3.5 w-3.5" />
-                {member.name}
+                {email}
                 <span className={isActive ? 'text-purple-300' : 'text-gray-500'}>({count})</span>
               </button>
             );
