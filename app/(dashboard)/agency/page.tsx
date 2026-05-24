@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { createClient } from '@/lib/supabase/client';
-import { AgencyLead, AGENCY_STATUS_OPTIONS, EmailTeamMember, Order, ORDER_STATUS_OPTIONS } from '@/types';
+import { AgencyLead, AGENCY_STATUS_OPTIONS, EmailTeamMember, Order, ORDER_STATUS_OPTIONS, OutreachCity } from '@/types';
 import { Booking, BOOKING_STATUS_LABELS, BOOKING_STATUS_COLORS } from '@/types/bookings';
 import {
   PlusIcon,
@@ -21,6 +21,7 @@ import {
   DocumentTextIcon,
   CurrencyDollarIcon,
   DocumentCheckIcon,
+  MapPinIcon,
 } from '@heroicons/react/24/outline';
 
 const STATUS_COLORS: Record<string, string> = {
@@ -55,11 +56,44 @@ export default function AgencyPage() {
   const [newMemberEmail, setNewMemberEmail] = useState('');
   const [newMemberRole, setNewMemberRole] = useState('Artist Management');
 
+  // City state
+  const [cities, setCities] = useState<OutreachCity[]>([]);
+  const [selectedCity, setSelectedCity] = useState<string | null>(null);
+  const [showCityModal, setShowCityModal] = useState(false);
+  const [newCityName, setNewCityName] = useState('');
+  const [cityLoading, setCityLoading] = useState(false);
+
   useEffect(() => {
-    if (activeTab === 'leads') fetchLeads();
-    else if (activeTab === 'bookings') fetchBookings();
+    if (activeTab === 'leads') {
+      fetchLeads();
+      fetchCities();
+    } else if (activeTab === 'bookings') fetchBookings();
     else fetchOrders();
   }, [activeTab]);
+
+  useEffect(() => {
+    const channel = supabase
+      .channel('outreach_cities_changes')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'outreach_cities' },
+        (payload) => {
+          if (payload.eventType === 'INSERT') {
+            setCities((prev) => [...prev, payload.new as OutreachCity].sort((a, b) => a.name.localeCompare(b.name)));
+          } else if (payload.eventType === 'DELETE') {
+            setCities((prev) => prev.filter((c) => c.id !== payload.old.id));
+            if (selectedCity === (payload.old as OutreachCity).name) {
+              setSelectedCity(null);
+            }
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [supabase, selectedCity]);
 
   const fetchLeads = async () => {
     setLoading(true);
@@ -121,6 +155,61 @@ export default function AgencyPage() {
       toast.error('Failed to load orders');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchCities = async () => {
+    try {
+      const { data, error } = await (supabase.from('outreach_cities') as any)
+        .select('*')
+        .order('name', { ascending: true });
+
+      if (error) throw error;
+      setCities(data || []);
+    } catch (error) {
+      console.error('Error fetching cities:', error);
+      toast.error('Failed to load cities');
+    }
+  };
+
+  const handleAddCity = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCityName.trim()) return;
+    const normalized = newCityName.trim();
+    if (cities.some((c) => c.name.toLowerCase() === normalized.toLowerCase())) {
+      toast.error('City already exists');
+      return;
+    }
+    setCityLoading(true);
+    try {
+      const { data, error } = await (supabase.from('outreach_cities') as any)
+        .insert({ name: normalized })
+        .select()
+        .single();
+
+      if (error) throw error;
+      setCities((prev) => [...prev, data].sort((a, b) => a.name.localeCompare(b.name)));
+      setNewCityName('');
+      setShowCityModal(false);
+      toast.success('City added');
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to add city');
+    } finally {
+      setCityLoading(false);
+    }
+  };
+
+  const handleDeleteCity = async (id: string) => {
+    if (!confirm('Remove this city?')) return;
+    try {
+      const city = cities.find((c) => c.id === id);
+      const { error } = await (supabase.from('outreach_cities') as any).delete().eq('id', id);
+      if (error) throw error;
+      setCities((prev) => prev.filter((c) => c.id !== id));
+      if (city && selectedCity === city.name) setSelectedCity(null);
+      toast.success('City removed');
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to remove city');
     }
   };
 
@@ -258,12 +347,14 @@ export default function AgencyPage() {
     return ORDER_STATUS_COLORS[status] || STATUS_COLORS.blue;
   };
 
-  const filteredLeads = leads.filter(
-    (lead) =>
+  const filteredLeads = leads.filter((lead) => {
+    const matchesSearch =
       lead.company_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       lead.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      lead.contact_person?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+      lead.contact_person?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCity = !selectedCity || lead.city === selectedCity;
+    return matchesSearch && matchesCity;
+  });
 
   const filteredBookings = bookings.filter(
     (b) =>
@@ -398,6 +489,47 @@ export default function AgencyPage() {
           onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
+
+      {/* Cities */}
+      {activeTab === 'leads' && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setShowCityModal(true)}
+            className="inline-flex items-center px-3 py-1.5 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+          >
+            <PlusIcon className="-ml-0.5 mr-1.5 h-4 w-4" />
+            Stadt
+          </button>
+          {cities.map((city) => {
+            const count = leads.filter((l) => l.city === city.name).length;
+            const isActive = selectedCity === city.name;
+            return (
+              <button
+                key={city.id}
+                onClick={() => setSelectedCity(isActive ? null : city.name)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                  isActive
+                    ? 'bg-blue-900/30 text-blue-400 border-blue-800'
+                    : 'bg-[#1a1a1a] text-gray-400 border-white/10 hover:border-white/30'
+                }`}
+              >
+                <MapPinIcon className="h-3.5 w-3.5" />
+                {city.name}
+                <span className={isActive ? 'text-blue-300' : 'text-gray-500'}>({count})</span>
+                <span
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeleteCity(city.id);
+                  }}
+                  className="ml-0.5 text-gray-500 hover:text-red-400 cursor-pointer"
+                >
+                  <XMarkIcon className="h-3 w-3" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Leads Tab */}
       {activeTab === 'leads' && (
@@ -707,6 +839,64 @@ export default function AgencyPage() {
                           <TrashIcon className="h-4 w-4" />
                         </button>
                       </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* City Modal */}
+      {showCityModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+          <div className="w-full max-w-md rounded-xl bg-[#1a1a1a] border border-white/10 overflow-hidden">
+            <div className="flex items-center justify-between p-5 border-b border-white/10">
+              <h3 className="text-lg font-bold text-white uppercase tracking-tight">Stadt hinzufügen</h3>
+              <button onClick={() => setShowCityModal(false)} className="text-gray-400 hover:text-white">
+                <XMarkIcon className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <form onSubmit={handleAddCity} className="space-y-3">
+                <input
+                  type="text"
+                  placeholder="Stadtname"
+                  value={newCityName}
+                  onChange={(e) => setNewCityName(e.target.value)}
+                  required
+                  className="input text-sm w-full"
+                />
+                <button
+                  type="submit"
+                  disabled={cityLoading}
+                  className="w-full rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                >
+                  {cityLoading ? 'Speichern...' : 'Hinzufügen'}
+                </button>
+              </form>
+
+              <div>
+                <p className="text-sm font-medium text-gray-300 mb-2">Eingetragene Städte ({cities.length})</p>
+                {cities.length === 0 ? (
+                  <p className="text-sm text-gray-500 text-center py-4">Noch keine Städte eingetragen.</p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {cities.map((city) => (
+                      <span
+                        key={city.id}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#0a0a0a] text-gray-400 border border-white/5"
+                      >
+                        {city.name}
+                        <button
+                          onClick={() => handleDeleteCity(city.id)}
+                          className="text-gray-500 hover:text-red-400 transition-colors"
+                        >
+                          <XMarkIcon className="h-3 w-3" />
+                        </button>
+                      </span>
                     ))}
                   </div>
                 )}

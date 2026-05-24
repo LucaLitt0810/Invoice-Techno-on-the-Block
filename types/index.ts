@@ -409,6 +409,13 @@ export type AgencyLead = {
   customer?: Customer;
 };
 
+export type OutreachCity = {
+  id: string;
+  name: string;
+  created_by: string | null;
+  created_at: string;
+};
+
 // ============================================================
 // DJ-Rider / Advancing-System Types
 // ============================================================
