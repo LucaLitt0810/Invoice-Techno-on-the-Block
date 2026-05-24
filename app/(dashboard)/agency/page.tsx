@@ -62,11 +62,13 @@ export default function AgencyPage() {
   const [showCityModal, setShowCityModal] = useState(false);
   const [newCityName, setNewCityName] = useState('');
   const [cityLoading, setCityLoading] = useState(false);
+  const [selectedMember, setSelectedMember] = useState<string | null>(null);
 
   useEffect(() => {
     if (activeTab === 'leads') {
       fetchLeads();
       fetchCities();
+      fetchTeam();
     } else if (activeTab === 'bookings') fetchBookings();
     else fetchOrders();
   }, [activeTab]);
@@ -353,7 +355,8 @@ export default function AgencyPage() {
       lead.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
       lead.contact_person?.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCity = !selectedCity || lead.city === selectedCity;
-    return matchesSearch && matchesCity;
+    const matchesMember = !selectedMember || lead.user_email === selectedMember;
+    return matchesSearch && matchesCity && matchesMember;
   });
 
   const filteredBookings = bookings.filter(
@@ -525,6 +528,38 @@ export default function AgencyPage() {
                 >
                   <XMarkIcon className="h-3 w-3" />
                 </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Members */}
+      {activeTab === 'leads' && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => { setShowTeamModal(true); fetchTeam(); }}
+            className="inline-flex items-center px-3 py-1.5 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+          >
+            <PlusIcon className="-ml-0.5 mr-1.5 h-4 w-4" />
+            Mitarbeiter
+          </button>
+          {teamMembers.map((member) => {
+            const count = leads.filter((l) => l.user_email === member.email).length;
+            const isActive = selectedMember === member.email;
+            return (
+              <button
+                key={member.id}
+                onClick={() => setSelectedMember(isActive ? null : member.email)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                  isActive
+                    ? 'bg-purple-900/30 text-purple-400 border-purple-800'
+                    : 'bg-[#1a1a1a] text-gray-400 border-white/10 hover:border-white/30'
+                }`}
+              >
+                <UserGroupIcon className="h-3.5 w-3.5" />
+                {member.name}
+                <span className={isActive ? 'text-purple-300' : 'text-gray-500'}>({count})</span>
               </button>
             );
           })}
