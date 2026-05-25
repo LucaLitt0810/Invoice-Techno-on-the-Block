@@ -77,11 +77,37 @@ export default function PersonalPage() {
     if (!confirm(`Delete department "${name}"?`)) return;
 
     try {
+      // Unassign employees from this department first (FK constraint)
+      const { error: empError } = await (supabase.from('employees') as any)
+        .update({ department_id: null })
+        .eq('department_id', id);
+      if (empError) throw empError;
+
+      // Remove from secondary departments array for all employees
+      const { data: allEmps, error: fetchError } = await supabase.from('employees').select('id, secondary_department_ids');
+      if (fetchError) throw fetchError;
+
+      const affected = (allEmps || []).filter((e: any) => (e.secondary_department_ids || []).includes(id));
+      for (const e of affected) {
+        const newSec = (e.secondary_department_ids || []).filter((sid: string) => sid !== id);
+        const { error: secError } = await (supabase.from('employees') as any)
+          .update({ secondary_department_ids: newSec })
+          .eq('id', e.id);
+        if (secError) throw secError;
+      }
+
+      // Now delete the department
       const { error } = await (supabase.from('departments') as any).delete().eq('id', id);
       if (error) throw error;
 
       setDepartments((prev) => prev.filter((d) => d.id !== id));
-      setEmployees((prev) => prev.map((e) => (e.department_id === id ? { ...e, department_id: null, department: undefined } : e)));
+      setEmployees((prev) =>
+        prev.map((e) =>
+          e.department_id === id || (e.secondary_department_ids || []).includes(id)
+            ? { ...e, department_id: e.department_id === id ? null : e.department_id, secondary_department_ids: (e.secondary_department_ids || []).filter((sid) => sid !== id), department: e.department_id === id ? undefined : e.department }
+            : e
+        )
+      );
       if (activeDept === id) setActiveDept('all');
       toast.success('Department deleted');
     } catch (error) {
