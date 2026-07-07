@@ -285,6 +285,53 @@ export type EmployeeEntry = {
   user?: { email: string };
 };
 
+export type ApplicantStatus = 'new' | 'screening' | 'interview' | 'offer' | 'hired' | 'rejected';
+
+export const APPLICANT_STATUS_OPTIONS = [
+  { value: 'new' as ApplicantStatus, label: 'Neu', color: 'blue' },
+  { value: 'screening' as ApplicantStatus, label: 'In Sichtung', color: 'yellow' },
+  { value: 'interview' as ApplicantStatus, label: 'Interview', color: 'purple' },
+  { value: 'offer' as ApplicantStatus, label: 'Angebot', color: 'orange' },
+  { value: 'hired' as ApplicantStatus, label: 'Eingestellt', color: 'green' },
+  { value: 'rejected' as ApplicantStatus, label: 'Abgelehnt', color: 'red' },
+];
+
+export type Applicant = {
+  id: string;
+  status: ApplicantStatus;
+  desired_department_id: string | null;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string | null;
+  street: string;
+  postal_code: string;
+  city: string;
+  country: string;
+  entry_date: string;
+  nda_link: string | null;
+  nda_pdf: string | null;
+  job_desc_link: string | null;
+  job_desc_pdf: string | null;
+  data_storage_link: string | null;
+  data_storage_pdf: string | null;
+  bank_name: string | null;
+  iban: string | null;
+  bic: string | null;
+  signature_verein: string | null;
+  signature_vertragsnehmer: string | null;
+  signature_ort: string | null;
+  signature_datum: string | null;
+  consent_signature_verein: string | null;
+  consent_signature_vertragsnehmer: string | null;
+  consent_signature_ort: string | null;
+  consent_signature_datum: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  desired_department?: Department;
+};
+
 export type Material = {
   id: string;
   name: string;

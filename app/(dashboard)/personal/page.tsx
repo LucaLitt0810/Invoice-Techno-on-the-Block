@@ -5,7 +5,7 @@ import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { createClient } from '@/lib/supabase/client';
 import { Employee, Department } from '@/types';
-import { PlusIcon, MagnifyingGlassIcon, TrashIcon, FolderIcon, EnvelopeIcon, PhoneIcon, MapPinIcon, CalendarIcon, ArrowRightIcon, CloudArrowUpIcon, XMarkIcon, ClipboardDocumentListIcon, WrenchScrewdriverIcon, DocumentArrowDownIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, MagnifyingGlassIcon, TrashIcon, FolderIcon, EnvelopeIcon, PhoneIcon, MapPinIcon, CalendarIcon, ArrowRightIcon, CloudArrowUpIcon, XMarkIcon, ClipboardDocumentListIcon, WrenchScrewdriverIcon, DocumentArrowDownIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 
 export default function PersonalPage() {
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -74,7 +74,7 @@ export default function PersonalPage() {
   };
 
   const handleDeleteDepartment = async (id: string, name: string) => {
-    if (!confirm(`Delete department "${name}"?`)) return;
+    if (!confirm(`Abteilung "${name}" löschen?\n\nDie zugehörigen Mitarbeiter werden aus dieser Abteilung entfernt, aber nicht gelöscht.`)) return;
 
     try {
       // Unassign employees from this department first (FK constraint)
@@ -346,6 +346,13 @@ export default function PersonalPage() {
             <CloudArrowUpIcon className="-ml-1 mr-2 h-5 w-5" />
             Import CSV
           </button>
+          <Link
+            href="/personal/applications"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+          >
+            <DocumentTextIcon className="-ml-1 mr-2 h-5 w-5" />
+            Bewerbungen
+          </Link>
           <Link
             href="/personal/new"
             className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
