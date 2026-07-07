@@ -28,6 +28,7 @@ export default function EditApplicantPage() {
     postal_code: '',
     city: '',
     country: 'DE',
+    birth_date: '',
     entry_date: '',
     nda_link: '',
     job_desc_link: '',
@@ -36,6 +37,12 @@ export default function EditApplicantPage() {
     iban: '',
     bic: '',
     notes: '',
+    hobbies: '',
+    drugs: '',
+    rave_change: '',
+    motivation: '',
+    availability: '',
+    other_info: '',
   });
 
   useEffect(() => {
@@ -70,6 +77,7 @@ export default function EditApplicantPage() {
         postal_code: app.postal_code,
         city: app.city,
         country: app.country || 'DE',
+        birth_date: app.birth_date || '',
         entry_date: app.entry_date,
         nda_link: app.nda_link || '',
         job_desc_link: app.job_desc_link || '',
@@ -78,6 +86,12 @@ export default function EditApplicantPage() {
         iban: app.iban || '',
         bic: app.bic || '',
         notes: app.notes || '',
+        hobbies: app.hobbies || '',
+        drugs: app.drugs || '',
+        rave_change: app.rave_change || '',
+        motivation: app.motivation || '',
+        availability: app.availability || '',
+        other_info: app.other_info || '',
       });
     } catch (error) {
       console.error('Error fetching applicant:', error);
@@ -107,6 +121,13 @@ export default function EditApplicantPage() {
         iban: formData.iban || null,
         bic: formData.bic || null,
         notes: formData.notes || null,
+        birth_date: formData.birth_date || null,
+        hobbies: formData.hobbies || null,
+        drugs: formData.drugs || null,
+        rave_change: formData.rave_change || null,
+        motivation: formData.motivation || null,
+        availability: formData.availability || null,
+        other_info: formData.other_info || null,
       };
 
       const { error } = await (supabase.from('applicants') as any).update(updateData).eq('id', params.id);
@@ -184,6 +205,10 @@ export default function EditApplicantPage() {
                   ))}
                 </select>
               </div>
+              <div>
+                <label className="label">Geburtsdatum</label>
+                <input type="date" className="input" value={formData.birth_date} onChange={(e) => handleChange('birth_date', e.target.value)} />
+              </div>
             </div>
           </div>
 
@@ -245,6 +270,36 @@ export default function EditApplicantPage() {
               <div>
                 <label className="label">BIC</label>
                 <input type="text" className="input" value={formData.bic} onChange={(e) => handleChange('bic', e.target.value)} />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-6 pt-6 border-t border-dark-500">
+            <h3 className="text-lg font-medium text-white">Sonstige Daten</h3>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label className="label">Hobbies</label>
+                <textarea className="input min-h-[80px]" value={formData.hobbies} onChange={(e) => handleChange('hobbies', e.target.value)} />
+              </div>
+              <div>
+                <label className="label">Drogen</label>
+                <textarea className="input min-h-[80px]" value={formData.drugs} onChange={(e) => handleChange('drugs', e.target.value)} />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="label">Was würdest du in der aktuellen Rave-Szene ändern?</label>
+                <textarea className="input min-h-[80px]" value={formData.rave_change} onChange={(e) => handleChange('rave_change', e.target.value)} />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="label">Motivation</label>
+                <textarea className="input min-h-[80px]" value={formData.motivation} onChange={(e) => handleChange('motivation', e.target.value)} />
+              </div>
+              <div>
+                <label className="label">Verfügbarkeiten</label>
+                <textarea className="input min-h-[80px]" value={formData.availability} onChange={(e) => handleChange('availability', e.target.value)} />
+              </div>
+              <div>
+                <label className="label">Sonstige Infos</label>
+                <textarea className="input min-h-[80px]" value={formData.other_info} onChange={(e) => handleChange('other_info', e.target.value)} />
               </div>
             </div>
           </div>

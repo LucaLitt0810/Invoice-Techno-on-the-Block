@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '../AuthContext';
 import { DashboardStats, Invoice } from '@/types';
 import { Booking, DJUnavailability, BOOKING_STATUS_COLORS, BOOKING_STATUS_LABELS } from '@/types/bookings';
 import { formatCurrency, formatDate, isOverdue, formatDateTime } from '@/lib/utils/helpers';
@@ -41,7 +42,7 @@ interface DJStats {
 }
 
 export default function DashboardPage() {
-  const [userRole, setUserRole] = useState<string>('user');
+  const { user, role: userRole } = useAuth();
   const [currentDJId, setCurrentDJId] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const supabase = createClient();
@@ -58,32 +59,28 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const init = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        const role = user.user_metadata?.role || 'user';
-        setUserRole(role);
-        
-        if (role === 'dj') {
-          // Fetch DJ ID
-          const { data: djData } = await supabase
-            .from('djs')
-            .select('id')
-            .eq('user_id', user.id)
-            .single();
-          
-          if (djData) {
-            setCurrentDJId(djData.id);
-            await fetchDJDashboard(djData.id);
-            await fetchDJInvoices(djData.id);
-          }
-        } else {
-          await fetchInvoiceDashboard();
+      if (!user) return;
+
+      if (userRole === 'dj') {
+        // Fetch DJ ID
+        const { data: djData } = await supabase
+          .from('djs')
+          .select('id')
+          .eq('user_id', user.id)
+          .single();
+
+        if (djData) {
+          setCurrentDJId(djData.id);
+          await fetchDJDashboard(djData.id);
+          await fetchDJInvoices(djData.id);
         }
+      } else {
+        await fetchInvoiceDashboard();
       }
       setLoading(false);
     };
     init();
-  }, []);
+  }, [user, userRole]);
 
   const fetchDJDashboard = async (djId: string) => {
     try {

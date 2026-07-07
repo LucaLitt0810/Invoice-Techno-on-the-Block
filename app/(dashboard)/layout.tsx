@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
+import { AuthProvider, useAuth } from './AuthContext';
 import { createClient } from '@/lib/supabase/client';
 import { useCompany } from '@/hooks/useCompany';
 import { Company } from '@/types';
@@ -63,44 +64,25 @@ const getNavigation = (role: string | undefined) => {
   ];
 };
 
-export default function DashboardLayout({
+function DashboardLayoutInner({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [user, setUser] = useState<any>(null);
-  const [userRole, setUserRole] = useState<string>('user');
-  const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [companyDropdownOpen, setCompanyDropdownOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const supabase = createClient();
+  const { user, role: userRole, loading: authLoading } = useAuth();
   const { companies, selectedCompany, loading: companyLoading, selectCompany } = useCompany();
 
   useEffect(() => {
-    const getUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        router.push('/login');
-        return;
-      }
-      setUser(user);
-      setUserRole(user.user_metadata?.role || 'user');
-      setLoading(false);
-    };
-
-    getUser();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!session) {
-        router.push('/login');
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
+    if (!authLoading && !user) {
+      router.push('/login');
+    }
+  }, [authLoading, user, router]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -114,7 +96,7 @@ export default function DashboardLayout({
     toast.success(`Switched to ${company.name}`);
   };
 
-  if (loading || companyLoading) {
+  if (authLoading || companyLoading) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
@@ -297,5 +279,13 @@ export default function DashboardLayout({
         </main>
       </div>
     </div>
+  );
+}
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <AuthProvider>
+      <DashboardLayoutInner>{children}</DashboardLayoutInner>
+    </AuthProvider>
   );
 }

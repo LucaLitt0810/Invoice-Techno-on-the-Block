@@ -308,6 +308,7 @@ export type Applicant = {
   postal_code: string;
   city: string;
   country: string;
+  birth_date: string | null;
   entry_date: string;
   nda_link: string | null;
   nda_pdf: string | null;
@@ -327,6 +328,12 @@ export type Applicant = {
   consent_signature_ort: string | null;
   consent_signature_datum: string | null;
   notes: string | null;
+  hobbies: string | null;
+  drugs: string | null;
+  rave_change: string | null;
+  motivation: string | null;
+  availability: string | null;
+  other_info: string | null;
   created_at: string;
   updated_at: string;
   desired_department?: Department;

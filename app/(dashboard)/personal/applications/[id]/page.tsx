@@ -286,6 +286,7 @@ export default function ApplicantDetailPage() {
                   <div><dt className="text-xs text-gray-500 uppercase">Telefon</dt><dd className="text-white">{applicant.phone || '-'}</dd></div>
                   <div><dt className="text-xs text-gray-500 uppercase">Adresse</dt><dd className="text-white">{applicant.street}, {applicant.postal_code} {applicant.city}, {applicant.country}</dd></div>
                   <div><dt className="text-xs text-gray-500 uppercase">Eintrittsdatum / Verfügbar ab</dt><dd className="text-white">{new Date(applicant.entry_date).toLocaleDateString('de-DE')}</dd></div>
+                  <div><dt className="text-xs text-gray-500 uppercase">Geburtsdatum</dt><dd className="text-white">{applicant.birth_date ? new Date(applicant.birth_date).toLocaleDateString('de-DE') : '-'}</dd></div>
                 </dl>
               </div>
             </div>
@@ -324,6 +325,22 @@ export default function ApplicantDetailPage() {
               </div>
             </div>
           </div>
+
+          {(applicant.hobbies || applicant.drugs || applicant.rave_change || applicant.motivation || applicant.availability || applicant.other_info) && (
+            <div className="card bg-dark-800">
+              <div className="card-body space-y-4">
+                <h3 className="text-lg font-medium text-white">Sonstige Daten</h3>
+                <dl className="space-y-3">
+                  {applicant.hobbies && <div><dt className="text-xs text-gray-500 uppercase">Hobbies</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.hobbies}</dd></div>}
+                  {applicant.drugs && <div><dt className="text-xs text-gray-500 uppercase">Drogen</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.drugs}</dd></div>}
+                  {applicant.rave_change && <div><dt className="text-xs text-gray-500 uppercase">Was würdest du in der aktuellen Rave-Szene ändern?</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.rave_change}</dd></div>}
+                  {applicant.motivation && <div><dt className="text-xs text-gray-500 uppercase">Motivation</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.motivation}</dd></div>}
+                  {applicant.availability && <div><dt className="text-xs text-gray-500 uppercase">Verfügbarkeiten</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.availability}</dd></div>}
+                  {applicant.other_info && <div><dt className="text-xs text-gray-500 uppercase">Sonstige Infos</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.other_info}</dd></div>}
+                </dl>
+              </div>
+            </div>
+          )}
 
           {applicant.notes && (
             <div className="card bg-dark-800">
