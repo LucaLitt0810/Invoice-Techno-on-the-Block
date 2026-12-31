@@ -66,6 +66,24 @@ export function isValidIban(iban: string): boolean {
   return validateIban(iban).valid;
 }
 
+export function validateQrBillIban(iban: string): IbanValidationResult {
+  const cleaned = normalizeIban(iban);
+  const standard = validateIban(cleaned);
+  if (!standard.valid) {
+    return { valid: false, error: `IBAN ungültig: ${standard.error}` };
+  }
+
+  if (!/^(CH|LI)/.test(cleaned) || cleaned.length !== 21) {
+    return { valid: false, error: 'IBAN für den QR-Zahlteil muss eine Schweizer oder Liechtensteiner IBAN sein.' };
+  }
+
+  return { valid: true };
+}
+
+export function isValidQrBillIban(iban: string): boolean {
+  return validateQrBillIban(iban).valid;
+}
+
 /**
  * Validate a Swiss QR-IBAN.
  * A QR-IBAN must be a valid Swiss/Liechtenstein IBAN with the

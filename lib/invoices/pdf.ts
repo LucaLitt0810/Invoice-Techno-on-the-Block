@@ -1,5 +1,6 @@
 import { PDFDocument, PDFPage, PDFFont, StandardFonts, rgb } from 'pdf-lib';
 import { drawSwissQrBillOnPage, isQrIban } from './swiss-qr-bill';
+import { isValidQrBillIban } from '../iban';
 
 export async function generateInvoicePdf(invoice: any): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
@@ -203,7 +204,7 @@ export async function generateInvoicePdf(invoice: any): Promise<Uint8Array> {
   const page2 = pdfDoc.addPage([595.28, 841.89]);
   const qrIban = invoice.company?.qr_iban;
 
-  if (qrIban && isQrIban(qrIban)) {
+  if (qrIban && isValidQrBillIban(qrIban)) {
     await drawQrPaymentPage(page2, pdfDoc, invoice, font, fontBold, currency);
   } else {
     drawLegacyPaymentPage(page2, invoice, font, fontBold, currency, formatNumber);
@@ -273,7 +274,7 @@ async function drawQrPaymentPage(
       amount: invoice.total,
       currency,
       iban: company.qr_iban,
-      isQrIban: true,
+      isQrIban: isQrIban(company.qr_iban),
       reference: invoice.invoice_number,
       additionalInformation: `Rechnung ${invoice.invoice_number}`,
     });
