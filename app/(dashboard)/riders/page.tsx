@@ -208,12 +208,12 @@ export default function RidersPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white uppercase tracking-tight">DJ Riders</h1>
-          <p className="text-sm text-gray-500 mt-1">All advancing riders</p>
+          <h1 className="page-title text-3xl">DJ Riders</h1>
+          <p className="text-sm text-muted-foreground mt-1">All advancing riders</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-500 transition-colors"
+          className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
         >
           <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
           New Rider
@@ -221,12 +221,12 @@ export default function RidersPage() {
       </div>
 
       {riders.length === 0 ? (
-        <div className="text-center py-16 bg-dark-800 border border-dark-500 rounded-xl">
-          <ClipboardDocumentListIcon className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-          <p className="text-gray-400">No riders yet.</p>
+        <div className="text-center py-16 bg-card border border-border/30 rounded-xl">
+          <ClipboardDocumentListIcon className="h-12 w-12 text-muted-foreground/60 mx-auto mb-4" />
+          <p className="text-muted-foreground">No riders yet.</p>
           <button
             onClick={() => setShowModal(true)}
-            className="text-blue-400 hover:text-blue-300 text-sm mt-2"
+            className="text-primary hover:text-accent text-sm mt-2"
           >
             Create your first rider
           </button>
@@ -241,15 +241,15 @@ export default function RidersPage() {
             return (
               <div
                 key={rider.id}
-                className="bg-dark-800 border border-dark-500 rounded-xl p-5 hover:border-teal-500/50 transition-colors"
+                className="bg-card border border-border/30 rounded-xl p-5 hover:border-primary/30 transition-colors"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-lg font-semibold text-white truncate">
+                  <h3 className="text-lg font-semibold text-foreground truncate">
                     {rider.order?.title || 'Untitled Rider'}
                   </h3>
                   <Link
                     href={`/agency/orders/${rider.order_id}/rider`}
-                    className="text-gray-500 hover:text-teal-400 transition-colors shrink-0 ml-2"
+                    className="text-muted-foreground hover:text-emerald-400 transition-colors shrink-0 ml-2"
                   >
                     <ArrowTopRightOnSquareIcon className="h-5 w-5" />
                   </Link>
@@ -257,18 +257,18 @@ export default function RidersPage() {
 
                 <div className="space-y-2 text-sm">
                   {rider.order?.customer && (
-                    <div className="flex items-center gap-2 text-gray-400">
+                    <div className="flex items-center gap-2 text-muted-foreground">
                       <BuildingOfficeIcon className="h-4 w-4 shrink-0" />
                       <span className="truncate">{rider.order.customer.company_name}</span>
                     </div>
                   )}
                   {rider.order?.dj && (
-                    <div className="flex items-center gap-2 text-gray-400">
+                    <div className="flex items-center gap-2 text-muted-foreground">
                       <MusicalNoteIcon className="h-4 w-4 shrink-0" />
                       <span className="truncate">{rider.order.dj.name}</span>
                     </div>
                   )}
-                  <div className="flex items-center gap-2 text-gray-500">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <UserIcon className="h-4 w-4 shrink-0" />
                     <span>{new Date(rider.created_at).toLocaleDateString('de-DE')}</span>
                   </div>
@@ -277,23 +277,23 @@ export default function RidersPage() {
                 {/* Progress bars */}
                 <div className="mt-4 space-y-2">
                   <div>
-                    <div className="flex justify-between text-xs text-gray-500 mb-1">
+                    <div className="flex justify-between text-xs text-muted-foreground mb-1">
                       <span>Progress</span>
                       <span>{progress}%</span>
                     </div>
-                    <div className="h-1.5 bg-dark-900 rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-background rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-blue-600 rounded-full transition-all"
+                        className="h-full bg-primary rounded-full transition-all"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
                   </div>
                   <div>
-                    <div className="flex justify-between text-xs text-gray-500 mb-1">
+                    <div className="flex justify-between text-xs text-muted-foreground mb-1">
                       <span>Confirmed</span>
                       <span>{confirmed}%</span>
                     </div>
-                    <div className="h-1.5 bg-dark-900 rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-background rounded-full overflow-hidden">
                       <div
                         className="h-full bg-green-600 rounded-full transition-all"
                         style={{ width: `${confirmed}%` }}
@@ -302,26 +302,26 @@ export default function RidersPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-dark-500 flex justify-between items-center">
+                <div className="mt-4 pt-4 border-t border-border/30 flex justify-between items-center">
                   <div className="flex items-center gap-2">
                     <span
                       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
                         rider.status === 'active'
                           ? 'bg-green-900/30 text-green-400 border-green-800'
-                          : 'bg-gray-900/30 text-gray-400 border-gray-800'
+                          : 'bg-gray-900/30 text-muted-foreground border-gray-800'
                       }`}
                     >
                       {rider.status}
                     </span>
                     {stat && stat.customers > 0 && (
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted-foreground">
                         {stat.customers} customer{stat.customers > 1 ? 's' : ''}
                       </span>
                     )}
                   </div>
                   <Link
                     href={`/agency/orders/${rider.order_id}/rider`}
-                    className="text-sm text-blue-400 hover:text-blue-300"
+                    className="text-sm text-primary hover:text-accent"
                   >
                     Open →
                   </Link>
@@ -335,16 +335,16 @@ export default function RidersPage() {
       {/* Create Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-xl bg-dark-800 border border-white/10 p-6">
-            <h3 className="text-lg font-bold text-white uppercase tracking-tight mb-4">
+          <div className="w-full max-w-md rounded-xl bg-card border border-border/30 p-6">
+            <h3 className="text-lg font-bold text-foreground uppercase tracking-tight mb-4">
               Create New Rider
             </h3>
-            <p className="text-sm text-gray-400 mb-4">
+            <p className="text-sm text-muted-foreground mb-4">
               Select an order that doesn&apos;t have a rider yet.
             </p>
 
             {orders.length === 0 ? (
-              <p className="text-gray-500 text-center py-4">
+              <p className="text-muted-foreground text-center py-4">
                 All orders already have a rider. Create a new order first.
               </p>
             ) : (
@@ -355,12 +355,12 @@ export default function RidersPage() {
                     onClick={() => setSelectedOrderId(order.id)}
                     className={`w-full text-left p-3 rounded-lg border transition-colors ${
                       selectedOrderId === order.id
-                        ? 'border-blue-500 bg-blue-900/20'
-                        : 'border-dark-500 hover:border-white/20'
+                        ? 'border-accent bg-accent/10'
+                        : 'border-border/30 hover:border-white/20'
                     }`}
                   >
-                    <p className="text-sm font-medium text-white">{order.title}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-sm font-medium text-foreground">{order.title}</p>
+                    <p className="text-xs text-muted-foreground">
                       {order.customer?.company_name || 'No customer'} •{' '}
                       {order.dj?.name || 'No DJ'}
                     </p>
@@ -375,14 +375,14 @@ export default function RidersPage() {
                   setShowModal(false);
                   setSelectedOrderId('');
                 }}
-                className="px-4 py-2 border border-dark-500 text-gray-300 hover:text-white transition-colors text-sm rounded-lg"
+                className="px-4 py-2 border border-border/30 text-foreground/80 hover:text-foreground transition-colors text-sm rounded-lg"
               >
                 Cancel
               </button>
               <button
                 onClick={handleCreateRider}
                 disabled={creating || !selectedOrderId || orders.length === 0}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-500 disabled:opacity-50 transition-colors"
+                className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
               >
                 {creating ? 'Creating...' : 'Create Rider'}
               </button>

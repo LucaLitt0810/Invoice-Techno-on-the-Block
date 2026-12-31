@@ -97,10 +97,10 @@ export default function CustomersPage() {
     <div className="space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Customers
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Shared customers - all users can access and manage these.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function CustomersPage() {
 
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
@@ -139,7 +139,7 @@ export default function CustomersPage() {
           <tbody className="table-body">
             {filteredCustomers.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-5 py-10 text-center text-gray-500">
+                <td colSpan={5} className="px-5 py-10 text-center text-muted-foreground">
                   {searchQuery ? 'No customers found matching your search.' : 'No customers yet. Create your first customer!'}
                 </td>
               </tr>
@@ -147,30 +147,30 @@ export default function CustomersPage() {
               filteredCustomers.map((customer) => (
                 <tr key={customer.id} className="table-row">
                   <td className="table-cell font-medium">
-                    <Link href={`/customer-detail/${customer.id}`} className="hover:text-blue-400 transition-colors">
+                    <Link href={`/customer-detail/${customer.id}`} className="hover:text-accent transition-colors">
                       {customer.company_name}
                     </Link>
                   </td>
-                  <td className="table-cell text-gray-400">
+                  <td className="table-cell text-muted-foreground">
                     {customer.contact_person || '-'}
                   </td>
                   <td className="table-cell">
-                    <a href={`mailto:${customer.email}`} className="text-gray-400 hover:text-white transition-colors">
+                    <a href={`mailto:${customer.email}`} className="text-muted-foreground hover:text-foreground transition-colors">
                       {customer.email}
                     </a>
                   </td>
-                  <td className="table-cell text-gray-400">
+                  <td className="table-cell text-muted-foreground">
                     {customer.city}
                   </td>
                   <td className="table-cell">
                     <div className="flex items-center space-x-1">
-                      <Link href={`/customer-detail/${customer.id}`} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/[0.05] transition-all" title="View">
+                      <Link href={`/customer-detail/${customer.id}`} className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all" title="View">
                         <EyeIcon className="h-4 w-4" />
                       </Link>
-                      <Link href={`/customer-detail/${customer.id}/edit`} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-blue-400 hover:bg-blue-500/[0.05] transition-all" title="Edit">
+                      <Link href={`/customer-detail/${customer.id}/edit`} className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-accent hover:bg-primary/90/[0.05] transition-all" title="Edit">
                         <PencilIcon className="h-4 w-4" />
                       </Link>
-                      <button onClick={() => handleDelete(customer.id)} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-500/[0.05] transition-all" title="Delete">
+                      <button onClick={() => handleDelete(customer.id)} className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-500/[0.05] transition-all" title="Delete">
                         <TrashIcon className="h-4 w-4" />
                       </button>
                     </div>

@@ -199,10 +199,10 @@ export default function B2BPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             B2B
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage customers, coworkers, and products in one place.
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function B2BPage() {
           {activeTab === 'coworkers' && (
             <Link
               href="/coworkers/new"
-              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
               Add Coworker
@@ -228,7 +228,7 @@ export default function B2BPage() {
                 setEditingProduct(null);
                 setShowProductModal(true);
               }}
-              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
               Add Product
@@ -238,14 +238,14 @@ export default function B2BPage() {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-dark-500">
+      <div className="border-b border-border/30">
         <nav className="-mb-px flex space-x-8">
           <button
             onClick={() => setActiveTab('customers')}
             className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm uppercase tracking-wider transition-colors flex items-center ${
               activeTab === 'customers'
-                ? 'border-white text-white'
-                : 'border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-400'
+                ? 'border-white text-foreground'
+                : 'border-transparent text-muted-foreground hover:text-foreground/80 hover:border-gray-400'
             }`}
           >
             <UsersIcon className="h-5 w-5 mr-2" />
@@ -255,8 +255,8 @@ export default function B2BPage() {
             onClick={() => setActiveTab('coworkers')}
             className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm uppercase tracking-wider transition-colors flex items-center ${
               activeTab === 'coworkers'
-                ? 'border-white text-white'
-                : 'border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-400'
+                ? 'border-white text-foreground'
+                : 'border-transparent text-muted-foreground hover:text-foreground/80 hover:border-gray-400'
             }`}
           >
             <BuildingOfficeIcon className="h-5 w-5 mr-2" />
@@ -266,8 +266,8 @@ export default function B2BPage() {
             onClick={() => setActiveTab('products')}
             className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm uppercase tracking-wider transition-colors flex items-center ${
               activeTab === 'products'
-                ? 'border-white text-white'
-                : 'border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-400'
+                ? 'border-white text-foreground'
+                : 'border-transparent text-muted-foreground hover:text-foreground/80 hover:border-gray-400'
             }`}
           >
             <ShoppingBagIcon className="h-5 w-5 mr-2" />
@@ -285,11 +285,11 @@ export default function B2BPage() {
         <div className="space-y-6">
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+              <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
             </div>
             <input
               type="text"
-              className="input block w-full pl-10 bg-dark-800 border-dark-500 text-white"
+              className="input block w-full pl-10 bg-card border-border/30 text-foreground"
               placeholder="Search customers by name, email, or contact person..."
               value={customerSearch}
               onChange={(e) => setCustomerSearch(e.target.value)}
@@ -310,7 +310,7 @@ export default function B2BPage() {
               <tbody className="table-body">
                 {filteredCustomers.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-5 py-10 text-center text-gray-500">
+                    <td colSpan={5} className="px-5 py-10 text-center text-muted-foreground">
                       {customerSearch ? 'No customers found matching your search.' : 'No customers yet. Create your first customer!'}
                     </td>
                   </tr>
@@ -318,26 +318,26 @@ export default function B2BPage() {
                   filteredCustomers.map((customer) => (
                     <tr key={customer.id} className="table-row">
                       <td className="table-cell font-medium">
-                        <Link href={`/customer-detail/${customer.id}`} className="hover:text-blue-400 transition-colors">
+                        <Link href={`/customer-detail/${customer.id}`} className="hover:text-accent transition-colors">
                           {customer.company_name}
                         </Link>
                       </td>
-                      <td className="table-cell text-gray-400">{customer.contact_person || '-'}</td>
+                      <td className="table-cell text-muted-foreground">{customer.contact_person || '-'}</td>
                       <td className="table-cell">
-                        <a href={`mailto:${customer.email}`} className="text-gray-400 hover:text-white transition-colors">
+                        <a href={`mailto:${customer.email}`} className="text-muted-foreground hover:text-foreground transition-colors">
                           {customer.email}
                         </a>
                       </td>
-                      <td className="table-cell text-gray-400">{customer.city}</td>
+                      <td className="table-cell text-muted-foreground">{customer.city}</td>
                       <td className="table-cell">
                         <div className="flex items-center space-x-1">
-                          <Link href={`/customer-detail/${customer.id}`} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/[0.05] transition-all" title="View">
+                          <Link href={`/customer-detail/${customer.id}`} className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-all" title="View">
                             <EyeIcon className="h-4 w-4" />
                           </Link>
-                          <Link href={`/customer-detail/${customer.id}/edit`} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-blue-400 hover:bg-blue-500/[0.05] transition-all" title="Edit">
+                          <Link href={`/customer-detail/${customer.id}/edit`} className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-accent hover:bg-primary/90/[0.05] transition-all" title="Edit">
                             <PencilIcon className="h-4 w-4" />
                           </Link>
-                          <button onClick={() => handleDeleteCustomer(customer.id)} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-500/[0.05] transition-all" title="Delete">
+                          <button onClick={() => handleDeleteCustomer(customer.id)} className="w-8 h-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-500/[0.05] transition-all" title="Delete">
                             <TrashIcon className="h-4 w-4" />
                           </button>
                         </div>
@@ -354,45 +354,45 @@ export default function B2BPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {companies.length === 0 ? (
-              <div className="col-span-full text-center py-12 bg-dark-800 border border-dark-500">
-                <BuildingOfficeIcon className="mx-auto h-12 w-12 text-gray-500" />
-                <h3 className="mt-2 text-sm font-medium text-white">No coworkers</h3>
-                <p className="mt-1 text-sm text-gray-400">Get started by creating a new coworker.</p>
+              <div className="col-span-full text-center py-12 bg-card border border-border/30">
+                <BuildingOfficeIcon className="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-2 text-sm font-medium text-foreground">No coworkers</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Get started by creating a new coworker.</p>
                 <div className="mt-6">
-                  <Link href="/coworkers/new" className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider">
+                  <Link href="/coworkers/new" className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider">
                     Add Coworker
                   </Link>
                 </div>
               </div>
             ) : (
               companies.map((company) => (
-                <div key={company.id} className="card bg-dark-800 border-dark-500">
+                <div key={company.id} className="card bg-card border-border/30">
                   <div className="p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center">
                         {company.logo_url ? (
                           <img src={company.logo_url} alt={company.name} className="h-12 w-12 rounded-lg object-cover" />
                         ) : (
-                          <div className="h-12 w-12 rounded-lg bg-dark-700 flex items-center justify-center border border-dark-500">
-                            <BuildingOfficeIcon className="h-6 w-6 text-gray-400" />
+                          <div className="h-12 w-12 rounded-lg bg-secondary flex items-center justify-center border border-border/30">
+                            <BuildingOfficeIcon className="h-6 w-6 text-muted-foreground" />
                           </div>
                         )}
                         <div className="ml-4">
-                          <h3 className="text-lg font-medium text-white">{company.name}</h3>
-                          <p className="text-sm text-gray-400">{company.city}, {company.country}</p>
+                          <h3 className="text-lg font-medium text-foreground">{company.name}</h3>
+                          <p className="text-sm text-muted-foreground">{company.city}, {company.country}</p>
                         </div>
                       </div>
                       <div className="flex space-x-2">
-                        <Link href={`/coworkers/${company.id}`} className="text-gray-400 hover:text-white">
+                        <Link href={`/coworkers/${company.id}`} className="text-muted-foreground hover:text-foreground">
                           <PencilIcon className="h-5 w-5" />
                         </Link>
-                        <button onClick={() => handleDeleteCompany(company.id)} className="text-gray-400 hover:text-red-400">
+                        <button onClick={() => handleDeleteCompany(company.id)} className="text-muted-foreground hover:text-red-400">
                           <TrashIcon className="h-5 w-5" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="mt-4 space-y-1 text-sm text-gray-400">
+                    <div className="mt-4 space-y-1 text-sm text-muted-foreground">
                       <p>{company.street}</p>
                       <p>{company.postal_code} {company.city}</p>
                       <p>{company.email}</p>
@@ -400,14 +400,14 @@ export default function B2BPage() {
                     </div>
 
                     {(company.tax_number || company.vat_id) && (
-                      <div className="mt-4 pt-4 border-t border-dark-500 text-xs text-gray-500">
+                      <div className="mt-4 pt-4 border-t border-border/30 text-xs text-muted-foreground">
                         {company.tax_number && <p>Tax: {company.tax_number}</p>}
                         {company.vat_id && <p>VAT: {company.vat_id}</p>}
                       </div>
                     )}
 
                     {company.iban && (
-                      <div className="mt-2 text-xs text-gray-500">
+                      <div className="mt-2 text-xs text-muted-foreground">
                         <p>IBAN: {company.iban}</p>
                       </div>
                     )}
@@ -422,21 +422,21 @@ export default function B2BPage() {
         <div className="space-y-6">
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+              <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
             </div>
             <input
               type="text"
-              className="input block w-full pl-10 bg-dark-800 border-dark-500 text-white"
+              className="input block w-full pl-10 bg-card border-border/30 text-foreground"
               placeholder="Search products by name or description..."
               value={productSearch}
               onChange={(e) => setProductSearch(e.target.value)}
             />
           </div>
 
-          <div className="card bg-dark-800 border-dark-500">
+          <div className="card bg-card border-border/30">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-dark-500">
-                <thead className="bg-dark-700">
+              <table className="min-w-full divide-y divide-border/20">
+                <thead className="bg-secondary">
                   <tr>
                     <th className="table-header-cell">Name</th>
                     <th className="table-header-cell">Description</th>
@@ -445,22 +445,22 @@ export default function B2BPage() {
                     <th className="table-header-cell">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-dark-500">
+                <tbody className="divide-y divide-border/20">
                   {filteredProducts.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-6 py-10 text-center text-gray-500">
+                      <td colSpan={5} className="px-6 py-10 text-center text-muted-foreground">
                         {productSearch ? 'No products found matching your search.' : 'No products yet. Create your first product!'}
                       </td>
                     </tr>
                   ) : (
                     filteredProducts.map((product) => (
-                      <tr key={product.id} className="hover:bg-dark-700/50">
-                        <td className="table-cell font-medium text-white">{product.name}</td>
-                        <td className="table-cell text-gray-400">{product.description || '-'}</td>
-                        <td className="table-cell text-gray-400">
+                      <tr key={product.id} className="hover:bg-secondary/50">
+                        <td className="table-cell font-medium text-foreground">{product.name}</td>
+                        <td className="table-cell text-muted-foreground">{product.description || '-'}</td>
+                        <td className="table-cell text-muted-foreground">
                           {PRODUCT_UNITS.find((u) => u.value === product.unit)?.label || product.unit || 'Piece'}
                         </td>
-                        <td className="table-cell text-white">{formatCurrency(product.price)}</td>
+                        <td className="table-cell text-foreground">{formatCurrency(product.price)}</td>
                         <td className="table-cell">
                           <div className="flex items-center space-x-3">
                             <button
@@ -468,12 +468,12 @@ export default function B2BPage() {
                                 setEditingProduct(product);
                                 setShowProductModal(true);
                               }}
-                              className="text-gray-400 hover:text-white"
+                              className="text-muted-foreground hover:text-foreground"
                               title="Edit"
                             >
                               <PencilIcon className="h-5 w-5" />
                             </button>
-                            <button onClick={() => handleDeleteProduct(product.id)} className="text-gray-400 hover:text-red-400" title="Delete">
+                            <button onClick={() => handleDeleteProduct(product.id)} className="text-muted-foreground hover:text-red-400" title="Delete">
                               <TrashIcon className="h-5 w-5" />
                             </button>
                           </div>
@@ -516,8 +516,8 @@ function ProductModal({
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex items-center justify-center min-h-screen px-4">
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onClick={onClose} />
-        <div className="relative bg-dark-800 border border-dark-500 max-w-lg w-full p-8">
-          <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-8">
+        <div className="relative bg-card border border-border/30 max-w-lg w-full p-8">
+          <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-8">
             {editingProduct ? 'Edit Product' : 'Add Product'}
           </h3>
           <form onSubmit={onSave} className="space-y-6">
@@ -531,7 +531,7 @@ function ProductModal({
                 id="name"
                 required
                 defaultValue={editingProduct?.name}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               />
             </div>
             <div>
@@ -543,7 +543,7 @@ function ProductModal({
                 name="description"
                 id="description"
                 defaultValue={editingProduct?.description || ''}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               />
             </div>
             <div>
@@ -555,10 +555,10 @@ function ProductModal({
                 id="unit"
                 required
                 defaultValue={editingProduct?.unit || 'piece'}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               >
                 {PRODUCT_UNITS.map((unit) => (
-                  <option key={unit.value} value={unit.value} className="bg-dark-800">
+                  <option key={unit.value} value={unit.value} className="bg-card">
                     {unit.label}
                   </option>
                 ))}
@@ -576,20 +576,20 @@ function ProductModal({
                 min="0"
                 step="0.01"
                 defaultValue={editingProduct?.price}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               />
             </div>
             <div className="flex justify-end space-x-3 pt-4">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
               >
                 {editingProduct ? 'Save Changes' : 'Create Product'}
               </button>

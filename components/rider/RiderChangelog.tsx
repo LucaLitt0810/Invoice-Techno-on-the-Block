@@ -38,7 +38,7 @@ function renderMentions(text: string) {
   return parts.map((part, i) => {
     if (part.startsWith('@')) {
       return (
-        <span key={i} className="text-blue-400 font-medium bg-blue-900/20 px-1 rounded">
+        <span key={i} className="text-primary font-medium bg-accent/10 px-1 rounded">
           {part}
         </span>
       );
@@ -156,25 +156,25 @@ export default function RiderChangelog({
   let lastDateLabel = '';
 
   return (
-    <div className="flex flex-col h-full bg-dark-800 border border-dark-500 rounded-xl overflow-hidden">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/20 bg-card shadow-lg shadow-black/20">
       {/* Stats bar */}
-      <div className="flex items-center gap-4 px-4 py-2 border-b border-dark-500 bg-dark-900/50">
-        <div className="flex items-center gap-1.5 text-xs text-gray-400">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/20 bg-background/50 px-4 py-3">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <ClockIcon className="h-3.5 w-3.5" />
           <span>{stats.pending} offen</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-teal-400">
+        <div className="flex items-center gap-1.5 text-xs text-emerald-400">
           <CheckBadgeIcon className="h-3.5 w-3.5" />
           <span>{stats.confirmed} bestätigt</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-blue-400">
+        <div className="flex items-center gap-1.5 text-xs text-primary">
           <HashtagIcon className="h-3.5 w-3.5" />
           <span>{stats.msgCount} Nachrichten</span>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-dark-500">
+      <div className="flex border-b border-border/20">
         {[
           { key: 'activity', label: 'Activity', icon: HashtagIcon },
           { key: 'chat', label: 'Chat', icon: ChatBubbleLeftRightIcon },
@@ -184,8 +184,8 @@ export default function RiderChangelog({
             onClick={() => setActiveTab(tab.key as any)}
             className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-medium uppercase tracking-wider transition-colors ${
               activeTab === tab.key
-                ? 'text-white border-b-2 border-blue-500'
-                : 'text-gray-500 hover:text-gray-300'
+                ? 'border-b-2 border-primary bg-primary/5 text-primary'
+                : 'text-muted-foreground hover:bg-white/[0.03] hover:text-foreground'
             }`}
           >
             <tab.icon className="h-4 w-4" />
@@ -198,7 +198,7 @@ export default function RiderChangelog({
       <div className="flex-1 overflow-hidden flex flex-col">
         <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
           {grouped.length === 0 && (
-            <p className="text-center text-gray-600 text-sm py-8">Noch keine Activity</p>
+            <p className="text-center text-muted-foreground/60 text-sm py-8">Noch keine Activity</p>
           )}
           {grouped.map((group, gIdx) => {
             const dateLabel = getDateLabel(group.timestamp);
@@ -210,19 +210,19 @@ export default function RiderChangelog({
                 {showDateDivider && (
                   <div className="flex items-center gap-3 my-4">
                     <div className="flex-1 h-px bg-dark-500" />
-                    <span className="text-xs text-gray-500 font-medium">{dateLabel}</span>
+                    <span className="text-xs text-muted-foreground font-medium">{dateLabel}</span>
                     <div className="flex-1 h-px bg-dark-500" />
                   </div>
                 )}
 
                 <div className="flex gap-2.5">
                   <div className="flex-shrink-0">
-                    <UserCircleIcon className="h-5 w-5 text-gray-500 mt-0.5" />
+                    <UserCircleIcon className="h-5 w-5 text-muted-foreground mt-0.5" />
                   </div>
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-medium text-gray-300">{group.userName}</span>
-                      <span className="text-xs text-gray-600">
+                      <span className="text-xs font-medium text-foreground/80">{group.userName}</span>
+                      <span className="text-xs text-muted-foreground/60">
                         {formatDistanceToNow(new Date(group.timestamp), {
                           addSuffix: true,
                           locale: de,
@@ -234,7 +234,7 @@ export default function RiderChangelog({
                       if (item.type === 'message') {
                         const msg = item.data;
                         return (
-                          <div key={`m-${gIdx}-${iIdx}`} className="text-sm text-gray-400">
+                          <div key={`m-${gIdx}-${iIdx}`} className="text-sm text-muted-foreground">
                             {renderMentions(msg.content)}
                           </div>
                         );
@@ -247,16 +247,16 @@ export default function RiderChangelog({
                       return (
                         <div key={`l-${gIdx}-${iIdx}`} className="flex items-start gap-2">
                           {isConfirmed ? (
-                            <CheckCircleSolid className="h-4 w-4 text-teal-500 flex-shrink-0 mt-0.5" />
+                            <CheckCircleSolid className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                           ) : (
-                            <PencilIcon className="h-4 w-4 text-blue-500 flex-shrink-0 mt-0.5" />
+                            <PencilIcon className="h-4 w-4 text-signal-blue flex-shrink-0 mt-0.5" />
                           )}
                           <div className="flex-1 min-w-0">
                             {hasField && log.field && (
-                              <p className="text-xs text-gray-500">{log.field.label}</p>
+                              <p className="text-xs text-muted-foreground">{log.field.label}</p>
                             )}
                             {isConfirmed ? (
-                              <p className="text-xs text-teal-400">
+                              <p className="text-xs text-emerald-400">
                                 Bestätigt von{' '}
                                 {getUserName((log as any).confirmed_by_user) || 'Jemand'}
                               </p>
@@ -267,15 +267,15 @@ export default function RiderChangelog({
                                     {log.old_value}
                                   </span>
                                 ) : (
-                                  <span className="text-gray-600 italic">leer</span>
+                                  <span className="text-muted-foreground/60 italic">leer</span>
                                 )}
-                                <span className="text-gray-500">→</span>
+                                <span className="text-muted-foreground">→</span>
                                 {log.new_value ? (
                                   <span className="text-green-400 bg-green-900/20 px-1 rounded">
                                     {log.new_value}
                                   </span>
                                 ) : (
-                                  <span className="text-gray-600 italic">leer</span>
+                                  <span className="text-muted-foreground/60 italic">leer</span>
                                 )}
                               </div>
                             )}
@@ -291,10 +291,10 @@ export default function RiderChangelog({
         </div>
 
         {/* Message Input */}
-        <div className="border-t border-dark-500 p-3">
+        <div className="border-t border-border/20 bg-background/30 p-3">
           <div className="flex gap-2">
             <textarea
-              className="flex-1 bg-dark-900 border border-dark-500 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 resize-none h-20"
+              className="input h-20 min-h-0 flex-1 resize-none"
               placeholder="Nachricht schreiben... @Name für Erwähnung"
               value={messageInput}
               onChange={(e) => setMessageInput(e.target.value)}
@@ -307,11 +307,11 @@ export default function RiderChangelog({
             />
           </div>
           <div className="flex justify-between items-center mt-2">
-            <span className="text-xs text-gray-600">Shift + Enter für neue Zeile</span>
+            <span className="text-xs text-muted-foreground/60">Shift + Enter für neue Zeile</span>
             <button
               onClick={handleSend}
               disabled={sending || !messageInput.trim()}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-500 disabled:opacity-50 transition-colors"
+              className="btn-primary px-4 py-2 text-[10px]"
             >
               {sending ? 'Senden...' : 'Senden'}
             </button>

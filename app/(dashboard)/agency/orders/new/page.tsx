@@ -101,18 +101,18 @@ export default function NewOrderPage() {
     <div className="max-w-3xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/agency" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/agency" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Agency
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">New Order</h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <h2 className="page-title text-3xl">New Order</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Create a new order to manage invoices, offers, contracts and bookings.
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="card bg-dark-800 space-y-8">
+      <form onSubmit={handleSubmit} className="card bg-card space-y-8">
         <div className="card-body space-y-6">
           <div>
             <label className="label">Order Title *</label>
@@ -133,9 +133,9 @@ export default function NewOrderPage() {
               value={formData.customer_id}
               onChange={(e) => handleChange('customer_id', e.target.value)}
             >
-              <option value="" className="bg-dark-800">Select a customer...</option>
+              <option value="" className="bg-card">Select a customer...</option>
               {customers.map((c) => (
-                <option key={c.id} value={c.id} className="bg-dark-800">
+                <option key={c.id} value={c.id} className="bg-card">
                   {c.company_name}
                 </option>
               ))}
@@ -149,9 +149,9 @@ export default function NewOrderPage() {
               value={formData.dj_id}
               onChange={(e) => handleChange('dj_id', e.target.value)}
             >
-              <option value="" className="bg-dark-800">Select a DJ...</option>
+              <option value="" className="bg-card">Select a DJ...</option>
               {djs.map((dj) => (
-                <option key={dj.id} value={dj.id} className="bg-dark-800">
+                <option key={dj.id} value={dj.id} className="bg-card">
                   {dj.name}
                 </option>
               ))}
@@ -167,7 +167,7 @@ export default function NewOrderPage() {
                 onChange={(e) => handleChange('status', e.target.value)}
               >
                 {ORDER_STATUS_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-dark-800">
+                  <option key={opt.value} value={opt.value} className="bg-card">
                     {opt.label}
                   </option>
                 ))}
@@ -197,17 +197,17 @@ export default function NewOrderPage() {
           </div>
         </div>
 
-        <div className="px-8 py-5 border-t border-dark-500 flex justify-end space-x-4">
+        <div className="px-8 py-5 border-t border-border/30 flex justify-end space-x-4">
           <Link
             href="/agency"
-            className="px-6 py-3 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="px-6 py-3 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Create Order'}
           </button>

@@ -149,11 +149,11 @@ export default function ContractDetailPage() {
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      draft: 'bg-dark-600 text-gray-400 border-dark-400',
-      sent: 'bg-blue-900/50 text-blue-400 border-blue-800',
+      draft: 'bg-dark-600 text-muted-foreground border-dark-400',
+      sent: 'bg-blue-900/50 text-primary border-blue-800',
       accepted: 'bg-green-900/50 text-green-400 border-green-800',
       rejected: 'bg-red-900/50 text-red-400 border-red-800',
-      expired: 'bg-gray-700 text-gray-400 border-gray-600',
+      expired: 'bg-gray-700 text-muted-foreground border-gray-600',
     };
     return (
       <span className={`inline-flex items-center px-3 py-1 text-xs font-medium uppercase tracking-wider border ${styles[status] || styles.draft}`}>
@@ -165,10 +165,10 @@ export default function ContractDetailPage() {
   const getTypeBadge = (type: string) => {
     const typeInfo = CONTRACT_TYPES.find(t => t.value === type);
     const colors: Record<string, string> = {
-      blue: 'bg-blue-900/50 text-blue-400 border-blue-800',
+      blue: 'bg-blue-900/50 text-primary border-blue-800',
       green: 'bg-green-900/50 text-green-400 border-green-800',
       red: 'bg-red-900/50 text-red-400 border-red-800',
-      gray: 'bg-gray-700 text-gray-400 border-gray-600',
+      gray: 'bg-gray-700 text-muted-foreground border-gray-600',
     };
     return (
       <span className={`inline-flex items-center px-3 py-1 text-xs font-medium uppercase tracking-wider border ${colors[typeInfo?.color || 'gray']}`}>
@@ -188,8 +188,8 @@ export default function ContractDetailPage() {
   if (!contract) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-lg font-medium text-white">Contract not found</h2>
-        <Link href="/contracts" className="mt-4 text-gray-400 hover:text-white">
+        <h2 className="text-lg font-medium text-foreground">Contract not found</h2>
+        <Link href="/contracts" className="mt-4 text-muted-foreground hover:text-foreground">
           Back to contracts
         </Link>
       </div>
@@ -201,11 +201,11 @@ export default function ContractDetailPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex items-center">
-          <Link href="/contracts" className="mr-4 text-gray-400 hover:text-white">
+          <Link href="/contracts" className="mr-4 text-muted-foreground hover:text-foreground">
             <ArrowLeftIcon className="h-6 w-6" />
           </Link>
           <div>
-            <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+            <h2 className="page-title text-3xl">
               {contract.contract_number}
             </h2>
             <div className="mt-1 flex items-center space-x-3">
@@ -226,28 +226,28 @@ export default function ContractDetailPage() {
           <button
             onClick={handleSendEmail}
             disabled={sending || contract.status === 'sent'}
-            className="inline-flex items-center px-4 py-2 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-accent text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             <EnvelopeIcon className="-ml-1 mr-2 h-5 w-5" />
             {sending ? 'Sending...' : 'Send'}
           </button>
           <button
             onClick={() => handleStatusUpdate('accepted')}
-            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <CheckIcon className="-ml-1 mr-2 h-5 w-5" />
             Accept
           </button>
           <button
             onClick={() => handleStatusUpdate('rejected')}
-            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <XMarkIcon className="-ml-1 mr-2 h-5 w-5" />
             Reject
           </button>
           <button
             onClick={handleDelete}
-            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <TrashIcon className="-ml-1 mr-2 h-5 w-5" />
             Delete
@@ -256,14 +256,14 @@ export default function ContractDetailPage() {
       </div>
 
       {/* Contract Content */}
-      <div className="card bg-dark-800 border-dark-500">
+      <div className="card bg-card border-border/30">
         <div className="p-8 space-y-8">
           {/* Title */}
-          <div className="text-center border-b border-dark-500 pb-6">
-            <h1 className="text-3xl font-bold text-white uppercase tracking-wider">
+          <div className="text-center border-b border-border/30 pb-6">
+            <h1 className="text-3xl font-bold text-foreground uppercase tracking-wider">
               {contract.title}
             </h1>
-            <p className="mt-2 text-gray-400">
+            <p className="mt-2 text-muted-foreground">
               Contract No. {contract.contract_number}
             </p>
           </div>
@@ -271,72 +271,72 @@ export default function ContractDetailPage() {
           {/* Parties */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wider mb-3">Provider</h3>
-              <p className="font-bold text-white">{contract.company?.name}</p>
-              <p className="text-gray-400">{contract.company?.street}</p>
-              <p className="text-gray-400">{contract.company?.postal_code} {contract.company?.city}</p>
-              <p className="text-gray-400 mt-2">{contract.company?.email}</p>
+              <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Provider</h3>
+              <p className="font-bold text-foreground">{contract.company?.name}</p>
+              <p className="text-muted-foreground">{contract.company?.street}</p>
+              <p className="text-muted-foreground">{contract.company?.postal_code} {contract.company?.city}</p>
+              <p className="text-muted-foreground mt-2">{contract.company?.email}</p>
               {contract.company?.phone && (
-                <p className="text-gray-400">{contract.company?.phone}</p>
+                <p className="text-muted-foreground">{contract.company?.phone}</p>
               )}
             </div>
             <div>
-              <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wider mb-3">Client</h3>
-              <p className="font-bold text-white">{contract.customer?.company_name}</p>
+              <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Client</h3>
+              <p className="font-bold text-foreground">{contract.customer?.company_name}</p>
               {contract.customer?.contact_person && (
-                <p className="text-gray-400">{contract.customer?.contact_person}</p>
+                <p className="text-muted-foreground">{contract.customer?.contact_person}</p>
               )}
-              <p className="text-gray-400">{contract.customer?.street}</p>
-              <p className="text-gray-400">{contract.customer?.postal_code} {contract.customer?.city}</p>
-              <p className="text-gray-400 mt-2">{contract.customer?.email}</p>
+              <p className="text-muted-foreground">{contract.customer?.street}</p>
+              <p className="text-muted-foreground">{contract.customer?.postal_code} {contract.customer?.city}</p>
+              <p className="text-muted-foreground mt-2">{contract.customer?.email}</p>
             </div>
           </div>
 
           {/* Event Details */}
-          <div className="border-t border-dark-500 pt-6">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-8">Event Details</h3>
+          <div className="border-t border-border/30 pt-6">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-8">Event Details</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <p className="text-sm text-gray-500 uppercase">Event Date</p>
-                <p className="text-white">{contract.event_date ? formatDate(contract.event_date) : 'TBD'}</p>
+                <p className="text-sm text-muted-foreground uppercase">Event Date</p>
+                <p className="text-foreground">{contract.event_date ? formatDate(contract.event_date) : 'TBD'}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase">Location</p>
-                <p className="text-white">{contract.event_location || 'TBD'}</p>
+                <p className="text-sm text-muted-foreground uppercase">Location</p>
+                <p className="text-foreground">{contract.event_location || 'TBD'}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase">Valid Until</p>
-                <p className="text-white">{contract.valid_until ? formatDate(contract.valid_until) : '-'}</p>
+                <p className="text-sm text-muted-foreground uppercase">Valid Until</p>
+                <p className="text-foreground">{contract.valid_until ? formatDate(contract.valid_until) : '-'}</p>
               </div>
             </div>
             {contract.event_description && (
               <div className="mt-4">
-                <p className="text-sm text-gray-500 uppercase">Description</p>
-                <p className="text-gray-300 whitespace-pre-line">{contract.event_description}</p>
+                <p className="text-sm text-muted-foreground uppercase">Description</p>
+                <p className="text-foreground/80 whitespace-pre-line">{contract.event_description}</p>
               </div>
             )}
           </div>
 
           {/* Payment Terms */}
-          <div className="border-t border-dark-500 pt-6">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Payment Terms</h3>
+          <div className="border-t border-border/30 pt-6">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Payment Terms</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <p className="text-sm text-gray-500 uppercase">Total Fee</p>
-                <p className="text-2xl font-bold text-white">{formatCurrency(contract.fee)}</p>
+                <p className="text-sm text-muted-foreground uppercase">Total Fee</p>
+                <p className="page-title text-3xl">{formatCurrency(contract.fee)}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase">Deposit</p>
-                <p className="text-white">{formatCurrency(contract.deposit)}</p>
+                <p className="text-sm text-muted-foreground uppercase">Deposit</p>
+                <p className="text-foreground">{formatCurrency(contract.deposit)}</p>
                 {contract.deposit_due && (
-                  <p className="text-sm text-gray-400">Due: {formatDate(contract.deposit_due)}</p>
+                  <p className="text-sm text-muted-foreground">Due: {formatDate(contract.deposit_due)}</p>
                 )}
               </div>
               <div>
-                <p className="text-sm text-gray-500 uppercase">Final Payment</p>
-                <p className="text-white">{formatCurrency(contract.fee - contract.deposit)}</p>
+                <p className="text-sm text-muted-foreground uppercase">Final Payment</p>
+                <p className="text-foreground">{formatCurrency(contract.fee - contract.deposit)}</p>
                 {contract.final_payment_due && (
-                  <p className="text-sm text-gray-400">Due: {formatDate(contract.final_payment_due)}</p>
+                  <p className="text-sm text-muted-foreground">Due: {formatDate(contract.final_payment_due)}</p>
                 )}
               </div>
             </div>
@@ -344,23 +344,23 @@ export default function ContractDetailPage() {
 
           {/* Terms & Conditions */}
           {contract.cancellation_terms && (
-            <div className="border-t border-dark-500 pt-6">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Cancellation Terms</h3>
-              <p className="text-gray-300 whitespace-pre-line">{contract.cancellation_terms}</p>
+            <div className="border-t border-border/30 pt-6">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Cancellation Terms</h3>
+              <p className="text-foreground/80 whitespace-pre-line">{contract.cancellation_terms}</p>
             </div>
           )}
 
           {contract.technical_requirements && (
-            <div className="border-t border-dark-500 pt-6">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Technical Requirements</h3>
-              <p className="text-gray-300 whitespace-pre-line">{contract.technical_requirements}</p>
+            <div className="border-t border-border/30 pt-6">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Technical Requirements</h3>
+              <p className="text-foreground/80 whitespace-pre-line">{contract.technical_requirements}</p>
             </div>
           )}
 
           {contract.notes && (
-            <div className="border-t border-dark-500 pt-6">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Additional Notes</h3>
-              <p className="text-gray-300 whitespace-pre-line">{contract.notes}</p>
+            <div className="border-t border-border/30 pt-6">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Additional Notes</h3>
+              <p className="text-foreground/80 whitespace-pre-line">{contract.notes}</p>
             </div>
           )}
         </div>
@@ -374,18 +374,18 @@ export default function ContractDetailPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setShowRejectionModal(false)}
             />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-lg w-full p-8">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">
+            <div className="relative bg-card border border-border/30 max-w-lg w-full p-8">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">
                 Reject Contract
               </h3>
-              <p className="text-gray-400 text-sm mb-4">
+              <p className="text-muted-foreground text-sm mb-4">
                 Please provide a reason for rejecting this booking request. This will be included in the rejection letter.
               </p>
               <div className="space-y-6">
                 <div>
                   <label className="label">Reason for Rejection *</label>
                   <textarea
-                    className="input bg-dark-800 border-dark-500 text-white w-full h-32 resize-none"
+                    className="input bg-card border-border/30 text-foreground w-full h-32 resize-none"
                     value={rejectionReason}
                     onChange={(e) => setRejectionReason(e.target.value)}
                     placeholder="e.g., Unfortunately, we are already booked for this date..."
@@ -396,14 +396,14 @@ export default function ContractDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowRejectionModal(false)}
-                    className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Cancel
                   </button>
                   <button 
                     onClick={handleRejectWithLetter}
                     disabled={rejecting || !rejectionReason.trim()}
-                    className="inline-flex items-center px-4 py-2 border border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                    className="inline-flex items-center px-4 py-2 border border-red-500 bg-red-500 text-foreground hover:bg-transparent hover:text-red-500 transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
                   >
                     {rejecting ? 'Generating...' : 'Generate Rejection Letter'}
                   </button>

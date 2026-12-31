@@ -155,18 +155,18 @@ export default function EditApplicantPage() {
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href={`/personal/applications/${params.id}`} className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href={`/personal/applications/${params.id}`} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Zurück zur Bewerbung
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Bewerbung bearbeiten</h2>
+          <h2 className="page-title text-3xl">Bewerbung bearbeiten</h2>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="card bg-dark-800 space-y-8">
+      <form onSubmit={handleSubmit} className="card bg-card space-y-8">
         <div className="card-body space-y-8">
           <div className="space-y-6">
-            <h3 className="text-lg font-medium text-white">Persönliche Informationen</h3>
+            <h3 className="text-lg font-medium text-foreground">Persönliche Informationen</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label className="label">Vorname *</label>
@@ -187,9 +187,9 @@ export default function EditApplicantPage() {
               <div>
                 <label className="label">Gewünschte Abteilung</label>
                 <select className="input" value={formData.desired_department_id} onChange={(e) => handleChange('desired_department_id', e.target.value)}>
-                  <option value="" className="bg-dark-800">Abteilung wählen...</option>
+                  <option value="" className="bg-card">Abteilung wählen...</option>
                   {departments.map((d) => (
-                    <option key={d.id} value={d.id} className="bg-dark-800">{d.name}</option>
+                    <option key={d.id} value={d.id} className="bg-card">{d.name}</option>
                   ))}
                 </select>
               </div>
@@ -201,7 +201,7 @@ export default function EditApplicantPage() {
                 <label className="label">Status</label>
                 <select className="input" value={formData.status} onChange={(e) => handleChange('status', e.target.value)}>
                   {APPLICANT_STATUS_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value} className="bg-dark-800">{opt.label}</option>
+                    <option key={opt.value} value={opt.value} className="bg-card">{opt.label}</option>
                   ))}
                 </select>
               </div>
@@ -212,8 +212,8 @@ export default function EditApplicantPage() {
             </div>
           </div>
 
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Adresse</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Adresse</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="label">Strasse *</label>
@@ -231,15 +231,15 @@ export default function EditApplicantPage() {
                 <label className="label">Land</label>
                 <select className="input" value={formData.country} onChange={(e) => handleChange('country', e.target.value)}>
                   {COUNTRIES.map((c) => (
-                    <option key={c.code} value={c.code} className="bg-dark-800">{c.name}</option>
+                    <option key={c.code} value={c.code} className="bg-card">{c.name}</option>
                   ))}
                 </select>
               </div>
             </div>
           </div>
 
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Google Drive Links</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Google Drive Links</h3>
             <div className="grid grid-cols-1 gap-6">
               <div>
                 <label className="label">NDA / Verschwiegenheitsvertrag</label>
@@ -256,8 +256,8 @@ export default function EditApplicantPage() {
             </div>
           </div>
 
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Bankdaten</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Bankdaten</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div>
                 <label className="label">Bank Name</label>
@@ -274,8 +274,8 @@ export default function EditApplicantPage() {
             </div>
           </div>
 
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Sonstige Daten</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Sonstige Daten</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label className="label">Hobbies</label>
@@ -304,8 +304,8 @@ export default function EditApplicantPage() {
             </div>
           </div>
 
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Notizen</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Notizen</h3>
             <textarea
               className="input min-h-[100px]"
               value={formData.notes}
@@ -315,11 +315,11 @@ export default function EditApplicantPage() {
           </div>
         </div>
 
-        <div className="px-8 py-5 border-t border-dark-500 flex justify-end space-x-4">
-          <Link href={`/personal/applications/${params.id}`} className="px-6 py-3 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider">
+        <div className="px-8 py-5 border-t border-border/30 flex justify-end space-x-4">
+          <Link href={`/personal/applications/${params.id}`} className="px-6 py-3 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider">
             Abbrechen
           </Link>
-          <button type="submit" disabled={saving} className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
+          <button type="submit" disabled={saving} className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
             {saving ? 'Speichern...' : 'Bewerbung aktualisieren'}
           </button>
         </div>

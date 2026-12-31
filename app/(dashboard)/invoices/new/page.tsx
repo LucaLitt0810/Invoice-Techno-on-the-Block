@@ -446,9 +446,9 @@ export default function NewInvoicePage() {
   if (companies.length === 0) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-lg font-medium text-white uppercase tracking-wider">No Coworkers Found</h2>
-        <p className="mt-2 text-gray-400">Please create a coworker first.</p>
-        <Link href="/coworkers/new" className="mt-4 inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider">
+        <h2 className="text-lg font-medium text-foreground uppercase tracking-wider">No Coworkers Found</h2>
+        <p className="mt-2 text-muted-foreground">Please create a coworker first.</p>
+        <Link href="/coworkers/new" className="mt-4 inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider">
           Create Coworker
         </Link>
       </div>
@@ -459,7 +459,7 @@ export default function NewInvoicePage() {
     <div className="space-y-6">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Create Invoice
           </h2>
         </div>
@@ -467,16 +467,16 @@ export default function NewInvoicePage() {
 
       <form className="space-y-6">
         {/* Coworker Selection */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider flex items-center">
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider flex items-center">
               <BuildingOfficeIcon className="h-5 w-5 mr-2" />
               Select Coworker
             </h3>
           </div>
           <div className="card-body">
             <select
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.company_id}
               onChange={(e) => {
                 if (e.target.value === '__new__') {
@@ -488,9 +488,9 @@ export default function NewInvoicePage() {
               }}
               required
             >
-              <option value="" className="bg-dark-800">Select a coworker...</option>
+              <option value="" className="bg-card">Select a coworker...</option>
               {companies.map((company) => (
-                <option key={company.id} value={company.id} className="bg-dark-800">
+                <option key={company.id} value={company.id} className="bg-card">
                   {company.name} - {company.city}
                 </option>
               ))}
@@ -498,26 +498,26 @@ export default function NewInvoicePage() {
             </select>
 
             {selectedCompany && (
-              <div className="mt-4 p-4 bg-dark-700 border border-dark-500">
-                <p className="font-medium text-white">{selectedCompany.name}</p>
-                <p className="text-sm text-gray-400">{selectedCompany.street}</p>
-                <p className="text-sm text-gray-400">
+              <div className="mt-4 p-4 bg-secondary border border-border/30">
+                <p className="font-medium text-foreground">{selectedCompany.name}</p>
+                <p className="text-sm text-muted-foreground">{selectedCompany.street}</p>
+                <p className="text-sm text-muted-foreground">
                   {selectedCompany.postal_code} {selectedCompany.city}
                 </p>
-                <p className="text-sm text-gray-400">{selectedCompany.email}</p>
+                <p className="text-sm text-muted-foreground">{selectedCompany.email}</p>
               </div>
             )}
           </div>
         </div>
 
         {/* Customer Selection */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Customer</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Customer</h3>
           </div>
           <div className="card-body">
             <select
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.customer_id}
               onChange={(e) => {
                 if (e.target.value === '__new__') {
@@ -529,9 +529,9 @@ export default function NewInvoicePage() {
               }}
               required
             >
-              <option value="" className="bg-dark-800">Select a customer...</option>
+              <option value="" className="bg-card">Select a customer...</option>
               {customers.map((customer) => (
-                <option key={customer.id} value={customer.id} className="bg-dark-800">
+                <option key={customer.id} value={customer.id} className="bg-card">
                   {customer.company_name} - {customer.city}
                 </option>
               ))}
@@ -539,43 +539,43 @@ export default function NewInvoicePage() {
             </select>
 
             {selectedCustomer && (
-              <div className="mt-4 p-4 bg-dark-700 border border-dark-500">
-                <p className="font-medium text-white">{selectedCustomer.company_name}</p>
-                <p className="text-sm text-gray-400">{selectedCustomer.street}</p>
-                <p className="text-sm text-gray-400">
+              <div className="mt-4 p-4 bg-secondary border border-border/30">
+                <p className="font-medium text-foreground">{selectedCustomer.company_name}</p>
+                <p className="text-sm text-muted-foreground">{selectedCustomer.street}</p>
+                <p className="text-sm text-muted-foreground">
                   {selectedCustomer.postal_code} {selectedCustomer.city}
                 </p>
-                <p className="text-sm text-gray-400">{selectedCustomer.email}</p>
+                <p className="text-sm text-muted-foreground">{selectedCustomer.email}</p>
               </div>
             )}
           </div>
         </div>
 
         {/* DJ Assignment */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">DJ Assignment</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">DJ Assignment</h3>
           </div>
           <div className="card-body">
             <select
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.dj_id}
               onChange={(e) => handleDJChange(e.target.value)}
             >
-              <option value="" className="bg-dark-800">No DJ assigned...</option>
+              <option value="" className="bg-card">No DJ assigned...</option>
               {djs.map((dj) => (
-                <option key={dj.id} value={dj.id} className="bg-dark-800">
+                <option key={dj.id} value={dj.id} className="bg-card">
                   {dj.name} {dj.dj_code ? `(${dj.dj_code})` : ''}
                 </option>
               ))}
             </select>
 
             {selectedDJ && (
-              <div className="mt-4 p-4 bg-dark-700 border border-dark-500">
-                <p className="font-medium text-white">{selectedDJ.name}</p>
-                <p className="text-sm text-gray-400">{selectedDJ.email || 'No email'}</p>
+              <div className="mt-4 p-4 bg-secondary border border-border/30">
+                <p className="font-medium text-foreground">{selectedDJ.name}</p>
+                <p className="text-sm text-muted-foreground">{selectedDJ.email || 'No email'}</p>
                 {selectedDJ.genre && (
-                  <p className="text-sm text-gray-400">Genre: {selectedDJ.genre}</p>
+                  <p className="text-sm text-muted-foreground">Genre: {selectedDJ.genre}</p>
                 )}
               </div>
             )}
@@ -583,16 +583,16 @@ export default function NewInvoicePage() {
         </div>
 
         {/* Invoice Details */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Invoice Details</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Invoice Details</h3>
           </div>
           <div className="card-body grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
               <label className="label">Invoice Date</label>
               <input
                 type="date"
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.invoice_date}
                 onChange={(e) => setFormData({ ...formData, invoice_date: e.target.value })}
               />
@@ -601,7 +601,7 @@ export default function NewInvoicePage() {
               <label className="label">Due Date</label>
               <input
                 type="date"
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.due_date}
                 onChange={(e) => setFormData({ ...formData, due_date: e.target.value })}
               />
@@ -610,20 +610,20 @@ export default function NewInvoicePage() {
         </div>
 
         {/* Items */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Items</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Items</h3>
           </div>
           <div className="card-body">
             {items.map((item, index) => (
-              <div key={index} className="mb-4 p-4 border border-dark-500">
+              <div key={index} className="mb-4 p-4 border border-border/30">
                 <div className="flex items-start gap-4">
                   <div className="flex-1 grid grid-cols-1 gap-6 sm:grid-cols-12">
                     <div className="sm:col-span-3">
                       <label className="label">Description</label>
                       <input
                         type="text"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.description}
                         onChange={(e) => handleItemChange(index, 'description', e.target.value)}
                         placeholder="Item description"
@@ -633,7 +633,7 @@ export default function NewInvoicePage() {
                       <label className="label">Service Date</label>
                       <input
                         type="date"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.service_date || ''}
                         onChange={(e) => handleItemChange(index, 'service_date', e.target.value)}
                       />
@@ -641,13 +641,13 @@ export default function NewInvoicePage() {
                     <div className="sm:col-span-2">
                       <label className="label">Product</label>
                       <select
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         onChange={(e) => handleProductSelect(index, e.target.value)}
                         value=""
                       >
-                        <option value="" className="bg-dark-800">Select product...</option>
+                        <option value="" className="bg-card">Select product...</option>
                         {products.map((product) => (
-                          <option key={product.id} value={product.id} className="bg-dark-800">
+                          <option key={product.id} value={product.id} className="bg-card">
                             {product.name}
                           </option>
                         ))}
@@ -656,12 +656,12 @@ export default function NewInvoicePage() {
                     <div className="sm:col-span-2">
                       <label className="label">Unit</label>
                       <select
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.unit || 'piece'}
                         onChange={(e) => handleItemChange(index, 'unit', e.target.value)}
                       >
                         {PRODUCT_UNITS.map((unit) => (
-                          <option key={unit.value} value={unit.value} className="bg-dark-800">
+                          <option key={unit.value} value={unit.value} className="bg-card">
                             {unit.label}
                           </option>
                         ))}
@@ -673,7 +673,7 @@ export default function NewInvoicePage() {
                         type="number"
                         min="0"
                         step="0.01"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.quantity}
                         onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
                       />
@@ -684,7 +684,7 @@ export default function NewInvoicePage() {
                         type="number"
                         min="0"
                         step="0.01"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.price}
                         onChange={(e) => handleItemChange(index, 'price', e.target.value)}
                       />
@@ -700,7 +700,7 @@ export default function NewInvoicePage() {
                     </button>
                   </div>
                 </div>
-                <div className="mt-2 text-right text-sm text-gray-400">
+                <div className="mt-2 text-right text-sm text-muted-foreground">
                   Total: {formatCurrency(item.total, formData.currency)}
                 </div>
               </div>
@@ -709,7 +709,7 @@ export default function NewInvoicePage() {
             <button
               type="button"
               onClick={addItem}
-              className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
               Add Item
@@ -718,18 +718,18 @@ export default function NewInvoicePage() {
         </div>
 
         {/* Tax & Currency & Totals */}
-        <div className="card bg-dark-800 border-dark-500">
+        <div className="card bg-card border-border/30">
           <div className="card-body">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div>
                 <label className="label">Tax Type</label>
                 <select
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.tax_type}
                   onChange={(e) => setFormData({ ...formData, tax_type: e.target.value as TaxType })}
                 >
                   {TAX_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value} className="bg-dark-800">
+                    <option key={option.value} value={option.value} className="bg-card">
                       {option.label}
                     </option>
                   ))}
@@ -738,40 +738,40 @@ export default function NewInvoicePage() {
               <div>
                 <label className="label">Currency</label>
                 <select
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.currency}
                   onChange={(e) => setFormData({ ...formData, currency: e.target.value as 'EUR' | 'CHF' })}
                 >
                   {CURRENCIES.map((curr) => (
-                    <option key={curr.value} value={curr.value} className="bg-dark-800">
+                    <option key={curr.value} value={curr.value} className="bg-card">
                       {curr.label}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="text-right space-y-2">
-                <p className="text-gray-400">Subtotal: {formatCurrency(subtotal, formData.currency)}</p>
-                <p className="text-gray-400">{taxLabel}: {formatCurrency(tax, formData.currency)}</p>
-                <p className="text-xl font-bold text-white">Total: {formatCurrency(total, formData.currency)}</p>
+                <p className="text-muted-foreground">Subtotal: {formatCurrency(subtotal, formData.currency)}</p>
+                <p className="text-muted-foreground">{taxLabel}: {formatCurrency(tax, formData.currency)}</p>
+                <p className="text-xl font-bold text-foreground">Total: {formatCurrency(total, formData.currency)}</p>
               </div>
             </div>
 
             {/* AHV Waiver - only for No VAT */}
             {formData.tax_type === 'no_vat' && (
-              <div className="mt-6 pt-6 border-t border-dark-500">
+              <div className="mt-6 pt-6 border-t border-border/30">
                 <div className="flex items-start space-x-3">
                   <input
                     type="checkbox"
                     id="ahv_waiver"
-                    className="h-5 w-5 mt-0.5 bg-dark-800 border-dark-500 rounded cursor-pointer"
+                    className="h-5 w-5 mt-0.5 bg-card border-border/30 rounded cursor-pointer"
                     checked={formData.ahv_waiver}
                     onChange={(e) =>
                       setFormData({ ...formData, ahv_waiver: e.target.checked })
                     }
                   />
-                  <label htmlFor="ahv_waiver" className="text-sm text-gray-300 cursor-pointer select-none">
-                    <span className="font-medium text-white">AHV verzicht</span>
-                    <span className="block text-gray-500 mt-1">
+                  <label htmlFor="ahv_waiver" className="text-sm text-foreground/80 cursor-pointer select-none">
+                    <span className="font-medium text-foreground">AHV verzicht</span>
+                    <span className="block text-muted-foreground mt-1">
                       Self-employment: Social insurance contributions (AHV, IV, EO) are settled by the contractor
                     </span>
                   </label>
@@ -782,12 +782,12 @@ export default function NewInvoicePage() {
         </div>
 
         {/* Notes & Terms */}
-        <div className="card bg-dark-800 border-dark-500">
+        <div className="card bg-card border-border/30">
           <div className="card-body space-y-6">
             <div>
               <label className="label">Notes</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 rows={3}
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -797,7 +797,7 @@ export default function NewInvoicePage() {
             <div>
               <label className="label">Terms & Conditions</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 rows={2}
                 value={formData.terms}
                 onChange={(e) => setFormData({ ...formData, terms: e.target.value })}
@@ -809,14 +809,14 @@ export default function NewInvoicePage() {
 
         {/* Actions */}
         <div className="flex items-center justify-end space-x-3">
-          <Link href="/invoices" className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider">
+          <Link href="/invoices" className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider">
             Cancel
           </Link>
           <button
             type="button"
             onClick={(e) => handleSubmit(e, 'created')}
             disabled={loading}
-            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {loading ? 'Creating...' : 'Create'}
           </button>
@@ -824,7 +824,7 @@ export default function NewInvoicePage() {
             type="button"
             onClick={(e) => handleSubmit(e, 'sent')}
             disabled={loading}
-            className="inline-flex items-center px-4 py-2 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-accent text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {loading ? 'Sending...' : 'Create & Send'}
           </button>
@@ -836,68 +836,68 @@ export default function NewInvoicePage() {
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen px-4">
             <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setShowCompanyModal(false)} />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
+            <div className="relative bg-card border border-border/30 max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-lg font-medium text-white uppercase tracking-wider">New Coworker</h3>
-                <button onClick={() => setShowCompanyModal(false)} className="text-gray-400 hover:text-white">
+                <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">New Coworker</h3>
+                <button onClick={() => setShowCompanyModal(false)} className="text-muted-foreground hover:text-foreground">
                   <XMarkIcon className="h-6 w-6" />
                 </button>
               </div>
               <form onSubmit={handleCreateCompany} className="space-y-6">
                 <div>
                   <label className="label">Coworker Name *</label>
-                  <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCompany.name} onChange={(e) => setNewCompany({...newCompany, name: e.target.value})} />
+                  <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCompany.name} onChange={(e) => setNewCompany({...newCompany, name: e.target.value})} />
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div className="sm:col-span-2">
                     <label className="label">Street *</label>
-                    <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCompany.street} onChange={(e) => setNewCompany({...newCompany, street: e.target.value})} />
+                    <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCompany.street} onChange={(e) => setNewCompany({...newCompany, street: e.target.value})} />
                   </div>
                   <div>
                     <label className="label">Postal Code *</label>
-                    <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCompany.postal_code} onChange={(e) => setNewCompany({...newCompany, postal_code: e.target.value})} />
+                    <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCompany.postal_code} onChange={(e) => setNewCompany({...newCompany, postal_code: e.target.value})} />
                   </div>
                   <div>
                     <label className="label">City *</label>
-                    <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCompany.city} onChange={(e) => setNewCompany({...newCompany, city: e.target.value})} />
+                    <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCompany.city} onChange={(e) => setNewCompany({...newCompany, city: e.target.value})} />
                   </div>
                   <div className="sm:col-span-2">
                     <label className="label">Country *</label>
-                    <select className="input bg-dark-800 border-dark-500 text-white" value={newCompany.country} onChange={(e) => setNewCompany({...newCompany, country: e.target.value})}>
-                      {COUNTRIES.map((c) => <option key={c.code} value={c.code} className="bg-dark-800">{c.name}</option>)}
+                    <select className="input bg-card border-border/30 text-foreground" value={newCompany.country} onChange={(e) => setNewCompany({...newCompany, country: e.target.value})}>
+                      {COUNTRIES.map((c) => <option key={c.code} value={c.code} className="bg-card">{c.name}</option>)}
                     </select>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div>
                     <label className="label">Email *</label>
-                    <input type="email" required className="input bg-dark-800 border-dark-500 text-white" value={newCompany.email} onChange={(e) => setNewCompany({...newCompany, email: e.target.value})} />
+                    <input type="email" required className="input bg-card border-border/30 text-foreground" value={newCompany.email} onChange={(e) => setNewCompany({...newCompany, email: e.target.value})} />
                   </div>
                   <div>
                     <label className="label">Phone</label>
-                    <input type="tel" className="input bg-dark-800 border-dark-500 text-white" value={newCompany.phone} onChange={(e) => setNewCompany({...newCompany, phone: e.target.value})} />
+                    <input type="tel" className="input bg-card border-border/30 text-foreground" value={newCompany.phone} onChange={(e) => setNewCompany({...newCompany, phone: e.target.value})} />
                   </div>
                 </div>
-                <div className="border-t border-dark-500 pt-4 mt-4">
-                  <h4 className="text-sm font-medium text-gray-400 uppercase tracking-wider mb-3">Payment Information</h4>
+                <div className="border-t border-border/30 pt-4 mt-4">
+                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Payment Information</h4>
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <label className="label">Bank Name</label>
-                      <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCompany.bank_name} onChange={(e) => setNewCompany({...newCompany, bank_name: e.target.value})} />
+                      <input type="text" className="input bg-card border-border/30 text-foreground" value={newCompany.bank_name} onChange={(e) => setNewCompany({...newCompany, bank_name: e.target.value})} />
                     </div>
                     <div>
                       <label className="label">IBAN</label>
-                      <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCompany.iban} onChange={(e) => setNewCompany({...newCompany, iban: e.target.value})} />
+                      <input type="text" className="input bg-card border-border/30 text-foreground" value={newCompany.iban} onChange={(e) => setNewCompany({...newCompany, iban: e.target.value})} />
                     </div>
                     <div>
                       <label className="label">BIC / SWIFT</label>
-                      <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCompany.bic} onChange={(e) => setNewCompany({...newCompany, bic: e.target.value})} />
+                      <input type="text" className="input bg-card border-border/30 text-foreground" value={newCompany.bic} onChange={(e) => setNewCompany({...newCompany, bic: e.target.value})} />
                     </div>
                   </div>
                 </div>
                 <div className="flex justify-end space-x-3 pt-6">
-                  <button type="button" onClick={() => setShowCompanyModal(false)} className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">Cancel</button>
-                  <button type="submit" disabled={savingCompany} className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">{savingCompany ? 'Creating...' : 'Create Coworker'}</button>
+                  <button type="button" onClick={() => setShowCompanyModal(false)} className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">Cancel</button>
+                  <button type="submit" disabled={savingCompany} className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">{savingCompany ? 'Creating...' : 'Create Coworker'}</button>
                 </div>
               </form>
             </div>
@@ -910,76 +910,76 @@ export default function NewInvoicePage() {
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen px-4">
             <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setShowCustomerModal(false)} />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
+            <div className="relative bg-card border border-border/30 max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-lg font-medium text-white uppercase tracking-wider">New Customer</h3>
-                <button onClick={() => setShowCustomerModal(false)} className="text-gray-400 hover:text-white">
+                <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">New Customer</h3>
+                <button onClick={() => setShowCustomerModal(false)} className="text-muted-foreground hover:text-foreground">
                   <XMarkIcon className="h-6 w-6" />
                 </button>
               </div>
               <form onSubmit={handleCreateCustomer} className="space-y-6">
                 <div>
                   <label className="label">Customer Name *</label>
-                  <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.company_name} onChange={(e) => setNewCustomer({...newCustomer, company_name: e.target.value})} />
+                  <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCustomer.company_name} onChange={(e) => setNewCustomer({...newCustomer, company_name: e.target.value})} />
                 </div>
                 <div>
                   <label className="label">Contact Person</label>
-                  <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.contact_person} onChange={(e) => setNewCustomer({...newCustomer, contact_person: e.target.value})} />
+                  <input type="text" className="input bg-card border-border/30 text-foreground" value={newCustomer.contact_person} onChange={(e) => setNewCustomer({...newCustomer, contact_person: e.target.value})} />
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div>
                     <label className="label">Email *</label>
-                    <input type="email" required className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.email} onChange={(e) => setNewCustomer({...newCustomer, email: e.target.value})} />
+                    <input type="email" required className="input bg-card border-border/30 text-foreground" value={newCustomer.email} onChange={(e) => setNewCustomer({...newCustomer, email: e.target.value})} />
                   </div>
                   <div>
                     <label className="label">Phone</label>
-                    <input type="tel" className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.phone} onChange={(e) => setNewCustomer({...newCustomer, phone: e.target.value})} />
+                    <input type="tel" className="input bg-card border-border/30 text-foreground" value={newCustomer.phone} onChange={(e) => setNewCustomer({...newCustomer, phone: e.target.value})} />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div className="sm:col-span-2">
                     <label className="label">Street *</label>
-                    <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.street} onChange={(e) => setNewCustomer({...newCustomer, street: e.target.value})} />
+                    <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCustomer.street} onChange={(e) => setNewCustomer({...newCustomer, street: e.target.value})} />
                   </div>
                   <div>
                     <label className="label">Postal Code *</label>
-                    <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.postal_code} onChange={(e) => setNewCustomer({...newCustomer, postal_code: e.target.value})} />
+                    <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCustomer.postal_code} onChange={(e) => setNewCustomer({...newCustomer, postal_code: e.target.value})} />
                   </div>
                   <div>
                     <label className="label">City *</label>
-                    <input type="text" required className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.city} onChange={(e) => setNewCustomer({...newCustomer, city: e.target.value})} />
+                    <input type="text" required className="input bg-card border-border/30 text-foreground" value={newCustomer.city} onChange={(e) => setNewCustomer({...newCustomer, city: e.target.value})} />
                   </div>
                   <div className="sm:col-span-2">
                     <label className="label">Country *</label>
-                    <select className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.country} onChange={(e) => setNewCustomer({...newCustomer, country: e.target.value})}>
-                      {COUNTRIES.map((c) => <option key={c.code} value={c.code} className="bg-dark-800">{c.name}</option>)}
+                    <select className="input bg-card border-border/30 text-foreground" value={newCustomer.country} onChange={(e) => setNewCustomer({...newCustomer, country: e.target.value})}>
+                      {COUNTRIES.map((c) => <option key={c.code} value={c.code} className="bg-card">{c.name}</option>)}
                     </select>
                   </div>
                 </div>
                 <div>
                   <label className="label">Customer Number</label>
-                  <input type="text" className="input bg-dark-700 text-gray-400 border-dark-500" value={newCustomer.customer_number} readOnly />
+                  <input type="text" className="input bg-secondary text-muted-foreground border-border/30" value={newCustomer.customer_number} readOnly />
                 </div>
-                <div className="border-t border-dark-500 pt-4 mt-4">
-                  <h4 className="text-sm font-medium text-gray-400 uppercase tracking-wider mb-3">Payment Information (Optional)</h4>
+                <div className="border-t border-border/30 pt-4 mt-4">
+                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Payment Information (Optional)</h4>
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <label className="label">Bank Name</label>
-                      <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.bank_name} onChange={(e) => setNewCustomer({...newCustomer, bank_name: e.target.value})} />
+                      <input type="text" className="input bg-card border-border/30 text-foreground" value={newCustomer.bank_name} onChange={(e) => setNewCustomer({...newCustomer, bank_name: e.target.value})} />
                     </div>
                     <div>
                       <label className="label">IBAN</label>
-                      <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.iban} onChange={(e) => setNewCustomer({...newCustomer, iban: e.target.value})} />
+                      <input type="text" className="input bg-card border-border/30 text-foreground" value={newCustomer.iban} onChange={(e) => setNewCustomer({...newCustomer, iban: e.target.value})} />
                     </div>
                     <div>
                       <label className="label">BIC / SWIFT</label>
-                      <input type="text" className="input bg-dark-800 border-dark-500 text-white" value={newCustomer.bic} onChange={(e) => setNewCustomer({...newCustomer, bic: e.target.value})} />
+                      <input type="text" className="input bg-card border-border/30 text-foreground" value={newCustomer.bic} onChange={(e) => setNewCustomer({...newCustomer, bic: e.target.value})} />
                     </div>
                   </div>
                 </div>
                 <div className="flex justify-end space-x-3 pt-6">
-                  <button type="button" onClick={() => setShowCustomerModal(false)} className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">Cancel</button>
-                  <button type="submit" disabled={savingCustomer} className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">{savingCustomer ? 'Creating...' : 'Create Customer'}</button>
+                  <button type="button" onClick={() => setShowCustomerModal(false)} className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">Cancel</button>
+                  <button type="submit" disabled={savingCustomer} className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">{savingCustomer ? 'Creating...' : 'Create Customer'}</button>
                 </div>
               </form>
             </div>

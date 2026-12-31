@@ -25,7 +25,7 @@ import {
 import { CheckCircleIcon as CheckCircleSolid } from '@heroicons/react/24/solid';
 
 const ORDER_STATUS_COLORS: Record<string, string> = {
-  open: 'bg-blue-900/30 text-blue-400 border-blue-800',
+  open: 'bg-blue-900/30 text-primary border-blue-800',
   in_progress: 'bg-yellow-900/30 text-yellow-400 border-yellow-800',
   completed: 'bg-green-900/30 text-green-400 border-green-800',
   cancelled: 'bg-red-900/30 text-red-400 border-red-800',
@@ -159,8 +159,8 @@ export default function OrderDetailPage() {
 
   const getOfferStatusColor = (status: string) => {
     const map: Record<string, string> = {
-      draft: 'bg-gray-900/30 text-gray-400 border-gray-800',
-      sent: 'bg-blue-900/30 text-blue-400 border-blue-800',
+      draft: 'bg-gray-900/30 text-muted-foreground border-gray-800',
+      sent: 'bg-blue-900/30 text-primary border-blue-800',
       accepted: 'bg-green-900/30 text-green-400 border-green-800',
       rejected: 'bg-red-900/30 text-red-400 border-red-800',
     };
@@ -264,12 +264,12 @@ export default function OrderDetailPage() {
       {/* Header */}
       <div className="md:flex md:items-start md:justify-between gap-4">
         <div className="flex-1 min-w-0">
-          <Link href="/agency" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/agency" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Agency
           </Link>
           <div className="flex items-center gap-3 flex-wrap">
-            <h2 className="text-2xl font-bold text-white uppercase tracking-tight">{order.title}</h2>
+            <h2 className="page-title text-3xl">{order.title}</h2>
             <select
               value={order.status}
               onChange={(e) => handleStatusChange(e.target.value)}
@@ -285,13 +285,13 @@ export default function OrderDetailPage() {
             </select>
           </div>
           {order.description && (
-            <p className="mt-2 text-sm text-gray-400 max-w-2xl">{order.description}</p>
+            <p className="mt-2 text-sm text-muted-foreground max-w-2xl">{order.description}</p>
           )}
         </div>
         <div className="mt-4 md:mt-0 flex gap-3">
           <button
             onClick={handleDeleteOrder}
-            className="inline-flex items-center px-4 py-2 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <TrashIcon className="-ml-1 mr-2 h-4 w-4" />
             Delete
@@ -300,10 +300,10 @@ export default function OrderDetailPage() {
       </div>
 
       {/* Progress Checklist */}
-      <div className="rounded-xl bg-[#0a0a0a] border border-white/5 p-5">
+      <div className="rounded-xl bg-background border border-white/5 p-5">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-medium text-white uppercase tracking-wider">Order Progress</h3>
-          <span className="text-xs text-gray-500">
+          <h3 className="text-sm font-medium text-foreground uppercase tracking-wider">Order Progress</h3>
+          <span className="text-xs text-muted-foreground">
             {[
               offers.length > 0,
               contracts.length > 0,
@@ -312,7 +312,7 @@ export default function OrderDetailPage() {
             ].filter(Boolean).length} / 4 completed
           </span>
         </div>
-        <div className="w-full bg-[#1a1a1a] rounded-full h-2 mb-5">
+        <div className="w-full bg-card rounded-full h-2 mb-5">
           <div
             className="bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] h-2 rounded-full transition-all duration-500"
             style={{
@@ -357,9 +357,9 @@ export default function OrderDetailPage() {
               {item.done ? (
                 <CheckCircleSolid className="h-5 w-5 text-green-400 flex-shrink-0" />
               ) : (
-                <CircleStackIcon className="h-5 w-5 text-gray-600 flex-shrink-0" />
+                <CircleStackIcon className="h-5 w-5 text-muted-foreground/60 flex-shrink-0" />
               )}
-              <span className={`text-xs font-medium ${item.done ? 'text-green-300' : 'text-gray-400'}`}>
+              <span className={`text-xs font-medium ${item.done ? 'text-green-300' : 'text-muted-foreground'}`}>
                 {item.label}
               </span>
             </button>
@@ -369,38 +369,38 @@ export default function OrderDetailPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-lg bg-[#0a0a0a] border border-white/5 p-4">
-          <div className="flex items-center gap-2 text-gray-500 mb-1">
+        <div className="rounded-lg bg-background border border-white/5 p-4">
+          <div className="flex items-center gap-2 text-muted-foreground mb-1">
             <CurrencyDollarIcon className="h-4 w-4" />
             <span className="text-xs uppercase tracking-wider">Invoices</span>
           </div>
-          <p className="text-xl font-bold text-white">{invoices.length}</p>
+          <p className="text-xl font-bold text-foreground">{invoices.length}</p>
         </div>
-        <div className="rounded-lg bg-[#0a0a0a] border border-white/5 p-4">
-          <div className="flex items-center gap-2 text-gray-500 mb-1">
+        <div className="rounded-lg bg-background border border-white/5 p-4">
+          <div className="flex items-center gap-2 text-muted-foreground mb-1">
             <DocumentTextIcon className="h-4 w-4" />
             <span className="text-xs uppercase tracking-wider">Offers</span>
           </div>
-          <p className="text-xl font-bold text-white">{offers.length}</p>
+          <p className="text-xl font-bold text-foreground">{offers.length}</p>
         </div>
-        <div className="rounded-lg bg-[#0a0a0a] border border-white/5 p-4">
-          <div className="flex items-center gap-2 text-gray-500 mb-1">
+        <div className="rounded-lg bg-background border border-white/5 p-4">
+          <div className="flex items-center gap-2 text-muted-foreground mb-1">
             <DocumentCheckIcon className="h-4 w-4" />
             <span className="text-xs uppercase tracking-wider">Contracts</span>
           </div>
-          <p className="text-xl font-bold text-white">{contracts.length}</p>
+          <p className="text-xl font-bold text-foreground">{contracts.length}</p>
         </div>
-        <div className="rounded-lg bg-[#0a0a0a] border border-white/5 p-4">
-          <div className="flex items-center gap-2 text-gray-500 mb-1">
+        <div className="rounded-lg bg-background border border-white/5 p-4">
+          <div className="flex items-center gap-2 text-muted-foreground mb-1">
             <CalendarIcon className="h-4 w-4" />
             <span className="text-xs uppercase tracking-wider">Bookings</span>
           </div>
-          <p className="text-xl font-bold text-white">{bookings.length}</p>
+          <p className="text-xl font-bold text-foreground">{bookings.length}</p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-dark-500 overflow-x-auto">
+      <div className="flex border-b border-border/30 overflow-x-auto">
         {[
           { key: 'overview', label: 'Overview', icon: ClipboardDocumentListIcon },
           { key: 'invoices', label: 'Invoices', icon: CurrencyDollarIcon },
@@ -413,8 +413,8 @@ export default function OrderDetailPage() {
             onClick={() => setActiveTab(tab.key as any)}
             className={`px-4 md:px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors flex items-center gap-2 whitespace-nowrap ${
               activeTab === tab.key
-                ? 'text-white border-b-2 border-white'
-                : 'text-gray-500 hover:text-gray-300'
+                ? 'text-foreground border-b-2 border-white'
+                : 'text-muted-foreground hover:text-foreground/80'
             }`}
           >
             <tab.icon className="h-4 w-4" />
@@ -426,96 +426,96 @@ export default function OrderDetailPage() {
       {/* Overview Tab */}
       {activeTab === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="card bg-dark-800">
+          <div className="card bg-card">
             <div className="card-body space-y-4">
-              <h3 className="text-lg font-medium text-white">Order Details</h3>
+              <h3 className="text-lg font-medium text-foreground">Order Details</h3>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-sm text-gray-400">Customer</span>
-                  <span className="text-sm text-white">
+                  <span className="text-sm text-muted-foreground">Customer</span>
+                  <span className="text-sm text-foreground">
                     {order.customer ? (
-                      <Link href={`/customer-detail/${order.customer_id}`} className="text-blue-400 hover:text-blue-300">
+                      <Link href={`/customer-detail/${order.customer_id}`} className="text-primary hover:text-accent">
                         {order.customer.company_name}
                       </Link>
                     ) : '-'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm text-gray-400">DJ</span>
-                  <span className="text-sm text-white">
+                  <span className="text-sm text-muted-foreground">DJ</span>
+                  <span className="text-sm text-foreground">
                     {order.dj ? order.dj.name : '-'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm text-gray-400">Status</span>
-                  <span className="text-sm text-white">{ORDER_STATUS_OPTIONS.find((o) => o.value === order.status)?.label}</span>
+                  <span className="text-sm text-muted-foreground">Status</span>
+                  <span className="text-sm text-foreground">{ORDER_STATUS_OPTIONS.find((o) => o.value === order.status)?.label}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm text-gray-400">Budget</span>
-                  <span className="text-sm text-white">{order.total_budget ? `${order.total_budget.toFixed(2)}` : '-'}</span>
+                  <span className="text-sm text-muted-foreground">Budget</span>
+                  <span className="text-sm text-foreground">{order.total_budget ? `${order.total_budget.toFixed(2)}` : '-'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm text-gray-400">Created</span>
-                  <span className="text-sm text-white">{new Date(order.created_at).toLocaleDateString('de-DE')}</span>
+                  <span className="text-sm text-muted-foreground">Created</span>
+                  <span className="text-sm text-foreground">{new Date(order.created_at).toLocaleDateString('de-DE')}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="card bg-dark-800">
+          <div className="card bg-card">
             <div className="card-body space-y-4">
-              <h3 className="text-lg font-medium text-white">Quick Links</h3>
+              <h3 className="text-lg font-medium text-foreground">Quick Links</h3>
               <div className="space-y-2">
                 <Link
                   href={`/invoices/new?order_id=${orderId}`}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-[#0a0a0a] border border-white/5 hover:border-white/20 transition-colors"
+                  className="flex items-center gap-3 p-3 rounded-lg bg-background border border-white/5 hover:border-white/20 transition-colors"
                 >
-                  <CurrencyDollarIcon className="h-5 w-5 text-blue-400" />
+                  <CurrencyDollarIcon className="h-5 w-5 text-primary" />
                   <div>
-                    <p className="text-sm font-medium text-white">Create Invoice</p>
-                    <p className="text-xs text-gray-500">Bill the customer for this order</p>
+                    <p className="text-sm font-medium text-foreground">Create Invoice</p>
+                    <p className="text-xs text-muted-foreground">Bill the customer for this order</p>
                   </div>
                 </Link>
                 <button
                   onClick={() => setShowOfferModal(true)}
-                  className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#0a0a0a] border border-white/5 hover:border-white/20 transition-colors text-left"
+                  className="w-full flex items-center gap-3 p-3 rounded-lg bg-background border border-white/5 hover:border-white/20 transition-colors text-left"
                 >
-                  <DocumentTextIcon className="h-5 w-5 text-blue-400" />
+                  <DocumentTextIcon className="h-5 w-5 text-primary" />
                   <div>
-                    <p className="text-sm font-medium text-white">Create Offer</p>
-                    <p className="text-xs text-gray-500">Send a quote to the customer</p>
+                    <p className="text-sm font-medium text-foreground">Create Offer</p>
+                    <p className="text-xs text-muted-foreground">Send a quote to the customer</p>
                   </div>
                 </button>
                 <Link
                   href={`/bookings/new?order_id=${orderId}`}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-[#0a0a0a] border border-white/5 hover:border-white/20 transition-colors"
+                  className="flex items-center gap-3 p-3 rounded-lg bg-background border border-white/5 hover:border-white/20 transition-colors"
                 >
-                  <CalendarIcon className="h-5 w-5 text-blue-400" />
+                  <CalendarIcon className="h-5 w-5 text-primary" />
                   <div>
-                    <p className="text-sm font-medium text-white">Create Booking</p>
-                    <p className="text-xs text-gray-500">Add a DJ booking to this order</p>
+                    <p className="text-sm font-medium text-foreground">Create Booking</p>
+                    <p className="text-xs text-muted-foreground">Add a DJ booking to this order</p>
                   </div>
                 </Link>
                 {rider ? (
                   <Link
                     href={`/agency/orders/${orderId}/rider`}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-[#0a0a0a] border border-teal-500/30 hover:border-teal-400/50 transition-colors"
+                    className="flex items-center gap-3 p-3 rounded-lg bg-background border border-teal-500/30 hover:border-teal-400/50 transition-colors"
                   >
-                    <ClipboardDocumentListIcon className="h-5 w-5 text-teal-400" />
+                    <ClipboardDocumentListIcon className="h-5 w-5 text-emerald-400" />
                     <div>
-                      <p className="text-sm font-medium text-white">Open DJ Rider</p>
-                      <p className="text-xs text-gray-500">View and edit advancing details</p>
+                      <p className="text-sm font-medium text-foreground">Open DJ Rider</p>
+                      <p className="text-xs text-muted-foreground">View and edit advancing details</p>
                     </div>
                   </Link>
                 ) : (
                   <button
                     onClick={handleCreateRider}
-                    className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#0a0a0a] border border-white/5 hover:border-teal-400/50 transition-colors text-left"
+                    className="w-full flex items-center gap-3 p-3 rounded-lg bg-background border border-white/5 hover:border-teal-400/50 transition-colors text-left"
                   >
-                    <ClipboardDocumentListIcon className="h-5 w-5 text-teal-400" />
+                    <ClipboardDocumentListIcon className="h-5 w-5 text-emerald-400" />
                     <div>
-                      <p className="text-sm font-medium text-white">Create DJ Rider</p>
-                      <p className="text-xs text-gray-500">Set up advancing for this order</p>
+                      <p className="text-sm font-medium text-foreground">Create DJ Rider</p>
+                      <p className="text-xs text-muted-foreground">Set up advancing for this order</p>
                     </div>
                   </button>
                 )}
@@ -529,50 +529,50 @@ export default function OrderDetailPage() {
       {activeTab === 'invoices' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg font-medium text-white">Invoices</h3>
+            <h3 className="text-lg font-medium text-foreground">Invoices</h3>
             <Link
               href={`/invoices/new?order_id=${orderId}`}
-              className="inline-flex items-center px-3 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-3 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
               New Invoice
             </Link>
           </div>
           {invoices.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No invoices yet. Create one from the Overview tab.</p>
+            <p className="text-muted-foreground text-center py-8">No invoices yet. Create one from the Overview tab.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full">
                 <thead>
-                  <tr className="border-b border-dark-500">
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Number</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Amount</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Due Date</th>
-                    <th className="table-cell text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+                  <tr className="border-b border-border/30">
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Number</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Amount</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Due Date</th>
+                    <th className="table-cell text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {invoices.map((inv) => (
-                    <tr key={inv.id} className="border-b border-dark-500 hover:bg-dark-800/50">
+                    <tr key={inv.id} className="border-b border-border/30 hover:bg-card/50">
                       <td className="table-cell">
-                        <Link href={`/invoices/${inv.id}`} className="text-white font-medium hover:underline">
+                        <Link href={`/invoices/${inv.id}`} className="text-foreground font-medium hover:underline">
                           {inv.invoice_number}
                         </Link>
                       </td>
-                      <td className="table-cell text-gray-400">{inv.total?.toFixed(2)} {inv.currency}</td>
+                      <td className="table-cell text-muted-foreground">{inv.total?.toFixed(2)} {inv.currency}</td>
                       <td className="table-cell">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
                           inv.status === 'paid' ? 'bg-green-900/30 text-green-400 border-green-800' :
-                          inv.status === 'sent' ? 'bg-blue-900/30 text-blue-400 border-blue-800' :
-                          'bg-gray-900/30 text-gray-400 border-gray-800'
+                          inv.status === 'sent' ? 'bg-blue-900/30 text-primary border-blue-800' :
+                          'bg-gray-900/30 text-muted-foreground border-gray-800'
                         }`}>
                           {inv.status}
                         </span>
                       </td>
-                      <td className="table-cell text-gray-400">{new Date(inv.due_date).toLocaleDateString('de-DE')}</td>
+                      <td className="table-cell text-muted-foreground">{new Date(inv.due_date).toLocaleDateString('de-DE')}</td>
                       <td className="table-cell text-right">
-                        <Link href={`/invoices/${inv.id}`} className="text-blue-400 hover:text-blue-300 text-sm">
+                        <Link href={`/invoices/${inv.id}`} className="text-primary hover:text-accent text-sm">
                           View
                         </Link>
                       </td>
@@ -589,40 +589,40 @@ export default function OrderDetailPage() {
       {activeTab === 'offers' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg font-medium text-white">Offers</h3>
+            <h3 className="text-lg font-medium text-foreground">Offers</h3>
             <button
               onClick={() => setShowOfferModal(true)}
-              className="inline-flex items-center px-3 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-3 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
               New Offer
             </button>
           </div>
           {offers.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No offers yet.</p>
+            <p className="text-muted-foreground text-center py-8">No offers yet.</p>
           ) : (
             <div className="space-y-3">
               {offers.map((offer) => (
-                <div key={offer.id} className="rounded-lg bg-[#0a0a0a] border border-white/5 p-4">
+                <div key={offer.id} className="rounded-lg bg-background border border-white/5 p-4">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-medium text-white">{offer.title}</p>
+                        <p className="text-sm font-medium text-foreground">{offer.title}</p>
                         <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${getOfferStatusColor(offer.status)}`}>
                           {OFFER_STATUS_OPTIONS.find((o) => o.value === offer.status)?.label}
                         </span>
                       </div>
                       {offer.description && (
-                        <p className="text-xs text-gray-500 mt-1">{offer.description}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{offer.description}</p>
                       )}
-                      <p className="text-sm text-blue-400 font-semibold mt-2">{offer.amount.toFixed(2)}</p>
+                      <p className="text-sm text-primary font-semibold mt-2">{offer.amount.toFixed(2)}</p>
                       {offer.valid_until && (
-                        <p className="text-xs text-gray-500">Valid until {new Date(offer.valid_until).toLocaleDateString('de-DE')}</p>
+                        <p className="text-xs text-muted-foreground">Valid until {new Date(offer.valid_until).toLocaleDateString('de-DE')}</p>
                       )}
                     </div>
                     <button
                       onClick={() => handleDeleteOffer(offer.id)}
-                      className="text-gray-500 hover:text-red-400 transition-colors"
+                      className="text-muted-foreground hover:text-red-400 transition-colors"
                     >
                       <TrashIcon className="h-4 w-4" />
                     </button>
@@ -638,48 +638,48 @@ export default function OrderDetailPage() {
       {activeTab === 'contracts' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg font-medium text-white">Contracts</h3>
+            <h3 className="text-lg font-medium text-foreground">Contracts</h3>
             <Link
               href={`/contracts/new?order_id=${orderId}`}
-              className="inline-flex items-center px-3 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-3 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
               New Contract
             </Link>
           </div>
           {contracts.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No contracts yet.</p>
+            <p className="text-muted-foreground text-center py-8">No contracts yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full">
                 <thead>
-                  <tr className="border-b border-dark-500">
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Title</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Created</th>
-                    <th className="table-cell text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+                  <tr className="border-b border-border/30">
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Title</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Created</th>
+                    <th className="table-cell text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {contracts.map((c) => (
-                    <tr key={c.id} className="border-b border-dark-500 hover:bg-dark-800/50">
+                    <tr key={c.id} className="border-b border-border/30 hover:bg-card/50">
                       <td className="table-cell">
-                        <Link href={`/contracts/${c.id}`} className="text-white font-medium hover:underline">
+                        <Link href={`/contracts/${c.id}`} className="text-foreground font-medium hover:underline">
                           {c.title}
                         </Link>
                       </td>
                       <td className="table-cell">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
                           c.status === 'signed' ? 'bg-green-900/30 text-green-400 border-green-800' :
-                          c.status === 'sent' ? 'bg-blue-900/30 text-blue-400 border-blue-800' :
-                          'bg-gray-900/30 text-gray-400 border-gray-800'
+                          c.status === 'sent' ? 'bg-blue-900/30 text-primary border-blue-800' :
+                          'bg-gray-900/30 text-muted-foreground border-gray-800'
                         }`}>
                           {c.status}
                         </span>
                       </td>
-                      <td className="table-cell text-gray-400">{new Date(c.created_at).toLocaleDateString('de-DE')}</td>
+                      <td className="table-cell text-muted-foreground">{new Date(c.created_at).toLocaleDateString('de-DE')}</td>
                       <td className="table-cell text-right">
-                        <Link href={`/contracts/${c.id}`} className="text-blue-400 hover:text-blue-300 text-sm">
+                        <Link href={`/contracts/${c.id}`} className="text-primary hover:text-accent text-sm">
                           View
                         </Link>
                       </td>
@@ -696,39 +696,39 @@ export default function OrderDetailPage() {
       {activeTab === 'bookings' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-lg font-medium text-white">Bookings</h3>
+            <h3 className="text-lg font-medium text-foreground">Bookings</h3>
             <Link
               href={`/bookings/new?order_id=${orderId}`}
-              className="inline-flex items-center px-3 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-3 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
               New Booking
             </Link>
           </div>
           {bookings.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No bookings yet.</p>
+            <p className="text-muted-foreground text-center py-8">No bookings yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full">
                 <thead>
-                  <tr className="border-b border-dark-500">
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Event</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Date</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">DJ</th>
-                    <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                    <th className="table-cell text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Fee</th>
+                  <tr className="border-b border-border/30">
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Event</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Date</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">DJ</th>
+                    <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                    <th className="table-cell text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">Fee</th>
                   </tr>
                 </thead>
                 <tbody>
                   {bookings.map((b) => (
-                    <tr key={b.id} className="border-b border-dark-500 hover:bg-dark-800/50">
+                    <tr key={b.id} className="border-b border-border/30 hover:bg-card/50">
                       <td className="table-cell">
-                        <Link href={`/bookings/${b.id}`} className="text-white font-medium hover:underline">
+                        <Link href={`/bookings/${b.id}`} className="text-foreground font-medium hover:underline">
                           {b.event_name}
                         </Link>
                       </td>
-                      <td className="table-cell text-gray-400">{new Date(b.start_date).toLocaleDateString('de-DE')}</td>
-                      <td className="table-cell text-gray-400">{b.dj?.name || '-'}</td>
+                      <td className="table-cell text-muted-foreground">{new Date(b.start_date).toLocaleDateString('de-DE')}</td>
+                      <td className="table-cell text-muted-foreground">{b.dj?.name || '-'}</td>
                       <td className="table-cell">
                         <span
                           className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border"
@@ -741,7 +741,7 @@ export default function OrderDetailPage() {
                           {BOOKING_STATUS_LABELS[b.status]}
                         </span>
                       </td>
-                      <td className="table-cell text-right text-white">{b.fee?.toFixed(2)}</td>
+                      <td className="table-cell text-right text-foreground">{b.fee?.toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -754,10 +754,10 @@ export default function OrderDetailPage() {
       {/* Offer Modal */}
       {showOfferModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-xl bg-[#1a1a1a] border border-white/10 overflow-hidden">
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white uppercase tracking-tight">New Offer</h3>
-              <button onClick={() => setShowOfferModal(false)} className="text-gray-400 hover:text-white">
+          <div className="w-full max-w-lg rounded-xl bg-card border border-border/30 overflow-hidden">
+            <div className="flex items-center justify-between p-5 border-b border-border/30">
+              <h3 className="text-lg font-bold text-foreground uppercase tracking-tight">New Offer</h3>
+              <button onClick={() => setShowOfferModal(false)} className="text-muted-foreground hover:text-foreground">
                 <ArrowLeftIcon className="h-5 w-5" />
               </button>
             </div>
@@ -806,14 +806,14 @@ export default function OrderDetailPage() {
                 <button
                   type="button"
                   onClick={() => setShowOfferModal(false)}
-                  className="px-4 py-2 border border-dark-500 text-gray-300 hover:text-white transition-colors text-sm"
+                  className="px-4 py-2 border border-border/30 text-foreground/80 hover:text-foreground transition-colors text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingOffer}
-                  className="px-4 py-2 bg-[#2563eb] text-white rounded-lg text-sm font-medium hover:opacity-90 disabled:opacity-50"
+                  className="px-4 py-2 bg-[#2563eb] text-foreground rounded-lg text-sm font-medium hover:opacity-90 disabled:opacity-50"
                 >
                   {savingOffer ? 'Saving...' : 'Create Offer'}
                 </button>

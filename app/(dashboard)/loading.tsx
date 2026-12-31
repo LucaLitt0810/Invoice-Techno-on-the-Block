@@ -1,7 +1,8 @@
 export default function DashboardLoading() {
   return (
-    <div className="flex items-center justify-center h-64">
-      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+    <div className="flex h-64 flex-col items-center justify-center gap-4">
+      <div className="h-10 w-10 animate-spin rounded-full border border-border border-t-primary" />
+      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">Daten werden geladen</p>
     </div>
   );
 }

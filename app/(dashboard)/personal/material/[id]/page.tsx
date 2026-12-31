@@ -22,7 +22,7 @@ const emptyEntry: EntryDraft = {
   notes: '',
 };
 
-const inputClass = 'w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-[#d0ff59] focus:outline-none';
+const inputClass = 'w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none';
 
 export default function MaterialListPage() {
   const params = useParams();
@@ -124,59 +124,59 @@ export default function MaterialListPage() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#d0ff59] border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
   }
 
   if (!list) {
-    return <div className="py-16 text-center text-gray-400">Materialliste nicht gefunden.</div>;
+    return <div className="py-16 text-center text-muted-foreground">Materialliste nicht gefunden.</div>;
   }
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/personal/material" className="mb-3 inline-flex items-center text-sm text-gray-400 hover:text-white">
+          <Link href="/personal/material" className="mb-3 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeftIcon className="mr-2 h-4 w-4" /> Zurück zur Materialverwaltung
           </Link>
-          <h1 className="text-2xl font-bold text-white">Materialliste</h1>
-          <p className="mt-1 text-sm text-gray-400">Gegenstände, Unterschriften und Notizen digital erfassen.</p>
+          <h1 className="page-title text-3xl">Materialliste</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Gegenstände, Unterschriften und Notizen digital erfassen.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href={`/api/personal/material-list/pdf?list=${listId}`} target="_blank" rel="noreferrer"
-            className="flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-white hover:bg-white hover:text-black">
+            className="flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-foreground hover:bg-white hover:text-black">
             <DocumentArrowDownIcon className="h-4 w-4" /> PDF
           </a>
           <button type="submit" disabled={saving}
-            className="rounded-lg bg-[#d0ff59] px-4 py-2 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50">
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50">
             {saving ? 'Speichern...' : 'Speichern'}
           </button>
         </div>
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-[#1a1a1a] p-4">
+      <div className="rounded-xl border border-border/30 bg-card p-4">
         <div className="flex flex-wrap gap-4">
           <div className="min-w-56 flex-1">
-            <label className="mb-1 block text-xs text-gray-400">Event Name</label>
+            <label className="mb-1 block text-xs text-muted-foreground">Event Name</label>
             <input className={inputClass} value={list.event_name} required
               onChange={(e) => setList({ ...list, event_name: e.target.value })} />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-gray-400">Datum</label>
+            <label className="mb-1 block text-xs text-muted-foreground">Datum</label>
             <input type="date" className={inputClass} value={list.event_date} required
               onChange={(e) => setList({ ...list, event_date: e.target.value })} />
           </div>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10">
+      <div className="overflow-x-auto rounded-xl border border-border/30">
         {employees.length === 0 ? (
-          <div className="p-8 text-center text-gray-500">Keine Mitarbeiter vorhanden.</div>
+          <div className="p-8 text-center text-muted-foreground">Keine Mitarbeiter vorhanden.</div>
         ) : (
           <table className="w-full min-w-[1100px]">
             <thead>
-              <tr className="border-b border-white/10 bg-white/[0.02] text-left text-xs text-gray-400">
+              <tr className="border-b border-border/30 bg-white/[0.02] text-left text-xs text-muted-foreground">
                 <th className="px-4 py-3 font-medium">Name</th>
                 <th className="px-4 py-3 font-medium">Gegenstände</th>
                 <th className="px-4 py-3 font-medium">Unterschrift Ausgabe</th>
@@ -189,7 +189,7 @@ export default function MaterialListPage() {
                 const entry = entries[employee.id] || emptyEntry;
                 return (
                   <tr key={employee.id} className="align-top hover:bg-white/[0.02]">
-                    <td className="px-4 py-3 text-sm font-medium text-white">{employee.last_name}, {employee.first_name}</td>
+                    <td className="px-4 py-3 text-sm font-medium text-foreground">{employee.last_name}, {employee.first_name}</td>
                     <td className="px-4 py-3">
                       <textarea rows={2} value={entry.items} onChange={(e) => updateEntry(employee.id, { items: e.target.value })}
                         placeholder="z.B. Funkgerät (2)" className={`${inputClass} min-w-52 resize-y`} />

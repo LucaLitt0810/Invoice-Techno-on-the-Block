@@ -33,58 +33,44 @@ export default function ResetPasswordPage() {
 
   if (sent) {
     return (
-      <>
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/20 mb-5">
-            <svg className="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+      <div className="card-glass animate-fade-in-up">
+        <div className="border-b border-border/20 p-6 sm:p-8">
+          <p className="eyebrow"><span className="text-accent">03</span> / Recovery status</p>
+          <div className="mt-8 flex h-14 w-14 items-center justify-center border border-accent/40 bg-accent/10">
+            <svg className="h-6 w-6 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <div className="text-xl font-bold tracking-wide text-blue-400">Techno on the Block</div>
-          <div className="text-sm font-medium text-gray-500 uppercase tracking-widest mt-1">Workspace</div>
+          <h1 className="auth-title mt-7 text-3xl sm:text-4xl">Check your email</h1>
         </div>
-
-        <div className="card-glass p-8 text-center space-y-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-500/10 border border-green-500/20">
-            <svg className="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div>
-            <h2 className="text-2xl font-bold uppercase tracking-wider mb-2">Check your email</h2>
-            <p className="text-gray-400 text-sm">
-              We&apos;ve sent password reset instructions to <span className="text-white">{email}</span>
-            </p>
-          </div>
-          <Link href="/login" className="btn-secondary w-full inline-flex">
+        <div className="p-6 sm:p-8">
+          <p className="text-sm leading-7 text-muted-foreground">
+            We&apos;ve sent password reset instructions to{' '}
+            <span className="break-all font-medium text-foreground">{email}</span>.
+          </p>
+          <Link href="/login" className="btn-primary mt-8 w-full">
             Return to sign in
           </Link>
         </div>
-      </>
+      </div>
     );
   }
 
   return (
-    <>
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/20 mb-5">
-          <svg className="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
-          </svg>
-        </div>
-        <div className="text-xl font-bold tracking-wide text-blue-400">Techno on the Block</div>
-        <div className="text-sm font-medium text-gray-500 uppercase tracking-widest mt-1">Workspace</div>
-      </div>
-
-      <div className="card-glass p-8">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold uppercase tracking-wider mb-2">Reset Password</h2>
-          <p className="text-gray-400 text-sm">
+    <div className="animate-fade-in-up">
+      <div className="card-glass">
+        <div className="border-b border-border/20 p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-4">
+            <p className="eyebrow"><span className="text-accent">03</span> / Account recovery</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Reset</span>
+          </div>
+          <h1 className="auth-title mt-6 text-3xl sm:text-4xl">Reset password</h1>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">
             Enter your email address and we&apos;ll send you instructions to reset your password.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-8">
           <div>
             <label htmlFor="email" className="label">Email Address</label>
             <input
@@ -103,18 +89,22 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full"
+            className="btn-primary group w-full"
           >
-            {loading ? 'Sending...' : 'Send reset instructions'}
+            <span>{loading ? 'Sending...' : 'Send reset instructions'}</span>
+            {!loading && <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>}
           </button>
 
-          <div className="text-center">
-            <Link href="/login" className="text-sm text-gray-400 hover:text-white transition-colors">
+          <div className="border-t border-border/20 pt-5 text-center">
+            <Link
+              href="/login"
+              className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
               Back to sign in
             </Link>
           </div>
         </form>
       </div>
-    </>
+    </div>
   );
 }

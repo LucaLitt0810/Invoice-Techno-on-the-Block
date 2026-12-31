@@ -207,8 +207,8 @@ export default function ApplicantDetailPage() {
   if (!applicant) {
     return (
       <div className="text-center py-16">
-        <p className="text-gray-400">Bewerbung nicht gefunden.</p>
-        <Link href="/personal/applications" className="text-blue-400 hover:text-blue-300 mt-2 inline-block">Zurück</Link>
+        <p className="text-muted-foreground">Bewerbung nicht gefunden.</p>
+        <Link href="/personal/applications" className="text-primary hover:text-accent mt-2 inline-block">Zurück</Link>
       </div>
     );
   }
@@ -217,15 +217,15 @@ export default function ApplicantDetailPage() {
     <div className="max-w-5xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/personal/applications" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/personal/applications" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Zurück zu Bewerbungen
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             {applicant.first_name} {applicant.last_name}
           </h2>
-          <p className="text-sm text-gray-400">
-            Status: <span className="text-white">{getStatusOption(applicant.status)?.label}</span>
+          <p className="text-sm text-muted-foreground">
+            Status: <span className="text-foreground">{getStatusOption(applicant.status)?.label}</span>
             {' | '}
             {applicant.desired_department?.name || 'Keine Wunschabteilung'}
           </p>
@@ -233,7 +233,7 @@ export default function ApplicantDetailPage() {
         <div className="mt-4 flex md:mt-0 md:ml-4 space-x-3 flex-wrap gap-y-2">
           <Link
             href={`/personal/applications/${applicant.id}/edit`}
-            className="inline-flex items-center px-4 py-2 border border-white text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PencilIcon className="-ml-1 mr-2 h-5 w-5" />
             Bearbeiten
@@ -241,14 +241,14 @@ export default function ApplicantDetailPage() {
           <button
             onClick={handleHire}
             disabled={hiring}
-            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             <CheckCircleIcon className="-ml-1 mr-2 h-5 w-5" />
             {hiring ? 'Übernehmen...' : 'Übernehmen'}
           </button>
           <button
             onClick={handleDelete}
-            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <TrashIcon className="-ml-1 mr-2 h-5 w-5" />
             Löschen
@@ -256,11 +256,11 @@ export default function ApplicantDetailPage() {
         </div>
       </div>
 
-      <div className="flex border-b border-dark-500">
+      <div className="flex border-b border-border/30">
         <button
           onClick={() => setActiveTab('overview')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors ${
-            activeTab === 'overview' ? 'text-white border-b-2 border-white' : 'text-gray-500 hover:text-gray-300'
+            activeTab === 'overview' ? 'text-foreground border-b-2 border-white' : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           Übersicht
@@ -268,7 +268,7 @@ export default function ApplicantDetailPage() {
         <button
           onClick={() => setActiveTab('documents')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors ${
-            activeTab === 'documents' ? 'text-white border-b-2 border-white' : 'text-gray-500 hover:text-gray-300'
+            activeTab === 'documents' ? 'text-foreground border-b-2 border-white' : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           Dokumente
@@ -278,34 +278,34 @@ export default function ApplicantDetailPage() {
       {activeTab === 'overview' && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="card bg-dark-800">
+            <div className="card bg-card">
               <div className="card-body space-y-4">
-                <h3 className="text-lg font-medium text-white">Persönliche Informationen</h3>
+                <h3 className="text-lg font-medium text-foreground">Persönliche Informationen</h3>
                 <dl className="space-y-3">
-                  <div><dt className="text-xs text-gray-500 uppercase">E-Mail</dt><dd className="text-white">{applicant.email}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Telefon</dt><dd className="text-white">{applicant.phone || '-'}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Adresse</dt><dd className="text-white">{applicant.street}, {applicant.postal_code} {applicant.city}, {applicant.country}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Eintrittsdatum / Verfügbar ab</dt><dd className="text-white">{new Date(applicant.entry_date).toLocaleDateString('de-DE')}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Geburtsdatum</dt><dd className="text-white">{applicant.birth_date ? new Date(applicant.birth_date).toLocaleDateString('de-DE') : '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">E-Mail</dt><dd className="text-foreground">{applicant.email}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Telefon</dt><dd className="text-foreground">{applicant.phone || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Adresse</dt><dd className="text-foreground">{applicant.street}, {applicant.postal_code} {applicant.city}, {applicant.country}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Eintrittsdatum / Verfügbar ab</dt><dd className="text-foreground">{new Date(applicant.entry_date).toLocaleDateString('de-DE')}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Geburtsdatum</dt><dd className="text-foreground">{applicant.birth_date ? new Date(applicant.birth_date).toLocaleDateString('de-DE') : '-'}</dd></div>
                 </dl>
               </div>
             </div>
 
-            <div className="card bg-dark-800">
+            <div className="card bg-card">
               <div className="card-body space-y-4">
-                <h3 className="text-lg font-medium text-white">Bankdaten</h3>
+                <h3 className="text-lg font-medium text-foreground">Bankdaten</h3>
                 <dl className="space-y-3">
-                  <div><dt className="text-xs text-gray-500 uppercase">Bank</dt><dd className="text-white">{applicant.bank_name || '-'}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">IBAN</dt><dd className="text-white">{applicant.iban || '-'}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">BIC</dt><dd className="text-white">{applicant.bic || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Bank</dt><dd className="text-foreground">{applicant.bank_name || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">IBAN</dt><dd className="text-foreground">{applicant.iban || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">BIC</dt><dd className="text-foreground">{applicant.bic || '-'}</dd></div>
                 </dl>
               </div>
             </div>
           </div>
 
-          <div className="card bg-dark-800">
+          <div className="card bg-card">
             <div className="card-body space-y-4">
-              <h3 className="text-lg font-medium text-white">Status</h3>
+              <h3 className="text-lg font-medium text-foreground">Status</h3>
               <div className="flex flex-wrap gap-2">
                 {APPLICANT_STATUS_OPTIONS.map((opt) => (
                   <button
@@ -316,7 +316,7 @@ export default function ApplicantDetailPage() {
                     className={`px-4 py-2 text-sm font-medium uppercase tracking-wider border transition-colors ${
                       applicant.status === opt.value
                         ? 'border-white bg-white text-black'
-                        : 'border-dark-500 text-gray-400 hover:text-white hover:border-white'
+                        : 'border-border/30 text-muted-foreground hover:text-foreground hover:border-white'
                     }`}
                   >
                     {opt.label}
@@ -327,26 +327,26 @@ export default function ApplicantDetailPage() {
           </div>
 
           {(applicant.hobbies || applicant.drugs || applicant.rave_change || applicant.motivation || applicant.availability || applicant.other_info) && (
-            <div className="card bg-dark-800">
+            <div className="card bg-card">
               <div className="card-body space-y-4">
-                <h3 className="text-lg font-medium text-white">Sonstige Daten</h3>
+                <h3 className="text-lg font-medium text-foreground">Sonstige Daten</h3>
                 <dl className="space-y-3">
-                  {applicant.hobbies && <div><dt className="text-xs text-gray-500 uppercase">Hobbies</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.hobbies}</dd></div>}
-                  {applicant.drugs && <div><dt className="text-xs text-gray-500 uppercase">Drogen</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.drugs}</dd></div>}
-                  {applicant.rave_change && <div><dt className="text-xs text-gray-500 uppercase">Was würdest du in der aktuellen Rave-Szene ändern?</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.rave_change}</dd></div>}
-                  {applicant.motivation && <div><dt className="text-xs text-gray-500 uppercase">Motivation</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.motivation}</dd></div>}
-                  {applicant.availability && <div><dt className="text-xs text-gray-500 uppercase">Verfügbarkeiten</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.availability}</dd></div>}
-                  {applicant.other_info && <div><dt className="text-xs text-gray-500 uppercase">Sonstige Infos</dt><dd className="text-gray-300 whitespace-pre-wrap">{applicant.other_info}</dd></div>}
+                  {applicant.hobbies && <div><dt className="text-xs text-muted-foreground uppercase">Hobbies</dt><dd className="text-foreground/80 whitespace-pre-wrap">{applicant.hobbies}</dd></div>}
+                  {applicant.drugs && <div><dt className="text-xs text-muted-foreground uppercase">Drogen</dt><dd className="text-foreground/80 whitespace-pre-wrap">{applicant.drugs}</dd></div>}
+                  {applicant.rave_change && <div><dt className="text-xs text-muted-foreground uppercase">Was würdest du in der aktuellen Rave-Szene ändern?</dt><dd className="text-foreground/80 whitespace-pre-wrap">{applicant.rave_change}</dd></div>}
+                  {applicant.motivation && <div><dt className="text-xs text-muted-foreground uppercase">Motivation</dt><dd className="text-foreground/80 whitespace-pre-wrap">{applicant.motivation}</dd></div>}
+                  {applicant.availability && <div><dt className="text-xs text-muted-foreground uppercase">Verfügbarkeiten</dt><dd className="text-foreground/80 whitespace-pre-wrap">{applicant.availability}</dd></div>}
+                  {applicant.other_info && <div><dt className="text-xs text-muted-foreground uppercase">Sonstige Infos</dt><dd className="text-foreground/80 whitespace-pre-wrap">{applicant.other_info}</dd></div>}
                 </dl>
               </div>
             </div>
           )}
 
           {applicant.notes && (
-            <div className="card bg-dark-800">
+            <div className="card bg-card">
               <div className="card-body space-y-4">
-                <h3 className="text-lg font-medium text-white">Notizen</h3>
-                <p className="text-gray-400 whitespace-pre-wrap">{applicant.notes}</p>
+                <h3 className="text-lg font-medium text-foreground">Notizen</h3>
+                <p className="text-muted-foreground whitespace-pre-wrap">{applicant.notes}</p>
               </div>
             </div>
           )}
@@ -354,16 +354,16 @@ export default function ApplicantDetailPage() {
       )}
 
       {activeTab === 'documents' && (
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body space-y-6">
-            <h3 className="text-lg font-medium text-white">Dokumente & Verträge</h3>
+            <h3 className="text-lg font-medium text-foreground">Dokumente & Verträge</h3>
 
             {/* NDA */}
-            <div className="border border-dark-500 rounded-sm p-4 space-y-4">
-              <h4 className="text-sm font-medium text-white uppercase tracking-wider">NDA / Verschwiegenheitsvertrag</h4>
+            <div className="border border-border/30 rounded-sm p-4 space-y-4">
+              <h4 className="text-sm font-medium text-foreground uppercase tracking-wider">NDA / Verschwiegenheitsvertrag</h4>
 
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <LinkIcon className="h-3 w-3" /> Google Drive Link
                 </label>
                 <div className="flex gap-2">
@@ -376,13 +376,13 @@ export default function ApplicantDetailPage() {
                   />
                   <button
                     onClick={() => handleUpdateLink('nda_link', linkInputs.nda)}
-                    className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+                    className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
                   >
                     Speichern
                   </button>
                 </div>
                 {applicant.nda_link && (
-                  <a href={applicant.nda_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300">
+                  <a href={applicant.nda_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-primary hover:text-accent">
                     <ArrowTopRightOnSquareIcon className="mr-1 h-3 w-3" />
                     Link öffnen
                   </a>
@@ -392,7 +392,7 @@ export default function ApplicantDetailPage() {
               <div className="h-px bg-dark-500" />
 
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <CloudArrowUpIcon className="h-3 w-3" /> PDF Upload
                 </label>
                 {applicant.nda_pdf ? (
@@ -420,7 +420,7 @@ export default function ApplicantDetailPage() {
                     />
                     <label
                       htmlFor="nda-pdf-upload"
-                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'nda_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'nda_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploading === 'nda_pdf' ? 'Hochladen...' : 'PDF auswählen'}
                     </label>
@@ -433,7 +433,7 @@ export default function ApplicantDetailPage() {
               <div className="flex gap-3">
                 <Link
                   href={`/personal/applications/${applicant.id}/nda/sign`}
-                  className="flex-1 flex items-center justify-center px-3 py-2 border border-blue-500/50 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-xs font-medium uppercase tracking-wider"
+                  className="flex-1 flex items-center justify-center px-3 py-2 border border-accent/50 text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider"
                 >
                   <PencilSquareIcon className="mr-1.5 h-4 w-4" />
                   {applicant.signature_verein && applicant.signature_vertragsnehmer ? 'Unterschriften bearbeiten' : 'NDA unterschreiben'}
@@ -450,10 +450,10 @@ export default function ApplicantDetailPage() {
             </div>
 
             {/* Job Description */}
-            <div className="border border-dark-500 rounded-sm p-4 space-y-4">
-              <h4 className="text-sm font-medium text-white uppercase tracking-wider">Stellenbeschreibung</h4>
+            <div className="border border-border/30 rounded-sm p-4 space-y-4">
+              <h4 className="text-sm font-medium text-foreground uppercase tracking-wider">Stellenbeschreibung</h4>
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <LinkIcon className="h-3 w-3" /> Google Drive Link
                 </label>
                 <div className="flex gap-2">
@@ -466,13 +466,13 @@ export default function ApplicantDetailPage() {
                   />
                   <button
                     onClick={() => handleUpdateLink('job_desc_link', linkInputs.jobDesc)}
-                    className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+                    className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
                   >
                     Speichern
                   </button>
                 </div>
                 {applicant.job_desc_link && (
-                  <a href={applicant.job_desc_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300">
+                  <a href={applicant.job_desc_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-primary hover:text-accent">
                     <ArrowTopRightOnSquareIcon className="mr-1 h-3 w-3" />
                     Link öffnen
                   </a>
@@ -482,7 +482,7 @@ export default function ApplicantDetailPage() {
               <div className="h-px bg-dark-500" />
 
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <CloudArrowUpIcon className="h-3 w-3" /> PDF Upload
                 </label>
                 {applicant.job_desc_pdf ? (
@@ -510,7 +510,7 @@ export default function ApplicantDetailPage() {
                     />
                     <label
                       htmlFor="job-desc-pdf-upload"
-                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'job_desc_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'job_desc_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploading === 'job_desc_pdf' ? 'Hochladen...' : 'PDF auswählen'}
                     </label>
@@ -520,10 +520,10 @@ export default function ApplicantDetailPage() {
             </div>
 
             {/* Data Storage Consent */}
-            <div className="border border-dark-500 rounded-sm p-4 space-y-4">
-              <h4 className="text-sm font-medium text-white uppercase tracking-wider">Speicherung Pers. Daten</h4>
+            <div className="border border-border/30 rounded-sm p-4 space-y-4">
+              <h4 className="text-sm font-medium text-foreground uppercase tracking-wider">Speicherung Pers. Daten</h4>
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <LinkIcon className="h-3 w-3" /> Google Drive Link
                 </label>
                 <div className="flex gap-2">
@@ -536,13 +536,13 @@ export default function ApplicantDetailPage() {
                   />
                   <button
                     onClick={() => handleUpdateLink('data_storage_link', linkInputs.dataStorage)}
-                    className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+                    className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
                   >
                     Speichern
                   </button>
                 </div>
                 {applicant.data_storage_link && (
-                  <a href={applicant.data_storage_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300">
+                  <a href={applicant.data_storage_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-primary hover:text-accent">
                     <ArrowTopRightOnSquareIcon className="mr-1 h-3 w-3" />
                     Link öffnen
                   </a>
@@ -552,7 +552,7 @@ export default function ApplicantDetailPage() {
               <div className="h-px bg-dark-500" />
 
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <CloudArrowUpIcon className="h-3 w-3" /> PDF Upload
                 </label>
                 {applicant.data_storage_pdf ? (
@@ -580,7 +580,7 @@ export default function ApplicantDetailPage() {
                     />
                     <label
                       htmlFor="data-storage-pdf-upload"
-                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'data_storage_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'data_storage_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploading === 'data_storage_pdf' ? 'Hochladen...' : 'PDF auswählen'}
                     </label>
@@ -593,7 +593,7 @@ export default function ApplicantDetailPage() {
               <div className="flex gap-3">
                 <Link
                   href={`/personal/applications/${applicant.id}/consent/sign`}
-                  className="flex-1 flex items-center justify-center px-3 py-2 border border-blue-500/50 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-xs font-medium uppercase tracking-wider"
+                  className="flex-1 flex items-center justify-center px-3 py-2 border border-accent/50 text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider"
                 >
                   <PencilSquareIcon className="mr-1.5 h-4 w-4" />
                   {applicant.consent_signature_verein && applicant.consent_signature_vertragsnehmer ? 'Unterschriften bearbeiten' : 'Einverständnis unterschreiben'}

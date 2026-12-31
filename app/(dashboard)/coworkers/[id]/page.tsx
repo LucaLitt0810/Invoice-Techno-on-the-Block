@@ -161,41 +161,41 @@ export default function EditCompanyPage() {
       {/* Page header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Edit Coworker
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Update the coworker profile.
           </p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4">
           <Link
             href="/coworkers"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Back to Coworkers
           </Link>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="card bg-dark-800 border-dark-500 max-w-3xl">
+      <form onSubmit={handleSubmit} className="card bg-card border-border/30 max-w-3xl">
         <div className="card-body space-y-6">
           {/* Logo Upload */}
           <div>
             <label className="label">Coworker Logo</label>
             <div className="mt-2 flex items-center">
               {logoUrl ? (
-                <img src={logoUrl} alt="Logo preview" className="h-20 w-20 object-cover rounded-lg border border-dark-500" />
+                <img src={logoUrl} alt="Logo preview" className="h-20 w-20 object-cover rounded-lg border border-border/30" />
               ) : (
-                <div className="h-20 w-20 rounded-lg bg-dark-700 flex items-center justify-center border border-dark-500">
-                  <span className="text-gray-500 text-xs">No logo</span>
+                <div className="h-20 w-20 rounded-lg bg-secondary flex items-center justify-center border border-border/30">
+                  <span className="text-muted-foreground text-xs">No logo</span>
                 </div>
               )}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingLogo}
-                className="ml-4 inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                className="ml-4 inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
               >
                 {uploadingLogo ? 'Uploading...' : 'Upload Logo'}
               </button>
@@ -203,7 +203,7 @@ export default function EditCompanyPage() {
                 <button
                   type="button"
                   onClick={() => setLogoUrl(null)}
-                  className="ml-3 inline-flex items-center px-4 py-2 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                  className="ml-3 inline-flex items-center px-4 py-2 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
                 >
                   Delete Logo
                 </button>
@@ -228,7 +228,7 @@ export default function EditCompanyPage() {
               name="name"
               id="name"
               required
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.name}
               onChange={handleChange}
             />
@@ -245,7 +245,7 @@ export default function EditCompanyPage() {
                 name="street"
                 id="street"
                 required
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.street}
                 onChange={handleChange}
               />
@@ -260,7 +260,7 @@ export default function EditCompanyPage() {
                 name="postal_code"
                 id="postal_code"
                 required
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.postal_code}
                 onChange={handleChange}
               />
@@ -275,7 +275,7 @@ export default function EditCompanyPage() {
                 name="city"
                 id="city"
                 required
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.city}
                 onChange={handleChange}
               />
@@ -289,12 +289,12 @@ export default function EditCompanyPage() {
                 name="country"
                 id="country"
                 required
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.country}
                 onChange={handleChange}
               >
                 {COUNTRIES.map((country) => (
-                  <option key={country.code} value={country.code} className="bg-dark-800">
+                  <option key={country.code} value={country.code} className="bg-card">
                     {country.name}
                   </option>
                 ))}
@@ -313,7 +313,7 @@ export default function EditCompanyPage() {
                 name="email"
                 id="email"
                 required
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.email}
                 onChange={handleChange}
               />
@@ -327,7 +327,7 @@ export default function EditCompanyPage() {
                 type="tel"
                 name="phone"
                 id="phone"
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.phone}
                 onChange={handleChange}
               />
@@ -335,8 +335,8 @@ export default function EditCompanyPage() {
           </div>
 
           {/* Tax Info */}
-          <div className="border-t border-dark-500 pt-6">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Tax Information</h3>
+          <div className="border-t border-border/30 pt-6">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Tax Information</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="tax_number" className="label">
@@ -346,7 +346,7 @@ export default function EditCompanyPage() {
                   type="text"
                   name="tax_number"
                   id="tax_number"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.tax_number}
                   onChange={handleChange}
                 />
@@ -360,7 +360,7 @@ export default function EditCompanyPage() {
                   type="text"
                   name="vat_id"
                   id="vat_id"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.vat_id}
                   onChange={handleChange}
                 />
@@ -369,8 +369,8 @@ export default function EditCompanyPage() {
           </div>
 
           {/* Bank Info */}
-          <div className="border-t border-dark-500 pt-6">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Bank Information</h3>
+          <div className="border-t border-border/30 pt-6">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Bank Information</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="bank_name" className="label">
@@ -380,7 +380,7 @@ export default function EditCompanyPage() {
                   type="text"
                   name="bank_name"
                   id="bank_name"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.bank_name}
                   onChange={handleChange}
                 />
@@ -394,7 +394,7 @@ export default function EditCompanyPage() {
                   type="text"
                   name="iban"
                   id="iban"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.iban}
                   onChange={handleChange}
                 />
@@ -408,12 +408,12 @@ export default function EditCompanyPage() {
                   type="text"
                   name="qr_iban"
                   id="qr_iban"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.qr_iban}
                   onChange={handleChange}
                   placeholder="CHxx 3xxx xxxx xxxx xxxx x"
                 />
-                <p className="mt-1 text-xs text-gray-500">If empty, the existing payment information page is used.</p>
+                <p className="mt-1 text-xs text-muted-foreground">If empty, the existing payment information page is used.</p>
               </div>
 
               <div>
@@ -424,7 +424,7 @@ export default function EditCompanyPage() {
                   type="text"
                   name="bic"
                   id="bic"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.bic}
                   onChange={handleChange}
                 />
@@ -433,17 +433,17 @@ export default function EditCompanyPage() {
           </div>
         </div>
 
-        <div className="card-header border-t border-dark-500 flex items-center justify-end space-x-3">
+        <div className="card-header border-t border-border/30 flex items-center justify-end space-x-3">
           <Link
             href="/coworkers"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Changes'}
           </button>

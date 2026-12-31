@@ -29,8 +29,8 @@ export default function RiderField({ field, value, isAgency, canEdit, onChange, 
 
   // Entire row green with pulse ring when fully confirmed
   const rowClass = isFullyConfirmed
-    ? 'bg-green-900/10 border-green-800/30 animate-pulse-ring'
-    : 'bg-white/[0.02] border-white/[0.06]';
+    ? 'border-emerald-500/30 bg-emerald-500/[0.06] animate-pulse-ring'
+    : 'border-border/20 bg-white/[0.025] hover:border-border/40';
 
   const handleBlur = useCallback(() => {
     if (!canEdit) return;
@@ -42,7 +42,7 @@ export default function RiderField({ field, value, isAgency, canEdit, onChange, 
   const renderInput = () => {
     const disabled = !canEdit;
     const baseClasses =
-      'w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed';
+      'input disabled:cursor-not-allowed disabled:opacity-50';
 
     switch (field.field_type) {
       case 'textarea':
@@ -71,8 +71,8 @@ export default function RiderField({ field, value, isAgency, canEdit, onChange, 
               }}
               disabled={disabled}
             />
-            <div className="relative w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600" />
-            <span className="text-sm text-gray-400">{localValue === 'true' ? 'Ja' : 'Nein'}</span>
+            <div className="peer relative h-6 w-11 rounded-full bg-input after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-muted-foreground after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:bg-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring" />
+            <span className="text-xs font-medium text-muted-foreground">{localValue === 'true' ? 'Ja' : 'Nein'}</span>
           </label>
         );
       case 'datetime':
@@ -148,32 +148,32 @@ export default function RiderField({ field, value, isAgency, canEdit, onChange, 
   };
 
   return (
-    <div className={`flex items-start gap-3 p-3.5 rounded-xl border ${rowClass} transition-all duration-200`}>
-      <div className="flex-1 min-w-0">
-        <label className="block text-sm font-medium text-gray-300 mb-1">
+    <div className={`flex items-start gap-3 rounded-xl border p-4 ${rowClass} transition-all duration-300`}>
+      <div className="min-w-0 flex-1">
+        <label className="mb-2 block text-[11px] font-bold uppercase tracking-[0.08em] text-foreground/80">
           {field.label}
-          {field.required && <span className="text-red-400 ml-1">*</span>}
+          {field.required && <span className="ml-1 text-destructive">*</span>}
         </label>
         {field.placeholder && field.field_type !== 'textarea' && field.field_type !== 'text' && (
-          <p className="text-xs text-gray-600 mb-1">{field.placeholder}</p>
+          <p className="text-xs text-muted-foreground/60 mb-1">{field.placeholder}</p>
         )}
         {renderInput()}
         {!canEdit && (
-          <p className="text-xs text-gray-600 mt-1">Nur von Agency bearbeitbar</p>
+          <p className="text-xs text-muted-foreground/60 mt-1">Nur von Agency bearbeitbar</p>
         )}
       </div>
       <div className="flex-shrink-0 pt-6">
         {needsMyConfirmation ? (
           <button
             onClick={() => onConfirm(value!.id)}
-            className="text-gray-500 hover:text-teal-400 transition-colors"
+            className="text-muted-foreground transition-colors hover:text-emerald-400"
             title="Bestätigen"
           >
-            <CheckCircleIcon className="h-6 w-6" />
+            <CheckCircleIcon className="h-5 w-5" />
           </button>
         ) : confirmedByMe ? (
-          <span className="text-teal-400" title="Bestätigt">
-            <CheckCircleSolid className="h-6 w-6" />
+          <span className="text-emerald-400" title="Bestätigt">
+            <CheckCircleSolid className="h-5 w-5" />
           </span>
         ) : (
           <span className="text-gray-700" title="Noch nicht bestätigt">

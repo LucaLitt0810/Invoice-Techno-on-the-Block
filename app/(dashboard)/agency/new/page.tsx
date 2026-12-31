@@ -420,22 +420,22 @@ export default function NewAgencyLeadPage() {
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/agency" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/agency" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Agency
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">New Lead</h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <h2 className="page-title text-3xl">New Lead</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Register a new venue or organizer. A customer record will be created automatically.
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="card bg-dark-800 space-y-8">
+      <form onSubmit={handleSubmit} className="card bg-card space-y-8">
         <div className="card-body">
           {/* Company Info */}
           <div className="space-y-6">
-            <h3 className="text-lg font-medium text-white">Company Information</h3>
+            <h3 className="text-lg font-medium text-foreground">Company Information</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="label">Company Name *</label>
@@ -483,7 +483,7 @@ export default function NewAgencyLeadPage() {
                   onChange={(e) => handleChange('status', e.target.value)}
                 >
                   {AGENCY_STATUS_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value} className="bg-dark-800">
+                    <option key={opt.value} value={opt.value} className="bg-card">
                       {opt.label}
                     </option>
                   ))}
@@ -493,8 +493,8 @@ export default function NewAgencyLeadPage() {
           </div>
 
           {/* Address */}
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Address</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Address</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="label">Street *</label>
@@ -534,7 +534,7 @@ export default function NewAgencyLeadPage() {
                   onChange={(e) => handleChange('country', e.target.value)}
                 >
                   {COUNTRIES.map((c) => (
-                    <option key={c.code} value={c.code} className="bg-dark-800">
+                    <option key={c.code} value={c.code} className="bg-card">
                       {c.name}
                     </option>
                   ))}
@@ -544,12 +544,12 @@ export default function NewAgencyLeadPage() {
           </div>
 
           {/* Email Auto-Send */}
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white flex items-center gap-2">
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground flex items-center gap-2">
               <EnvelopeIcon className="h-5 w-5" />
               Automatische Email
             </h3>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Wenn alle Felder ausgefüllt sind, wird beim Erstellen des Leads automatisch eine professionelle DJ-Vermarktungs-Email verschickt.
             </p>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -571,10 +571,10 @@ export default function NewAgencyLeadPage() {
                   onChange={(e) => setEmailSenderId(e.target.value)}
                 >
                   {teamMembers.length === 0 && (
-                    <option value="" className="bg-dark-800">Loading team...</option>
+                    <option value="" className="bg-card">Loading team...</option>
                   )}
                   {teamMembers.map((m) => (
-                    <option key={m.id} value={m.id} className="bg-dark-800">
+                    <option key={m.id} value={m.id} className="bg-card">
                       {m.name}{m.role ? ` (${m.role})` : ''}
                     </option>
                   ))}
@@ -596,11 +596,11 @@ export default function NewAgencyLeadPage() {
 
             {/* Email Preview */}
             {(formData.contact_person || formData.email_venue || emailSenderId) && (
-              <div className="mt-4 rounded-lg border border-white/10 bg-[#0a0a0a] p-4">
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">Vorschau</p>
-                <p className="mb-2 text-sm text-[#d0ff59]">Betreff: Artists from Basel – Techno on the Block</p>
+              <div className="mt-4 rounded-lg border border-border/30 bg-background p-4">
+                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Vorschau</p>
+                <p className="mb-2 text-sm text-primary">Betreff: Artists from Basel – Techno on the Block</p>
                 <div
-                  className="text-sm text-gray-300 space-y-2"
+                  className="text-sm text-foreground/80 space-y-2"
                   dangerouslySetInnerHTML={{ __html: emailPreview }}
                 />
               </div>
@@ -608,8 +608,8 @@ export default function NewAgencyLeadPage() {
           </div>
 
           {/* Notes */}
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Notes</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Notes</h3>
             <div>
               <label className="label">Internal Notes</label>
               <textarea
@@ -622,17 +622,17 @@ export default function NewAgencyLeadPage() {
           </div>
         </div>
 
-        <div className="px-8 py-5 border-t border-dark-500 flex justify-end space-x-4">
+        <div className="px-8 py-5 border-t border-border/30 flex justify-end space-x-4">
           <Link
             href="/agency"
-            className="px-6 py-3 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="px-6 py-3 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Create Lead & Customer'}
           </button>

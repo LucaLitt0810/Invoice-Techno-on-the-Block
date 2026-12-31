@@ -110,10 +110,10 @@ export default function InvoicesPage() {
     <div className="space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Invoices
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Shared invoices - all users can access and manage these.
           </p>
         </div>
@@ -128,31 +128,31 @@ export default function InvoicesPage() {
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+            <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
           </div>
           <input
             type="text"
-            className="input block w-full pl-10 bg-dark-800 border-dark-500 text-white"
+            className="input block w-full pl-10 bg-card border-border/30 text-foreground"
             placeholder="Search by invoice #, customer, or coworker..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <select
-          className="input sm:w-48 bg-dark-800 border-dark-500 text-white"
+          className="input sm:w-48 bg-card border-border/30 text-foreground"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as InvoiceStatus | '')}
         >
           {statusOptions.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-dark-800">{opt.label}</option>
+            <option key={opt.value} value={opt.value} className="bg-card">{opt.label}</option>
           ))}
         </select>
       </div>
 
-      <div className="card bg-dark-800 border-dark-500">
+      <div className="card bg-card border-border/30">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-dark-500">
-            <thead className="bg-dark-700">
+          <table className="min-w-full divide-y divide-border/20">
+            <thead className="bg-secondary">
               <tr>
                 <th className="table-header-cell">Invoice #</th>
                 <th className="table-header-cell">Coworker</th>
@@ -165,46 +165,46 @@ export default function InvoicesPage() {
                 <th className="table-header-cell">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-500">
+            <tbody className="divide-y divide-border/20">
               {filteredInvoices.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-6 py-10 text-center text-gray-500">
+                  <td colSpan={9} className="px-6 py-10 text-center text-muted-foreground">
                     {searchQuery || statusFilter ? 'No invoices found matching your criteria.' : 'No invoices yet. Create your first invoice!'}
                   </td>
                 </tr>
               ) : (
                 filteredInvoices.map((invoice) => (
-                  <tr key={invoice.id} className="hover:bg-dark-700/50">
-                    <td className="table-cell font-medium text-white">{invoice.invoice_number}</td>
+                  <tr key={invoice.id} className="hover:bg-secondary/50">
+                    <td className="table-cell font-medium text-foreground">{invoice.invoice_number}</td>
                     <td className="table-cell">
-                      <div className="flex items-center text-gray-400">
+                      <div className="flex items-center text-muted-foreground">
                         <BuildingOfficeIcon className="h-4 w-4 mr-1" />
                         {invoice.company?.name}
                       </div>
                     </td>
-                    <td className="table-cell text-gray-400">{invoice.customer?.company_name}</td>
-                    <td className="table-cell text-gray-400">{invoice.dj?.name || '-'}</td>
-                    <td className="table-cell text-gray-400">{formatDate(invoice.invoice_date)}</td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">{invoice.customer?.company_name}</td>
+                    <td className="table-cell text-muted-foreground">{invoice.dj?.name || '-'}</td>
+                    <td className="table-cell text-muted-foreground">{formatDate(invoice.invoice_date)}</td>
+                    <td className="table-cell text-muted-foreground">
                       {formatDate(invoice.due_date)}
                       {isOverdue(invoice.due_date) && invoice.status === 'sent' && (
                         <span className="ml-2 text-xs text-red-400 uppercase tracking-wider">Overdue</span>
                       )}
                     </td>
-                    <td className="table-cell font-medium text-white">{formatCurrency(invoice.total)}</td>
+                    <td className="table-cell font-medium text-foreground">{formatCurrency(invoice.total)}</td>
                     <td className="table-cell">{getStatusBadge(invoice.status, invoice.due_date)}</td>
                     <td className="table-cell">
                       <div className="flex items-center space-x-3">
-                        <Link href={`/invoices/${invoice.id}`} className="text-gray-400 hover:text-white" title="View">
+                        <Link href={`/invoices/${invoice.id}`} className="text-muted-foreground hover:text-foreground" title="View">
                           <EyeIcon className="h-5 w-5" />
                         </Link>
-                        <Link href={`/invoices/${invoice.id}/edit`} className="text-gray-400 hover:text-blue-400" title="Edit">
+                        <Link href={`/invoices/${invoice.id}/edit`} className="text-muted-foreground hover:text-accent" title="Edit">
                           <PencilIcon className="h-5 w-5" />
                         </Link>
-                        <Link href={`/api/invoices/${invoice.id}/pdf`} target="_blank" className="text-gray-400 hover:text-yellow-400" title="PDF">
+                        <Link href={`/api/invoices/${invoice.id}/pdf`} target="_blank" className="text-muted-foreground hover:text-yellow-400" title="PDF">
                           <DocumentTextIcon className="h-5 w-5" />
                         </Link>
-                        <button onClick={() => handleDelete(invoice.id)} className="text-gray-400 hover:text-red-400" title="Delete">
+                        <button onClick={() => handleDelete(invoice.id)} className="text-muted-foreground hover:text-red-400" title="Delete">
                           <TrashIcon className="h-5 w-5" />
                         </button>
                       </div>

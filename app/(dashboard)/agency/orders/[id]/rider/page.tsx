@@ -115,7 +115,7 @@ export default function AgencyRiderPage() {
         <div className="flex items-center gap-4">
           <Link
             href={`/agency/orders/${orderId}`}
-            className="inline-flex items-center text-sm text-gray-400 hover:text-white"
+            className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
           >
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Order
@@ -123,7 +123,7 @@ export default function AgencyRiderPage() {
         </div>
         <button
           onClick={() => setShowSettings(true)}
-          className="inline-flex items-center gap-2 px-3 py-2 bg-dark-800 border border-dark-500 rounded-lg text-sm text-gray-300 hover:text-white hover:border-white/20 transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-2 bg-card border border-border/30 rounded-lg text-sm text-foreground/80 hover:text-foreground hover:border-white/20 transition-colors"
         >
           <Cog6ToothIcon className="h-4 w-4" />
           Settings
@@ -131,8 +131,8 @@ export default function AgencyRiderPage() {
       </div>
 
       <div>
-        <h1 className="text-2xl font-bold text-white uppercase tracking-tight">DJ Rider</h1>
-        <p className="text-sm text-gray-500 mt-1">{orderTitle}</p>
+        <h1 className="page-title text-3xl">DJ Rider</h1>
+        <p className="text-sm text-muted-foreground mt-1">{orderTitle}</p>
       </div>
 
       <RiderForm

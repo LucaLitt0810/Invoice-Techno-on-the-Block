@@ -246,10 +246,10 @@ export default function BookingsPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             {userRole === 'dj' ? 'My Bookings' : 'DJ Bookings'}
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             {userRole === 'dj' ? 'View your bookings and availability' : 'Manage DJ bookings and calendar'}
           </p>
         </div>
@@ -257,7 +257,7 @@ export default function BookingsPage() {
           {/* DJ Filter - only for non-DJs */}
           {userRole !== 'dj' && (
             <select
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={selectedDJ}
               onChange={(e) => setSelectedDJ(e.target.value)}
             >
@@ -271,16 +271,16 @@ export default function BookingsPage() {
           )}
           
           {/* View Toggle */}
-          <div className="flex border border-dark-500">
+          <div className="flex border border-border/30">
             <button
               onClick={() => setView('calendar')}
-              className={`px-3 py-2 transition-colors ${view === 'calendar' ? 'bg-white !text-black font-medium' : 'text-white hover:bg-dark-700'}`}
+              className={`px-3 py-2 transition-colors ${view === 'calendar' ? 'bg-white !text-black font-medium' : 'text-foreground hover:bg-secondary'}`}
             >
               <CalendarIcon className="h-5 w-5" />
             </button>
             <button
               onClick={() => setView('list')}
-              className={`px-3 py-2 transition-colors ${view === 'list' ? 'bg-white !text-black font-medium' : 'text-white hover:bg-dark-700'}`}
+              className={`px-3 py-2 transition-colors ${view === 'list' ? 'bg-white !text-black font-medium' : 'text-foreground hover:bg-secondary'}`}
             >
               <ListBulletIcon className="h-5 w-5" />
             </button>
@@ -291,8 +291,8 @@ export default function BookingsPage() {
             onClick={() => setShowUnavailability(!showUnavailability)}
             className={`px-3 py-2 border text-xs uppercase tracking-wider ${
               showUnavailability 
-                ? 'border-gray-500 bg-gray-800 text-gray-300' 
-                : 'border-dark-500 text-gray-500 hover:text-gray-300'
+                ? 'border-gray-500 bg-gray-800 text-foreground/80'
+                : 'border-border/30 text-muted-foreground hover:text-foreground/80'
             }`}
             title="Toggle unavailability display"
           >
@@ -307,7 +307,7 @@ export default function BookingsPage() {
                 setSelectedDate(new Date());
                 setModalOpen(true);
               }}
-              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
               New Booking for me
@@ -319,7 +319,7 @@ export default function BookingsPage() {
                 setSelectedDate(new Date());
                 setModalOpen(true);
               }}
-              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
               New Booking
@@ -330,7 +330,7 @@ export default function BookingsPage() {
           {userRole === 'dj' && (
             <Link
               href="/bookings/unavailability"
-              className="inline-flex items-center px-4 py-2 border border-gray-500 text-gray-300 hover:bg-gray-800 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-gray-500 text-foreground/80 hover:bg-gray-800 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <ClockIcon className="-ml-1 mr-2 h-5 w-5" />
               My Unavailability
@@ -343,29 +343,29 @@ export default function BookingsPage() {
       <div className="flex flex-wrap gap-4 text-sm">
         <div className="flex items-center">
           <span className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: BOOKING_STATUS_COLORS.request }}></span>
-          <span className="text-gray-300">Request</span>
+          <span className="text-foreground/80">Request</span>
         </div>
         <div className="flex items-center">
           <span className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: BOOKING_STATUS_COLORS.negotiation }}></span>
-          <span className="text-gray-300">Negotiation</span>
+          <span className="text-foreground/80">Negotiation</span>
         </div>
         <div className="flex items-center">
           <span className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: BOOKING_STATUS_COLORS.confirmed }}></span>
-          <span className="text-gray-300">Confirmed</span>
+          <span className="text-foreground/80">Confirmed</span>
         </div>
         <div className="flex items-center">
           <span className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: BOOKING_STATUS_COLORS.paid }}></span>
-          <span className="text-gray-300">Paid</span>
+          <span className="text-foreground/80">Paid</span>
         </div>
         <div className="flex items-center">
           <span className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: BOOKING_STATUS_COLORS.cancelled }}></span>
-          <span className="text-gray-300">Cancelled</span>
+          <span className="text-foreground/80">Cancelled</span>
         </div>
       </div>
 
       {/* Calendar or List View */}
       {view === 'calendar' ? (
-        <div className="card bg-dark-800 border-dark-500 p-4">
+        <div className="card bg-card border-border/30 p-4">
           <FullCalendar
             plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin]}
             initialView="dayGridMonth"
@@ -401,26 +401,26 @@ export default function BookingsPage() {
           />
         </div>
       ) : (
-        <div className="card bg-dark-800 border-dark-500">
+        <div className="card bg-card border-border/30">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-dark-500">
-              <thead className="bg-dark-700">
+            <table className="min-w-full divide-y divide-border/20">
+              <thead className="bg-secondary">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Event</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">DJ</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Date & Time</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Location</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Client</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Fee</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Prov. %</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Net</th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Event</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">DJ</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Date & Time</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Location</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Client</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Fee</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Prov. %</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Net</th>
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
-              <tbody className="bg-dark-800 divide-y divide-dark-500">
+              <tbody className="bg-card divide-y divide-border/20">
                 {bookings.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-6 py-8 text-center text-gray-500">
+                    <td colSpan={9} className="px-6 py-8 text-center text-muted-foreground">
                       No bookings found
                     </td>
                   </tr>
@@ -430,7 +430,7 @@ export default function BookingsPage() {
                     .map((booking) => (
                       <tr 
                         key={booking.id} 
-                        className="hover:bg-dark-700 cursor-pointer"
+                        className="hover:bg-secondary cursor-pointer"
                         onClick={() => {
                           setSelectedBooking(booking);
                           setSelectedDate(null);
@@ -438,13 +438,13 @@ export default function BookingsPage() {
                         }}
                       >
                         <td className="px-6 py-5 whitespace-nowrap">
-                          <div className="text-sm font-medium text-white">{booking.event_name}</div>
+                          <div className="text-sm font-medium text-foreground">{booking.event_name}</div>
                         </td>
                         <td className="px-6 py-5 whitespace-nowrap">
-                          <div className="text-sm text-gray-400">{booking.dj?.name || 'Unknown'}</div>
+                          <div className="text-sm text-muted-foreground">{booking.dj?.name || 'Unknown'}</div>
                         </td>
                         <td className="px-6 py-5 whitespace-nowrap">
-                          <div className="text-sm text-gray-400">
+                          <div className="text-sm text-muted-foreground">
                             {new Date(booking.start_date).toLocaleString('de-DE', {
                               day: '2-digit',
                               month: '2-digit',
@@ -453,7 +453,7 @@ export default function BookingsPage() {
                               minute: '2-digit',
                             })}
                           </div>
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-muted-foreground">
                             to {new Date(booking.end_date).toLocaleString('de-DE', {
                               day: '2-digit',
                               month: '2-digit',
@@ -464,13 +464,13 @@ export default function BookingsPage() {
                           </div>
                         </td>
                         <td className="px-6 py-5 whitespace-nowrap">
-                          <div className="text-sm text-gray-400">{booking.location || '-'}</div>
+                          <div className="text-sm text-muted-foreground">{booking.location || '-'}</div>
                         </td>
                         <td className="px-6 py-5 whitespace-nowrap">
-                          <div className="text-sm text-gray-400">{booking.customer?.company_name || booking.client_name || '-'}</div>
+                          <div className="text-sm text-muted-foreground">{booking.customer?.company_name || booking.client_name || '-'}</div>
                         </td>
                         <td className="px-6 py-5 whitespace-nowrap">
-                          <div className="text-sm text-white">€{booking.fee?.toFixed(2) || '0.00'}</div>
+                          <div className="text-sm text-foreground">€{booking.fee?.toFixed(2) || '0.00'}</div>
                         </td>
                         <td className="px-6 py-5 whitespace-nowrap">
                           <div className="text-sm text-orange-400">{booking.provision || 0}%</div>

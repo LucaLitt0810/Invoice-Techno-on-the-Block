@@ -10,24 +10,24 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading, children, ...props }, ref) => {
     const variants = {
-      primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500',
-      secondary: 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 focus:ring-primary-500',
-      danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-      success: 'bg-green-600 text-white hover:bg-green-700 focus:ring-green-500',
-      ghost: 'bg-transparent text-gray-700 hover:bg-gray-100 focus:ring-gray-500',
+      primary: 'border-primary bg-primary text-primary-foreground hover:bg-primary/90',
+      secondary: 'border-border/40 bg-transparent text-foreground hover:border-foreground hover:bg-secondary',
+      danger: 'border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90',
+      success: 'border-foreground bg-foreground text-background hover:bg-foreground/90',
+      ghost: 'border-transparent bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground',
     };
 
     const sizes = {
-      sm: 'px-3 py-1.5 text-xs',
-      md: 'px-4 py-2 text-sm',
-      lg: 'px-6 py-3 text-base',
+      sm: 'min-h-[36px] px-3 py-2 text-[10px]',
+      md: 'min-h-[44px] px-5 py-3 text-xs',
+      lg: 'min-h-[52px] px-7 py-4 text-sm',
     };
 
     return (
       <button
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+          'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border font-bold uppercase tracking-[0.12em] transition-all duration-200 ease-snappy focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40',
           variants[variant],
           sizes[size],
           className
@@ -37,10 +37,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {isLoading && (
           <svg
-            className="animate-spin -ml-1 mr-2 h-4 w-4 text-current"
+            className="-ml-1 h-4 w-4 animate-spin text-current"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <circle
               className="opacity-25"

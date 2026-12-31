@@ -153,18 +153,21 @@ export default function RiderSettingsModal({
   }, {});
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-2xl rounded-xl bg-dark-800 border border-white/10 overflow-hidden flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border/30 bg-card shadow-2xl shadow-black/60">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-white/10">
-          <h3 className="text-lg font-bold text-white uppercase tracking-tight">Rider Settings</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-white">
-            <XMarkIcon className="h-5 w-5" />
+        <div className="flex items-center justify-between border-b border-border/20 p-5">
+          <div>
+            <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-signal-blue">Configuration</p>
+            <h3 className="text-lg font-black uppercase tracking-[0.08em] text-foreground">Rider Settings</h3>
+          </div>
+          <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/30 text-muted-foreground transition-colors hover:text-foreground">
+            <XMarkIcon className="h-4 w-4" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-dark-500">
+        <div className="flex overflow-x-auto border-b border-border/20">
           {[
             { key: 'sections', label: 'Sections' },
             { key: 'fields', label: 'Field Permissions' },
@@ -175,8 +178,8 @@ export default function RiderSettingsModal({
               onClick={() => setActiveTab(tab.key as any)}
               className={`flex-1 px-4 py-3 text-xs font-medium uppercase tracking-wider transition-colors ${
                 activeTab === tab.key
-                  ? 'text-white border-b-2 border-blue-500'
-                  : 'text-gray-500 hover:text-gray-300'
+                  ? 'border-b-2 border-primary bg-primary/5 text-primary'
+                  : 'text-muted-foreground hover:bg-white/[0.03] hover:text-foreground'
               }`}
             >
               {tab.label}
@@ -188,22 +191,22 @@ export default function RiderSettingsModal({
         <div className="p-5 overflow-y-auto flex-1">
           {activeTab === 'sections' && (
             <div className="space-y-4">
-              <p className="text-sm text-gray-400">Select which sections should be visible in this rider.</p>
+              <p className="text-sm text-muted-foreground">Select which sections should be visible in this rider.</p>
               <div className="space-y-2">
                 {sections.map((section) => {
                   const isEnabled = !localDisabledIds.includes(section.id);
                   return (
                     <label
                       key={section.id}
-                      className="flex items-center gap-3 p-3 rounded-lg bg-dark-900 border border-dark-500 cursor-pointer hover:border-white/20 transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border/30 cursor-pointer hover:border-white/20 transition-colors"
                     >
                       <input
                         type="checkbox"
                         checked={isEnabled}
                         onChange={() => handleToggleSection(section.id)}
-                        className="h-4 w-4 rounded border-gray-600 bg-dark-900 text-blue-600"
+                        className="h-4 w-4 rounded border-gray-600 bg-background text-blue-600"
                       />
-                      <span className="text-sm text-white">{section.name}</span>
+                      <span className="text-sm text-foreground">{section.name}</span>
                     </label>
                   );
                 })}
@@ -211,7 +214,7 @@ export default function RiderSettingsModal({
               <button
                 onClick={handleSaveSections}
                 disabled={savingSections}
-                className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-500 disabled:opacity-50"
+                className="btn-primary w-full"
               >
                 {savingSections ? 'Saving...' : 'Save Sections'}
               </button>
@@ -220,15 +223,15 @@ export default function RiderSettingsModal({
 
           {activeTab === 'fields' && (
             <div className="space-y-6">
-              <p className="text-sm text-gray-400">
-                Define who can edit each field. "Both" allows agency and customer.
+              <p className="text-sm text-muted-foreground">
+                Define who can edit each field. &quot;Both&quot; allows agency and customer.
               </p>
               {sections.map((section) => {
                 const sectionFields = fieldsBySection[section.id] || [];
                 if (sectionFields.length === 0) return null;
                 return (
                   <div key={section.id}>
-                    <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
                       {section.name}
                     </h4>
                     <div className="space-y-2">
@@ -237,9 +240,9 @@ export default function RiderSettingsModal({
                         return (
                           <div
                             key={field.id}
-                            className="flex items-center justify-between p-3 rounded-lg bg-dark-900 border border-dark-500"
+                            className="flex items-center justify-between p-3 rounded-lg bg-background border border-border/30"
                           >
-                            <span className="text-sm text-white">{field.label}</span>
+                            <span className="text-sm text-foreground">{field.label}</span>
                             <div className="flex gap-1">
                               {[
                                 { key: 'agency', label: 'Agency' },
@@ -251,8 +254,8 @@ export default function RiderSettingsModal({
                                   onClick={() => handleAssignmentChange(field.id, opt.key)}
                                   className={`px-3 py-1.5 rounded text-xs font-medium transition-colors ${
                                     current === opt.key
-                                      ? 'bg-blue-600 text-white'
-                                      : 'bg-dark-800 text-gray-400 hover:text-white'
+                                      ? 'bg-primary text-primary-foreground'
+                                      : 'bg-secondary text-muted-foreground hover:text-foreground'
                                   }`}
                                 >
                                   {opt.label}
@@ -269,7 +272,7 @@ export default function RiderSettingsModal({
               <button
                 onClick={handleSaveFields}
                 disabled={savingFields}
-                className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-500 disabled:opacity-50"
+                className="btn-primary w-full"
               >
                 {savingFields ? 'Saving...' : 'Save Field Permissions'}
               </button>
@@ -279,12 +282,12 @@ export default function RiderSettingsModal({
           {activeTab === 'customers' && (
             <div className="space-y-4">
               <div>
-                <p className="text-sm text-gray-400 mb-2">Grant customer access to this rider</p>
+                <p className="text-sm text-muted-foreground mb-2">Grant customer access to this rider</p>
                 <div className="flex gap-2">
                   <select
                     value={selectedCustomerId}
                     onChange={(e) => setSelectedCustomerId(e.target.value)}
-                    className="flex-1 bg-dark-900 border border-dark-500 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                    className="input flex-1"
                   >
                     <option value="">Select customer...</option>
                     {availableCustomers.map((c) => (
@@ -296,7 +299,7 @@ export default function RiderSettingsModal({
                   <button
                     onClick={handleAddCustomerAccess}
                     disabled={!selectedCustomerId}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-500 disabled:opacity-50"
+                    className="btn-primary px-4 py-2"
                   >
                     Grant
                   </button>
@@ -304,19 +307,19 @@ export default function RiderSettingsModal({
               </div>
 
               <div>
-                <p className="text-sm text-gray-400 mb-2">Active access</p>
+                <p className="text-sm text-muted-foreground mb-2">Active access</p>
                 {customerAccess.length === 0 ? (
-                  <p className="text-sm text-gray-600">No customers have access yet.</p>
+                  <p className="text-sm text-muted-foreground/60">No customers have access yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {customerAccess.map((access: any) => (
                       <div
                         key={access.id}
-                        className="flex items-center justify-between p-3 rounded-lg bg-dark-900 border border-dark-500"
+                        className="flex items-center justify-between p-3 rounded-lg bg-background border border-border/30"
                       >
                         <div>
-                          <p className="text-sm text-white">{access.customer?.company_name || 'Unknown'}</p>
-                          <p className="text-xs text-gray-500">{access.customer?.email}</p>
+                          <p className="text-sm text-foreground">{access.customer?.company_name || 'Unknown'}</p>
+                          <p className="text-xs text-muted-foreground">{access.customer?.email}</p>
                         </div>
                         <button
                           onClick={() => handleRemoveAccess(access.id)}

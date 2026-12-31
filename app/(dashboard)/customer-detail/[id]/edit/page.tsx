@@ -116,17 +116,17 @@ export default function EditCustomerPage() {
       {/* Page header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Edit Customer
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Update customer details.
           </p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4">
           <Link
             href="/customers"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Back to Customers
           </Link>
@@ -134,7 +134,7 @@ export default function EditCustomerPage() {
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="card bg-dark-800 border-dark-500 max-w-3xl">
+      <form onSubmit={handleSubmit} className="card bg-card border-border/30 max-w-3xl">
         <div className="card-body space-y-6">
           {/* Customer Name */}
           <div>
@@ -146,7 +146,7 @@ export default function EditCustomerPage() {
               name="company_name"
               id="company_name"
               required
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.company_name}
               onChange={handleChange}
             />
@@ -161,7 +161,7 @@ export default function EditCustomerPage() {
               type="text"
               name="contact_person"
               id="contact_person"
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.contact_person}
               onChange={handleChange}
             />
@@ -177,7 +177,7 @@ export default function EditCustomerPage() {
               name="email"
               id="email"
               required
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.email}
               onChange={handleChange}
             />
@@ -192,15 +192,15 @@ export default function EditCustomerPage() {
               type="tel"
               name="phone"
               id="phone"
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.phone}
               onChange={handleChange}
             />
           </div>
 
           {/* Address */}
-          <div className="border-t border-dark-500 pt-6">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-4">Address</h3>
+          <div className="border-t border-border/30 pt-6">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-4">Address</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="street" className="label">
@@ -211,7 +211,7 @@ export default function EditCustomerPage() {
                   name="street"
                   id="street"
                   required
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.street}
                   onChange={handleChange}
                 />
@@ -226,7 +226,7 @@ export default function EditCustomerPage() {
                   name="postal_code"
                   id="postal_code"
                   required
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.postal_code}
                   onChange={handleChange}
                 />
@@ -241,7 +241,7 @@ export default function EditCustomerPage() {
                   name="city"
                   id="city"
                   required
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.city}
                   onChange={handleChange}
                 />
@@ -255,12 +255,12 @@ export default function EditCustomerPage() {
                   name="country"
                   id="country"
                   required
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.country}
                   onChange={handleChange}
                 >
                   {COUNTRIES.map((country) => (
-                    <option key={country.code} value={country.code} className="bg-dark-800">
+                    <option key={country.code} value={country.code} className="bg-card">
                       {country.name}
                     </option>
                   ))}
@@ -270,7 +270,7 @@ export default function EditCustomerPage() {
           </div>
 
           {/* Customer Number */}
-          <div className="border-t border-dark-500 pt-6">
+          <div className="border-t border-border/30 pt-6">
             <label htmlFor="customer_number" className="label">
               Customer Number
             </label>
@@ -278,25 +278,25 @@ export default function EditCustomerPage() {
               type="text"
               name="customer_number"
               id="customer_number"
-              className="input bg-dark-700 text-gray-400 border-dark-500"
+              className="input bg-secondary text-muted-foreground border-border/30"
               value={formData.customer_number}
               readOnly
             />
-            <p className="mt-1 text-xs text-gray-500">Customer number cannot be changed</p>
+            <p className="mt-1 text-xs text-muted-foreground">Customer number cannot be changed</p>
           </div>
         </div>
 
-        <div className="card-header border-t border-dark-500 flex items-center justify-end space-x-3">
+        <div className="card-header border-t border-border/30 flex items-center justify-end space-x-3">
           <Link
             href="/customers"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {loading ? 'Saving...' : 'Save Changes'}
           </button>

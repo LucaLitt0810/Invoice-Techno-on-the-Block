@@ -40,7 +40,7 @@ export function SkeletonCard({ lines = 3 }: { lines?: number }) {
 
 export function SkeletonRiderField() {
   return (
-    <div className="flex items-start gap-3 p-3.5 rounded-xl border border-white/[0.06] bg-white/[0.02]">
+    <div className="flex items-start gap-3 rounded-none border border-border/20 bg-card p-3.5">
       <div className="flex-1 space-y-2">
         <div className="skeleton h-3 w-24" />
         <div className="skeleton h-8 w-full" />

@@ -112,7 +112,7 @@ export default function AttendanceListPage() {
   }
 
   if (!list) {
-    return <div className="py-16 text-center text-gray-400">Anwesenheitsliste nicht gefunden.</div>;
+    return <div className="py-16 text-center text-muted-foreground">Anwesenheitsliste nicht gefunden.</div>;
   }
 
   const presentCount = Object.values(entries).filter((entry) => entry.status === 'present').length;
@@ -122,25 +122,25 @@ export default function AttendanceListPage() {
     <form onSubmit={handleSave} className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link href="/personal" className="mb-3 inline-flex items-center text-sm text-gray-400 hover:text-white">
+          <Link href="/personal" className="mb-3 inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeftIcon className="mr-2 h-4 w-4" /> Zurück zum Personal
           </Link>
-          <h1 className="text-2xl font-bold uppercase tracking-tight text-white">Anwesenheitsliste</h1>
-          <p className="mt-1 text-sm text-gray-400">{presentCount} anwesend · {absentCount} abwesend · {employees.length - presentCount - absentCount} offen</p>
+          <h1 className="page-title text-3xl">Anwesenheitsliste</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{presentCount} anwesend · {absentCount} abwesend · {employees.length - presentCount - absentCount} offen</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href={`/api/personal/attendance/pdf?list=${listId}`} target="_blank" rel="noreferrer"
-            className="inline-flex items-center border border-white/30 px-4 py-2 text-sm font-medium uppercase tracking-wider text-white hover:bg-white hover:text-black">
+            className="inline-flex items-center border border-white/30 px-4 py-2 text-sm font-medium uppercase tracking-wider text-foreground hover:bg-white hover:text-black">
             <DocumentArrowDownIcon className="mr-2 h-5 w-5" /> PDF
           </a>
           <button type="submit" disabled={saving}
-            className="border border-white bg-white px-4 py-2 text-sm font-medium uppercase tracking-wider text-black hover:bg-transparent hover:text-white disabled:opacity-50">
+            className="border border-white bg-white px-4 py-2 text-sm font-medium uppercase tracking-wider text-black hover:bg-transparent hover:text-foreground disabled:opacity-50">
             {saving ? 'Speichern...' : 'Speichern'}
           </button>
         </div>
       </div>
 
-      <div className="card bg-dark-800 border-dark-500">
+      <div className="card bg-card border-border/30">
         <div className="card-body flex flex-wrap gap-4">
           <div className="min-w-56 flex-1">
             <label className="label">Event Name</label>
@@ -156,14 +156,14 @@ export default function AttendanceListPage() {
       </div>
 
       <div className="flex justify-end">
-        <button type="button" onClick={setAllPresent} className="text-sm text-gray-400 underline hover:text-white">
+        <button type="button" onClick={setAllPresent} className="text-sm text-muted-foreground underline hover:text-foreground">
           Alle als anwesend markieren
         </button>
       </div>
 
       <div className="table-container">
         {employees.length === 0 ? (
-          <div className="p-8 text-center text-gray-500">Keine Mitarbeiter vorhanden.</div>
+          <div className="p-8 text-center text-muted-foreground">Keine Mitarbeiter vorhanden.</div>
         ) : (
           <table className="table">
             <thead className="table-header">
@@ -196,7 +196,7 @@ export default function AttendanceListPage() {
                     </td>
                     <td className="table-cell">
                       <input value={entry.notes} onChange={(e) => updateEntry(employee.id, { notes: e.target.value })}
-                        placeholder="Bemerkung..." className="w-full min-w-56 rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-white/40 focus:outline-none" />
+                        placeholder="Bemerkung..." className="w-full min-w-56 rounded-lg border border-border/30 bg-black/20 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-white/40 focus:outline-none" />
                     </td>
                   </tr>
                 );

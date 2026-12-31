@@ -116,10 +116,11 @@ export default function CustomerRiderPage() {
 
   if (hasAccess === false) {
     return (
-      <div className="text-center py-16">
-        <h1 className="text-xl font-bold text-white mb-2">Zugriff verweigert</h1>
-        <p className="text-gray-500">Sie haben keinen Zugriff auf diesen Rider.</p>
-        <Link href="/customer/riders" className="text-blue-400 hover:text-blue-300 text-sm mt-4 inline-block">
+      <div className="rounded-2xl border border-destructive/30 bg-card px-6 py-16 text-center shadow-lg shadow-black/20">
+        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-destructive">Restricted area</p>
+        <h1 className="mb-3 mt-4 text-2xl font-black uppercase tracking-[0.08em] text-foreground">Zugriff verweigert</h1>
+        <p className="text-sm text-muted-foreground">Sie haben keinen Zugriff auf diesen Rider.</p>
+        <Link href="/customer/riders" className="btn-outline mt-6">
           Zurück zur Übersicht
         </Link>
       </div>
@@ -128,8 +129,9 @@ export default function CustomerRiderPage() {
 
   if (loading || hasAccess === null) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+      <div className="flex h-64 flex-col items-center justify-center gap-4">
+        <div className="h-10 w-10 animate-spin rounded-full border border-border border-t-primary" />
+        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">Rider wird geladen</span>
       </div>
     );
   }
@@ -142,16 +144,20 @@ export default function CustomerRiderPage() {
       <div className="flex items-center gap-4">
         <Link
           href="/customer/riders"
-          className="inline-flex items-center text-sm text-gray-400 hover:text-white"
+          className="group inline-flex items-center text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeftIcon className="mr-1 h-4 w-4" />
-          Zurück
+          <ArrowLeftIcon className="mr-2 h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+          Zurück zur Übersicht
         </Link>
       </div>
 
-      <div>
-        <h1 className="text-2xl font-bold text-white uppercase tracking-tight">DJ Rider</h1>
-        <p className="text-sm text-gray-500 mt-1">{orderTitle}</p>
+      <div className="border-b border-border/30 pb-7">
+        <div className="mb-3 flex items-center gap-2">
+          <span className="h-px w-6 bg-signal-blue" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">Event specification</span>
+        </div>
+        <h1 className="text-3xl font-black uppercase tracking-[0.08em] text-foreground md:text-4xl">DJ Rider</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{orderTitle}</p>
       </div>
 
       <RiderForm

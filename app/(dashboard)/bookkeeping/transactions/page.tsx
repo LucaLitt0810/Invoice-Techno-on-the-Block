@@ -164,16 +164,16 @@ export default function TransactionsPage() {
     <div className="space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/bookkeeping" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/bookkeeping" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Bookkeeping
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Transactions</h2>
+          <h2 className="page-title text-3xl">Transactions</h2>
         </div>
         <div className="mt-4 flex md:mt-0 gap-3">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="mr-2 h-5 w-5" />
             {showForm ? 'Cancel' : 'New Transaction'}
@@ -184,15 +184,15 @@ export default function TransactionsPage() {
       {/* Summary Bar */}
       <div className="grid grid-cols-3 gap-4">
         <div className="border border-green-500/30 rounded-sm p-3 bg-green-900/10">
-          <p className="text-xs text-gray-500 uppercase">Income</p>
+          <p className="text-xs text-muted-foreground uppercase">Income</p>
           <p className="text-lg font-bold text-green-400">{incomeTotal.toFixed(2)}</p>
         </div>
         <div className="border border-red-500/30 rounded-sm p-3 bg-red-900/10">
-          <p className="text-xs text-gray-500 uppercase">Expenses</p>
+          <p className="text-xs text-muted-foreground uppercase">Expenses</p>
           <p className="text-lg font-bold text-red-400">{expenseTotal.toFixed(2)}</p>
         </div>
-        <div className="border border-blue-500/30 rounded-sm p-3 bg-blue-900/10">
-          <p className="text-xs text-gray-500 uppercase">Profit / Loss</p>
+        <div className="border border-accent/30 rounded-sm p-3 bg-blue-900/10">
+          <p className="text-xs text-muted-foreground uppercase">Profit / Loss</p>
           <p className={`text-lg font-bold ${incomeTotal - expenseTotal >= 0 ? 'text-green-400' : 'text-red-400'}`}>
             {(incomeTotal - expenseTotal).toFixed(2)}
           </p>
@@ -201,7 +201,7 @@ export default function TransactionsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
-        <FunnelIcon className="h-4 w-4 text-gray-500" />
+        <FunnelIcon className="h-4 w-4 text-muted-foreground" />
         <input
           type="month"
           className="input text-sm py-2"
@@ -231,9 +231,9 @@ export default function TransactionsPage() {
 
       {/* New Transaction Form */}
       {showForm && (
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
-            <h3 className="text-lg font-medium text-white mb-4">New Transaction</h3>
+            <h3 className="text-lg font-medium text-foreground mb-4">New Transaction</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
@@ -313,13 +313,13 @@ export default function TransactionsPage() {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-4 py-2 border border-dark-500 text-gray-300 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                  className="px-4 py-2 border border-border/30 text-foreground/80 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                  className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
                 >
                   Save Transaction
                 </button>
@@ -330,32 +330,32 @@ export default function TransactionsPage() {
       )}
 
       {/* Transactions List */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="card-body space-y-4">
           {loading ? (
             <div className="flex items-center justify-center py-8">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
             </div>
           ) : transactions.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No transactions for this period.</p>
+            <p className="text-muted-foreground text-center py-8">No transactions for this period.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-dark-500">
-                <thead className="bg-dark-700">
+              <table className="min-w-full divide-y divide-border/20">
+                <thead className="bg-secondary">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase">Type</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase">Description</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase">Category</th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-400 uppercase">Amount</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase">Status</th>
-                    <th className="px-4 py-3 text-right text-xs font-medium text-gray-400 uppercase">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Date</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Type</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Description</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Category</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-muted-foreground uppercase">Amount</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase">Status</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-muted-foreground uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-dark-500">
+                <tbody className="divide-y divide-border/20">
                   {transactions.map((tx) => (
-                    <tr key={tx.id} className="hover:bg-dark-700/50">
-                      <td className="px-4 py-3 text-sm text-gray-400">{new Date(tx.date).toLocaleDateString('de-DE')}</td>
+                    <tr key={tx.id} className="hover:bg-secondary/50">
+                      <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(tx.date).toLocaleDateString('de-DE')}</td>
                       <td className="px-4 py-3">
                         <span className={`text-xs px-2 py-0.5 rounded-full border ${
                           tx.type === 'income' ? 'bg-green-900/30 text-green-400 border-green-800' : 'bg-red-900/30 text-red-400 border-red-800'
@@ -363,8 +363,8 @@ export default function TransactionsPage() {
                           {tx.type}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-sm text-white">{tx.description || '-'}</td>
-                      <td className="px-4 py-3 text-sm text-gray-400">{tx.category?.name || '-'}</td>
+                      <td className="px-4 py-3 text-sm text-foreground">{tx.description || '-'}</td>
+                      <td className="px-4 py-3 text-sm text-muted-foreground">{tx.category?.name || '-'}</td>
                       <td className="px-4 py-3 text-sm text-right font-medium">
                         <span className={tx.type === 'income' ? 'text-green-400' : 'text-red-400'}>
                           {tx.type === 'income' ? '+' : '-'}{tx.amount.toFixed(2)}
@@ -373,7 +373,7 @@ export default function TransactionsPage() {
                       <td className="px-4 py-3">
                         <span className={`text-xs px-2 py-0.5 rounded-full border ${
                           tx.status === 'completed' ? 'bg-green-900/30 text-green-400 border-green-800' :
-                          tx.status === 'assigned' ? 'bg-blue-900/30 text-blue-400 border-blue-800' :
+                          tx.status === 'assigned' ? 'bg-blue-900/30 text-primary border-blue-800' :
                           'bg-yellow-900/30 text-yellow-400 border-yellow-800'
                         }`}>
                           {tx.status}
@@ -382,7 +382,7 @@ export default function TransactionsPage() {
                       <td className="px-4 py-3 text-right">
                         <button
                           onClick={() => handleDelete(tx.id)}
-                          className="text-gray-400 hover:text-red-400"
+                          className="text-muted-foreground hover:text-red-400"
                         >
                           <TrashIcon className="h-4 w-4" />
                         </button>

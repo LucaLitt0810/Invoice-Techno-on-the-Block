@@ -171,15 +171,15 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
           className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           onClick={onClose}
         />
-        <div className="relative bg-dark-800 border border-dark-500 max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
+        <div className="relative bg-card border border-border/30 max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
               {booking ? 'Edit Booking' : userRole === 'dj' ? 'New Booking for Me' : 'New Booking'}
             </h3>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-white"
+              className="text-muted-foreground hover:text-foreground"
             >
               <XMarkIcon className="h-6 w-6" />
             </button>
@@ -192,7 +192,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                 <label className="label">DJ</label>
                 <input
                   type="text"
-                  className="input bg-dark-800 border-dark-500 text-gray-400 w-full cursor-not-allowed"
+                  className="input bg-card border-border/30 text-muted-foreground w-full cursor-not-allowed"
                   value={djs.find(d => d.id === currentDJId)?.name || 'Myself'}
                   disabled
                   readOnly
@@ -203,7 +203,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
               <div>
                 <label className="label">DJ *</label>
                 <select
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.dj_id}
                   onChange={(e) => setFormData({ ...formData, dj_id: e.target.value })}
                   required
@@ -223,7 +223,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
               <label className="label">Event Name *</label>
               <input
                 type="text"
-                className="input bg-dark-800 border-dark-500 text-white w-full"
+                className="input bg-card border-border/30 text-foreground w-full"
                 value={formData.event_name}
                 onChange={(e) => setFormData({ ...formData, event_name: e.target.value })}
                 placeholder="e.g., Wedding Party"
@@ -237,7 +237,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                 <label className="label">Start Date & Time *</label>
                 <input
                   type="datetime-local"
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.start_date}
                   onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
                   required
@@ -247,7 +247,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                 <label className="label">End Date & Time *</label>
                 <input
                   type="datetime-local"
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.end_date}
                   onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
                   required
@@ -261,7 +261,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                 <label className="label">Location</label>
                 <input
                   type="text"
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   placeholder="Venue address"
@@ -270,7 +270,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
               <div>
                 <label className="label">Customer</label>
                 <select
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.customer_id}
                   onChange={(e) => {
                     const customerId = e.target.value;
@@ -297,7 +297,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
               <label className="label">Client Name</label>
               <input
                 type="text"
-                className="input bg-dark-800 border-dark-500 text-white w-full"
+                className="input bg-card border-border/30 text-foreground w-full"
                 value={formData.client_name}
                 onChange={(e) => setFormData({ ...formData, client_name: e.target.value })}
                 placeholder="Client name"
@@ -312,7 +312,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                   type="number"
                   min="0"
                   step="0.01"
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.fee === 0 ? '' : formData.fee}
                   onChange={(e) => setFormData({ ...formData, fee: parseFloat(e.target.value) || 0 })}
                   placeholder="0.00"
@@ -325,7 +325,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                   min="0"
                   max="100"
                   step="0.01"
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.provision === 0 ? '' : formData.provision}
                   onChange={(e) => setFormData({ ...formData, provision: parseFloat(e.target.value) || 0 })}
                   placeholder="0"
@@ -334,7 +334,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
               <div>
                 <label className="label">Status *</label>
                 <select
-                  className="input bg-dark-800 border-dark-500 text-white w-full"
+                  className="input bg-card border-border/30 text-foreground w-full"
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
                   required
@@ -350,16 +350,16 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
 
             {/* Recurring Event - Only for new bookings */}
             {!booking && (
-              <div className="border border-dark-500 rounded p-4 space-y-6">
+              <div className="border border-border/30 rounded p-4 space-y-6">
                 <div className="flex items-center">
                   <input
                     type="checkbox"
                     id="is_recurring"
-                    className="h-4 w-4 bg-dark-800 border-dark-500 rounded"
+                    className="h-4 w-4 bg-card border-border/30 rounded"
                     checked={formData.is_recurring}
                     onChange={(e) => setFormData({ ...formData, is_recurring: e.target.checked })}
                   />
-                  <label htmlFor="is_recurring" className="ml-2 text-sm text-white font-medium">
+                  <label htmlFor="is_recurring" className="ml-2 text-sm text-foreground font-medium">
                     Recurring Event
                   </label>
                 </div>
@@ -369,7 +369,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                     <div>
                       <label className="label">Repeat Pattern *</label>
                       <select
-                        className="input bg-dark-800 border-dark-500 text-white w-full"
+                        className="input bg-card border-border/30 text-foreground w-full"
                         value={formData.recurrence_pattern}
                         onChange={(e) => setFormData({ ...formData, recurrence_pattern: e.target.value as RecurrencePattern })}
                         required={formData.is_recurring}
@@ -385,7 +385,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                       <label className="label">End Date *</label>
                       <input
                         type="date"
-                        className="input bg-dark-800 border-dark-500 text-white w-full"
+                        className="input bg-card border-border/30 text-foreground w-full"
                         value={formData.recurrence_end_date}
                         onChange={(e) => setFormData({ ...formData, recurrence_end_date: e.target.value })}
                         required={formData.is_recurring}
@@ -400,7 +400,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
             <div>
               <label className="label">Notes</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white w-full"
+                className="input bg-card border-border/30 text-foreground w-full"
                 rows={3}
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -415,7 +415,7 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                   type="button"
                   onClick={handleDelete}
                   disabled={deleting}
-                  className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                  className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
                 >
                   <TrashIcon className="-ml-1 mr-2 h-5 w-5" />
                   {deleting ? 'Deleting...' : 'Delete'}
@@ -428,14 +428,14 @@ export default function BookingModal({ booking, initialDate, djs, userRole, curr
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                  className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                  className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : booking ? 'Update Booking' : 'Create Booking'}
                 </button>

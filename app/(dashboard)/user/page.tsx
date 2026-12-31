@@ -107,45 +107,45 @@ export default function UserManagementPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+        <h2 className="page-title text-3xl">
           User Management
         </h2>
-        <p className="mt-1 text-sm text-gray-400">
+        <p className="mt-1 text-sm text-muted-foreground">
           Manage your account settings and profile.
         </p>
       </div>
 
       {/* Profile Section */}
-      <div className="card bg-dark-800 border-dark-500">
-        <div className="card-header border-b border-dark-500">
+      <div className="card bg-card border-border/30">
+        <div className="card-header border-b border-border/30">
           <div className="flex items-center">
-            <UserIcon className="h-5 w-5 text-gray-400 mr-2" />
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+            <UserIcon className="h-5 w-5 text-muted-foreground mr-2" />
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
               Profile Information
             </h3>
           </div>
         </div>
         <div className="card-body">
           <div className="flex items-center mb-6">
-            <div className="h-16 w-16 rounded-full bg-dark-700 border border-dark-500 flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">
+            <div className="h-16 w-16 rounded-full bg-secondary border border-border/30 flex items-center justify-center">
+              <span className="page-title text-3xl">
                 {user?.email?.charAt(0).toUpperCase() || 'U'}
               </span>
             </div>
             <div className="ml-4">
-              <p className="text-white font-medium">{user?.email}</p>
-              <p className="text-sm text-gray-400">User ID: {user?.id?.slice(0, 8)}...</p>
+              <p className="text-foreground font-medium">{user?.email}</p>
+              <p className="text-sm text-muted-foreground">User ID: {user?.id?.slice(0, 8)}...</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Password Section */}
-      <div className="card bg-dark-800 border-dark-500">
-        <div className="card-header border-b border-dark-500">
+      <div className="card bg-card border-border/30">
+        <div className="card-header border-b border-border/30">
           <div className="flex items-center">
-            <KeyIcon className="h-5 w-5 text-gray-400 mr-2" />
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+            <KeyIcon className="h-5 w-5 text-muted-foreground mr-2" />
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
               Change Password
             </h3>
           </div>
@@ -156,7 +156,7 @@ export default function UserManagementPage() {
               <label className="label">New Password</label>
               <input
                 type="password"
-                className="input bg-dark-800 border-dark-500 text-white w-full"
+                className="input bg-card border-border/30 text-foreground w-full"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password"
@@ -167,7 +167,7 @@ export default function UserManagementPage() {
               <label className="label">Confirm New Password</label>
               <input
                 type="password"
-                className="input bg-dark-800 border-dark-500 text-white w-full"
+                className="input bg-card border-border/30 text-foreground w-full"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm new password"
@@ -176,7 +176,7 @@ export default function UserManagementPage() {
             <button
               type="submit"
               disabled={updating || !newPassword || !confirmPassword}
-              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+              className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
             >
               {updating ? 'Updating...' : 'Change Password'}
             </button>
@@ -200,7 +200,7 @@ export default function UserManagementPage() {
           </p>
           <button
             onClick={handleDeleteAccount}
-            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <TrashIcon className="-ml-1 mr-2 h-5 w-5" />
             Delete Account

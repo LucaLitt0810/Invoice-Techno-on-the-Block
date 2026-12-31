@@ -25,15 +25,15 @@ import {
 } from '@heroicons/react/24/outline';
 
 const STATUS_COLORS: Record<string, string> = {
-  blue: 'bg-blue-900/30 text-blue-400 border-blue-800',
+  blue: 'bg-blue-900/30 text-primary border-blue-800',
   yellow: 'bg-yellow-900/30 text-yellow-400 border-yellow-800',
   green: 'bg-green-900/30 text-green-400 border-green-800',
   red: 'bg-red-900/30 text-red-400 border-red-800',
-  gray: 'bg-gray-900/30 text-gray-400 border-gray-800',
+  gray: 'bg-gray-900/30 text-muted-foreground border-gray-800',
 };
 
 const ORDER_STATUS_COLORS: Record<string, string> = {
-  open: 'bg-blue-900/30 text-blue-400 border-blue-800',
+  open: 'bg-blue-900/30 text-primary border-blue-800',
   in_progress: 'bg-yellow-900/30 text-yellow-400 border-yellow-800',
   completed: 'bg-green-900/30 text-green-400 border-green-800',
   cancelled: 'bg-red-900/30 text-red-400 border-red-800',
@@ -377,7 +377,7 @@ export default function AgencyPage() {
       return (
         <Link
           href="/agency/new"
-          className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+          className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
         >
           <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
           New Lead
@@ -388,7 +388,7 @@ export default function AgencyPage() {
       return (
         <Link
           href="/bookings"
-          className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+          className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
         >
           <CalendarIcon className="-ml-1 mr-2 h-5 w-5" />
           Open Calendar
@@ -398,7 +398,7 @@ export default function AgencyPage() {
     return (
       <Link
         href="/agency/orders/new"
-        className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+        className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
       >
         <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
         New Order
@@ -418,15 +418,15 @@ export default function AgencyPage() {
     <div className="space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Agency</h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <h2 className="page-title text-3xl">Agency</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage leads, bookings and orders in one place.
           </p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4 gap-3">
           <button
             onClick={openTeamModal}
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <UserGroupIcon className="-ml-1 mr-2 h-5 w-5" />
             Edit Team
@@ -436,13 +436,13 @@ export default function AgencyPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-dark-500">
+      <div className="flex border-b border-border/30">
         <button
           onClick={() => setActiveTab('leads')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors flex items-center gap-2 ${
             activeTab === 'leads'
-              ? 'text-white border-b-2 border-white'
-              : 'text-gray-500 hover:text-gray-300'
+              ? 'text-foreground border-b-2 border-white'
+              : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           <BriefcaseIcon className="h-4 w-4" />
@@ -452,8 +452,8 @@ export default function AgencyPage() {
           onClick={() => setActiveTab('bookings')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors flex items-center gap-2 ${
             activeTab === 'bookings'
-              ? 'text-white border-b-2 border-white'
-              : 'text-gray-500 hover:text-gray-300'
+              ? 'text-foreground border-b-2 border-white'
+              : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           <CalendarIcon className="h-4 w-4" />
@@ -463,8 +463,8 @@ export default function AgencyPage() {
           onClick={() => setActiveTab('orders')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors flex items-center gap-2 ${
             activeTab === 'orders'
-              ? 'text-white border-b-2 border-white'
-              : 'text-gray-500 hover:text-gray-300'
+              ? 'text-foreground border-b-2 border-white'
+              : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           <ClipboardDocumentListIcon className="h-4 w-4" />
@@ -475,7 +475,7 @@ export default function AgencyPage() {
       {/* Search */}
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
@@ -497,7 +497,7 @@ export default function AgencyPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setShowCityModal(true)}
-            className="inline-flex items-center px-3 py-1.5 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-3 py-1.5 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-0.5 mr-1.5 h-4 w-4" />
             Stadt
@@ -511,19 +511,19 @@ export default function AgencyPage() {
                 onClick={() => setSelectedCity(isActive ? null : city.name)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                   isActive
-                    ? 'bg-blue-900/30 text-blue-400 border-blue-800'
-                    : 'bg-[#1a1a1a] text-gray-400 border-white/10 hover:border-white/30'
+                    ? 'bg-blue-900/30 text-primary border-blue-800'
+                    : 'bg-card text-muted-foreground border-border/30 hover:border-white/30'
                 }`}
               >
                 <MapPinIcon className="h-3.5 w-3.5" />
                 {city.name}
-                <span className={isActive ? 'text-blue-300' : 'text-gray-500'}>({count})</span>
+                <span className={isActive ? 'text-blue-300' : 'text-muted-foreground'}>({count})</span>
                 <span
                   onClick={(e) => {
                     e.stopPropagation();
                     handleDeleteCity(city.id);
                   }}
-                  className="ml-0.5 text-gray-500 hover:text-red-400 cursor-pointer"
+                  className="ml-0.5 text-muted-foreground hover:text-red-400 cursor-pointer"
                 >
                   <XMarkIcon className="h-3 w-3" />
                 </span>
@@ -546,12 +546,12 @@ export default function AgencyPage() {
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                   isActive
                     ? 'bg-purple-900/30 text-purple-400 border-purple-800'
-                    : 'bg-[#1a1a1a] text-gray-400 border-white/10 hover:border-white/30'
+                    : 'bg-card text-muted-foreground border-border/30 hover:border-white/30'
                 }`}
               >
                 <UserGroupIcon className="h-3.5 w-3.5" />
                 {email}
-                <span className={isActive ? 'text-purple-300' : 'text-gray-500'}>({count})</span>
+                <span className={isActive ? 'text-purple-300' : 'text-muted-foreground'}>({count})</span>
               </button>
             );
           })}
@@ -563,58 +563,58 @@ export default function AgencyPage() {
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
-              <tr className="border-b border-dark-500">
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Company</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Contact</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Created By</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Customer</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Created</th>
-                <th className="table-cell text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+              <tr className="border-b border-border/30">
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Company</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Contact</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Created By</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Customer</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Created</th>
+                <th className="table-cell text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody>
               {filteredLeads.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="table-cell text-center text-gray-500 py-8">
+                  <td colSpan={7} className="table-cell text-center text-muted-foreground py-8">
                     {searchQuery ? 'No leads match your search.' : 'No leads yet. Create your first lead to get started.'}
                   </td>
                 </tr>
               ) : (
                 filteredLeads.map((lead) => (
-                  <tr key={lead.id} className="border-b border-dark-500 hover:bg-dark-800/50">
+                  <tr key={lead.id} className="border-b border-border/30 hover:bg-card/50">
                     <td className="table-cell">
-                      <Link href={`/agency/${lead.id}`} className="text-white font-medium hover:underline">
+                      <Link href={`/agency/${lead.id}`} className="text-foreground font-medium hover:underline">
                         {lead.company_name}
                       </Link>
-                      <p className="text-sm text-gray-500">{lead.city}, {lead.country}</p>
+                      <p className="text-sm text-muted-foreground">{lead.city}, {lead.country}</p>
                     </td>
                     <td className="table-cell">
-                      <p className="text-white">{lead.contact_person || '-'}</p>
-                      <p className="text-sm text-gray-500">{lead.email}</p>
+                      <p className="text-foreground">{lead.contact_person || '-'}</p>
+                      <p className="text-sm text-muted-foreground">{lead.email}</p>
                     </td>
                     <td className="table-cell">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(lead.status)}`}>
                         {getStatusLabel(lead.status)}
                       </span>
                     </td>
-                    <td className="table-cell text-gray-400 text-sm">
+                    <td className="table-cell text-muted-foreground text-sm">
                       {lead.user_email || 'Unknown'}
                     </td>
                     <td className="table-cell">
                       {lead.customer ? (
                         <Link
                           href={`/customer-detail/${lead.customer_id}`}
-                          className="inline-flex items-center text-sm text-blue-400 hover:text-blue-300"
+                          className="inline-flex items-center text-sm text-primary hover:text-accent"
                         >
                           {lead.customer.company_name}
                           <ArrowTopRightOnSquareIcon className="ml-1 h-3.5 w-3.5" />
                         </Link>
                       ) : (
-                        <span className="text-sm text-gray-500">-</span>
+                        <span className="text-sm text-muted-foreground">-</span>
                       )}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {new Date(lead.created_at).toLocaleDateString('de-DE')}
                     </td>
                     <td className="table-cell text-right">
@@ -639,38 +639,38 @@ export default function AgencyPage() {
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
-              <tr className="border-b border-dark-500">
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Event</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Date</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Location</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">DJ</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                <th className="table-cell text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Fee</th>
+              <tr className="border-b border-border/30">
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Event</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Date</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Location</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">DJ</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                <th className="table-cell text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">Fee</th>
               </tr>
             </thead>
             <tbody>
               {filteredBookings.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="table-cell text-center text-gray-500 py-8">
+                  <td colSpan={6} className="table-cell text-center text-muted-foreground py-8">
                     {searchQuery ? 'No bookings match your search.' : 'No bookings yet.'}
                   </td>
                 </tr>
               ) : (
                 filteredBookings.map((booking) => (
-                  <tr key={booking.id} className="border-b border-dark-500 hover:bg-dark-800/50">
+                  <tr key={booking.id} className="border-b border-border/30 hover:bg-card/50">
                     <td className="table-cell">
-                      <p className="text-white font-medium">{booking.event_name}</p>
+                      <p className="text-foreground font-medium">{booking.event_name}</p>
                       {booking.client_name && (
-                        <p className="text-sm text-gray-500">{booking.client_name}</p>
+                        <p className="text-sm text-muted-foreground">{booking.client_name}</p>
                       )}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {new Date(booking.start_date).toLocaleDateString('de-DE')}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {booking.location || '-'}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {booking.dj?.name || '-'}
                     </td>
                     <td className="table-cell">
@@ -685,7 +685,7 @@ export default function AgencyPage() {
                         {BOOKING_STATUS_LABELS[booking.status]}
                       </span>
                     </td>
-                    <td className="table-cell text-right text-white">
+                    <td className="table-cell text-right text-foreground">
                       {booking.fee?.toFixed(2)}
                     </td>
                   </tr>
@@ -701,47 +701,47 @@ export default function AgencyPage() {
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
-              <tr className="border-b border-dark-500">
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Order</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Customer</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Budget</th>
-                <th className="table-cell text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Created</th>
-                <th className="table-cell text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+              <tr className="border-b border-border/30">
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Order</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Customer</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Budget</th>
+                <th className="table-cell text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Created</th>
+                <th className="table-cell text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody>
               {filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="table-cell text-center text-gray-500 py-8">
+                  <td colSpan={6} className="table-cell text-center text-muted-foreground py-8">
                     {searchQuery ? 'No orders match your search.' : 'No orders yet. Create your first order to get started.'}
                   </td>
                 </tr>
               ) : (
                 filteredOrders.map((order) => (
-                  <tr key={order.id} className="border-b border-dark-500 hover:bg-dark-800/50">
+                  <tr key={order.id} className="border-b border-border/30 hover:bg-card/50">
                     <td className="table-cell">
-                      <Link href={`/agency/orders/${order.id}`} className="text-white font-medium hover:underline">
+                      <Link href={`/agency/orders/${order.id}`} className="text-foreground font-medium hover:underline">
                         {order.title}
                       </Link>
                       {order.dj && (
-                        <p className="text-sm text-gray-500">DJ: {order.dj.name}</p>
+                        <p className="text-sm text-muted-foreground">DJ: {order.dj.name}</p>
                       )}
                       {order.description && (
-                        <p className="text-sm text-gray-500 truncate max-w-[250px]">{order.description}</p>
+                        <p className="text-sm text-muted-foreground truncate max-w-[250px]">{order.description}</p>
                       )}
                     </td>
                     <td className="table-cell">
                       {order.customer ? (
                         <Link
                           href={`/customer-detail/${order.customer_id}`}
-                          className="inline-flex items-center text-sm text-blue-400 hover:text-blue-300"
+                          className="inline-flex items-center text-sm text-primary hover:text-accent"
                         >
                           {order.customer.company_name}
                           <ArrowTopRightOnSquareIcon className="ml-1 h-3.5 w-3.5" />
                         </Link>
                       ) : (
-                        <span className="text-sm text-gray-500">-</span>
+                        <span className="text-sm text-muted-foreground">-</span>
                       )}
                     </td>
                     <td className="table-cell">
@@ -749,10 +749,10 @@ export default function AgencyPage() {
                         {getOrderStatusLabel(order.status)}
                       </span>
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {order.total_budget ? `${order.total_budget.toFixed(2)}` : '-'}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {new Date(order.created_at).toLocaleDateString('de-DE')}
                     </td>
                     <td className="table-cell text-right">
@@ -775,10 +775,10 @@ export default function AgencyPage() {
       {/* Team Modal */}
       {showTeamModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-xl bg-[#1a1a1a] border border-white/10 overflow-hidden">
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white uppercase tracking-tight">Email Team</h3>
-              <button onClick={() => setShowTeamModal(false)} className="text-gray-400 hover:text-white">
+          <div className="w-full max-w-lg rounded-xl bg-card border border-border/30 overflow-hidden">
+            <div className="flex items-center justify-between p-5 border-b border-border/30">
+              <h3 className="text-lg font-bold text-foreground uppercase tracking-tight">Email Team</h3>
+              <button onClick={() => setShowTeamModal(false)} className="text-muted-foreground hover:text-foreground">
                 <XMarkIcon className="h-5 w-5" />
               </button>
             </div>
@@ -786,7 +786,7 @@ export default function AgencyPage() {
             <div className="p-5 space-y-5 max-h-[60vh] overflow-y-auto">
               {/* Add Member */}
               <form onSubmit={handleAddMember} className="space-y-3">
-                <p className="text-sm font-medium text-gray-300">Add Team Member</p>
+                <p className="text-sm font-medium text-foreground/80">Add Team Member</p>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     type="text"
@@ -813,7 +813,7 @@ export default function AgencyPage() {
                 />
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                  className="w-full rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-medium text-foreground hover:opacity-90"
                 >
                   Add Member
                 </button>
@@ -821,26 +821,26 @@ export default function AgencyPage() {
 
               {/* Member List */}
               <div>
-                <p className="text-sm font-medium text-gray-300 mb-3">Active Members ({teamMembers.length})</p>
+                <p className="text-sm font-medium text-foreground/80 mb-3">Active Members ({teamMembers.length})</p>
                 {teamLoading ? (
                   <div className="flex justify-center py-4">
                     <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#2563eb] border-t-transparent" />
                   </div>
                 ) : teamMembers.length === 0 ? (
-                  <p className="text-sm text-gray-500 text-center py-4">No team members yet.</p>
+                  <p className="text-sm text-muted-foreground text-center py-4">No team members yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {teamMembers.map((m, idx) => (
                       <div
                         key={m.id}
-                        className="flex items-center justify-between rounded-lg bg-[#0a0a0a] border border-white/5 px-4 py-3"
+                        className="flex items-center justify-between rounded-lg bg-background border border-white/5 px-4 py-3"
                       >
                         <div className="flex items-center gap-3">
                           <div className="flex flex-col gap-0.5">
                             <button
                               onClick={() => handleMoveMember(idx, 'up')}
                               disabled={idx === 0}
-                              className="text-gray-500 hover:text-white disabled:opacity-20 disabled:hover:text-gray-500 transition-colors"
+                              className="text-muted-foreground hover:text-foreground disabled:opacity-20 disabled:hover:text-muted-foreground transition-colors"
                               title="Move up"
                             >
                               <ChevronUpIcon className="h-3.5 w-3.5" />
@@ -848,20 +848,20 @@ export default function AgencyPage() {
                             <button
                               onClick={() => handleMoveMember(idx, 'down')}
                               disabled={idx === teamMembers.length - 1}
-                              className="text-gray-500 hover:text-white disabled:opacity-20 disabled:hover:text-gray-500 transition-colors"
+                              className="text-muted-foreground hover:text-foreground disabled:opacity-20 disabled:hover:text-muted-foreground transition-colors"
                               title="Move down"
                             >
                               <ChevronDownIcon className="h-3.5 w-3.5" />
                             </button>
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-white">{m.name}</p>
-                            <p className="text-xs text-gray-500">{m.role}{m.email ? ` · ${m.email}` : ''}</p>
+                            <p className="text-sm font-medium text-foreground">{m.name}</p>
+                            <p className="text-xs text-muted-foreground">{m.role}{m.email ? ` · ${m.email}` : ''}</p>
                           </div>
                         </div>
                         <button
                           onClick={() => handleDeleteMember(m.id)}
-                          className="text-gray-500 hover:text-red-400 transition-colors"
+                          className="text-muted-foreground hover:text-red-400 transition-colors"
                         >
                           <TrashIcon className="h-4 w-4" />
                         </button>
@@ -878,10 +878,10 @@ export default function AgencyPage() {
       {/* City Modal */}
       {showCityModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#1a1a1a] border border-white/10 overflow-hidden">
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white uppercase tracking-tight">Stadt hinzufügen</h3>
-              <button onClick={() => setShowCityModal(false)} className="text-gray-400 hover:text-white">
+          <div className="w-full max-w-md rounded-xl bg-card border border-border/30 overflow-hidden">
+            <div className="flex items-center justify-between p-5 border-b border-border/30">
+              <h3 className="text-lg font-bold text-foreground uppercase tracking-tight">Stadt hinzufügen</h3>
+              <button onClick={() => setShowCityModal(false)} className="text-muted-foreground hover:text-foreground">
                 <XMarkIcon className="h-5 w-5" />
               </button>
             </div>
@@ -899,27 +899,27 @@ export default function AgencyPage() {
                 <button
                   type="submit"
                   disabled={cityLoading}
-                  className="w-full rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                  className="w-full rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-medium text-foreground hover:opacity-90 disabled:opacity-50"
                 >
                   {cityLoading ? 'Speichern...' : 'Hinzufügen'}
                 </button>
               </form>
 
               <div>
-                <p className="text-sm font-medium text-gray-300 mb-2">Eingetragene Städte ({cities.length})</p>
+                <p className="text-sm font-medium text-foreground/80 mb-2">Eingetragene Städte ({cities.length})</p>
                 {cities.length === 0 ? (
-                  <p className="text-sm text-gray-500 text-center py-4">Noch keine Städte eingetragen.</p>
+                  <p className="text-sm text-muted-foreground text-center py-4">Noch keine Städte eingetragen.</p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
                     {cities.map((city) => (
                       <span
                         key={city.id}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#0a0a0a] text-gray-400 border border-white/5"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-background text-muted-foreground border border-white/5"
                       >
                         {city.name}
                         <button
                           onClick={() => handleDeleteCity(city.id)}
-                          className="text-gray-500 hover:text-red-400 transition-colors"
+                          className="text-muted-foreground hover:text-red-400 transition-colors"
                         >
                           <XMarkIcon className="h-3 w-3" />
                         </button>

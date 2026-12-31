@@ -12,28 +12,22 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor={props.id} className="label">
             {label}
-            {props.required && <span className="text-red-500 ml-1">*</span>}
+            {props.required && <span className="ml-1 text-destructive">*</span>}
           </label>
         )}
         <input
           ref={ref}
-          className={cn(
-            'block w-full rounded-md shadow-sm transition-colors',
-            'border-gray-300 focus:border-primary-500 focus:ring-primary-500',
-            error && 'border-red-300 focus:border-red-500 focus:ring-red-500',
-            'disabled:bg-gray-100 disabled:cursor-not-allowed',
-            'sm:text-sm',
-            className
-          )}
+          aria-invalid={error ? true : undefined}
+          className={cn('input', error && 'border-destructive focus-visible:border-destructive', className)}
           {...props}
         />
         {error && (
-          <p className="mt-1 text-sm text-red-600">{error}</p>
+          <p className="mt-2 text-xs text-destructive">{error}</p>
         )}
         {helperText && !error && (
-          <p className="mt-1 text-sm text-gray-500">{helperText}</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{helperText}</p>
         )}
       </div>
     );

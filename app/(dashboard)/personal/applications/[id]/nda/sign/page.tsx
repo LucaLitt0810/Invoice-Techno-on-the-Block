@@ -114,14 +114,14 @@ function SignatureCanvas({ label, onChange, initialData }: SignatureCanvasProps)
         <button
           type="button"
           onClick={clear}
-          className="inline-flex items-center px-3 py-1.5 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-xs font-medium uppercase tracking-wider"
+          className="inline-flex items-center px-3 py-1.5 border border-red-500/50 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider"
         >
           <TrashIcon className="mr-1 h-3 w-3" />
           Löschen
         </button>
       </div>
       <div
-        className="relative border-2 border-dark-500 rounded-sm bg-white cursor-crosshair touch-none"
+        className="relative border-2 border-border/30 rounded-sm bg-white cursor-crosshair touch-none"
         style={{ height: '180px' }}
       >
         <canvas
@@ -139,7 +139,7 @@ function SignatureCanvas({ label, onChange, initialData }: SignatureCanvasProps)
         />
         {!hasDrawing && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span className="text-gray-400 text-sm">Unterschreiben Sie hier</span>
+            <span className="text-muted-foreground text-sm">Unterschreiben Sie hier</span>
           </div>
         )}
       </div>
@@ -229,8 +229,8 @@ export default function ApplicantNdaSignPage() {
   if (!applicant) {
     return (
       <div className="text-center py-16">
-        <p className="text-gray-400">Bewerbung nicht gefunden.</p>
-        <Link href="/personal/applications" className="text-blue-400 hover:text-blue-300 mt-2 inline-block">Zurück</Link>
+        <p className="text-muted-foreground">Bewerbung nicht gefunden.</p>
+        <Link href="/personal/applications" className="text-primary hover:text-accent mt-2 inline-block">Zurück</Link>
       </div>
     );
   }
@@ -239,22 +239,22 @@ export default function ApplicantNdaSignPage() {
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href={`/personal/applications/${params.id}`} className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href={`/personal/applications/${params.id}`} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Zurück zur Bewerbung
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">NDA Unterschrift</h2>
-          <p className="text-sm text-gray-400 mt-1">
+          <h2 className="page-title text-3xl">NDA Unterschrift</h2>
+          <p className="text-sm text-muted-foreground mt-1">
             {applicant.first_name} {applicant.last_name}
           </p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body space-y-4">
-            <h3 className="text-lg font-medium text-white">Verschwiegenheitsvereinbarung</h3>
-            <div className="text-sm text-gray-400 space-y-2 max-h-48 overflow-y-auto pr-2">
+            <h3 className="text-lg font-medium text-foreground">Verschwiegenheitsvereinbarung</h3>
+            <div className="text-sm text-muted-foreground space-y-2 max-h-48 overflow-y-auto pr-2">
               <p>Zwischen dem &quot;Verein Techno on the Block&quot;, vertreten durch Ben Littmann & Alina Littmann,</p>
               <p>und {applicant.first_name} {applicant.last_name} wird folgende Verschwiegenheitsvereinbarung vereinbart.</p>
               <p>Der Vertragsnehmer verpflichtet sich, jegliche Informationen vertraulich zu behandeln...</p>
@@ -262,9 +262,9 @@ export default function ApplicantNdaSignPage() {
           </div>
         </div>
 
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
-            <h3 className="text-lg font-medium text-white mb-4">Ort & Datum</h3>
+            <h3 className="text-lg font-medium text-foreground mb-4">Ort & Datum</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label className="label">Ort</label>
@@ -289,9 +289,9 @@ export default function ApplicantNdaSignPage() {
           </div>
         </div>
 
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body space-y-8">
-            <h3 className="text-lg font-medium text-white">Unterschriften</h3>
+            <h3 className="text-lg font-medium text-foreground">Unterschriften</h3>
             <SignatureCanvas
               label="Unterschrift Verein (Ben Littmann & Alina Littmann)"
               onChange={(data) => setFormData((p) => ({ ...p, signature_verein: data }))}
@@ -308,14 +308,14 @@ export default function ApplicantNdaSignPage() {
         <div className="flex justify-end space-x-4">
           <Link
             href={`/personal/applications/${params.id}`}
-            className="px-6 py-3 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="px-6 py-3 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Abbrechen
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {saving ? 'Speichern...' : 'Unterschriften speichern'}
           </button>

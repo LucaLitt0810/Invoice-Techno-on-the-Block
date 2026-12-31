@@ -196,8 +196,8 @@ export default function AdminUsersPage() {
   if (!isAdmin) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-lg font-medium text-white">Access Denied</h2>
-        <p className="mt-2 text-gray-400">Admin access required.</p>
+        <h2 className="text-lg font-medium text-foreground">Access Denied</h2>
+        <p className="mt-2 text-muted-foreground">Admin access required.</p>
       </div>
     );
   }
@@ -205,7 +205,7 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       {/* Admin Navigation */}
-      <div className="border-b border-dark-500 pb-4">
+      <div className="border-b border-border/30 pb-4">
         <div className="flex space-x-1">
           <a
             href="/admin/users"
@@ -216,28 +216,28 @@ export default function AdminUsersPage() {
           </a>
           <a
             href="/admin/djs"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <MusicalNoteIcon className="-ml-1 mr-2 h-5 w-5" />
             DJs
           </a>
           <a
             href="/bookings"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <CalendarIcon className="-ml-1 mr-2 h-5 w-5" />
             Bookings
           </a>
           <a
             href="/admin/unavailability"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <CalendarIcon className="-ml-1 mr-2 h-5 w-5" />
             Unavailability
           </a>
           <a
             href="/passwords"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <KeyIcon className="-ml-1 mr-2 h-5 w-5" />
             Passwords
@@ -247,17 +247,17 @@ export default function AdminUsersPage() {
 
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             User Management
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage system users and their permissions.
           </p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4">
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             Add User
@@ -265,48 +265,48 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      <div className="card bg-dark-800 border-dark-500">
+      <div className="card bg-card border-border/30">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-dark-500">
-            <thead className="bg-dark-700">
+          <table className="min-w-full divide-y divide-border/20">
+            <thead className="bg-secondary">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   User
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Role
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Created
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Last Sign In
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-500">
+            <tbody className="divide-y divide-border/20">
               {users.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-gray-500">
+                  <td colSpan={5} className="px-6 py-10 text-center text-muted-foreground">
                     No users found.
                   </td>
                 </tr>
               ) : (
                 users.map((user) => (
-                  <tr key={user.id} className="hover:bg-dark-700/50">
+                  <tr key={user.id} className="hover:bg-secondary/50">
                     <td className="px-6 py-5 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="h-10 w-10 rounded-full bg-dark-600 flex items-center justify-center">
-                          <span className="text-lg font-bold text-white">
+                          <span className="text-lg font-bold text-foreground">
                             {user.email.charAt(0).toUpperCase()}
                           </span>
                         </div>
                         <div className="ml-4">
-                          <div className="text-sm font-medium text-white">{user.email}</div>
-                          <div className="text-xs text-gray-500">ID: {user.id.slice(0, 8)}...</div>
+                          <div className="text-sm font-medium text-foreground">{user.email}</div>
+                          <div className="text-xs text-muted-foreground">ID: {user.id.slice(0, 8)}...</div>
                         </div>
                       </div>
                     </td>
@@ -314,16 +314,16 @@ export default function AdminUsersPage() {
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium ${
                         user.role === 'admin' 
                           ? 'bg-purple-900/50 text-purple-400 border border-purple-800' 
-                          : 'bg-gray-700 text-gray-300 border border-gray-600'
+                          : 'bg-gray-700 text-foreground/80 border border-gray-600'
                       }`}>
                         {user.role === 'admin' && <ShieldCheckIcon className="h-3 w-3 mr-1" />}
                         {user.role}
                       </span>
                     </td>
-                    <td className="px-6 py-5 whitespace-nowrap text-sm text-gray-400">
+                    <td className="px-6 py-5 whitespace-nowrap text-sm text-muted-foreground">
                       {new Date(user.created_at).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-5 whitespace-nowrap text-sm text-gray-400">
+                    <td className="px-6 py-5 whitespace-nowrap text-sm text-muted-foreground">
                       {user.last_sign_in_at 
                         ? new Date(user.last_sign_in_at).toLocaleDateString() 
                         : 'Never'}
@@ -334,14 +334,14 @@ export default function AdminUsersPage() {
                           <>
                             <button
                               onClick={() => handleRoleChange(user.id, user.role)}
-                              className="text-gray-400 hover:text-white"
+                              className="text-muted-foreground hover:text-foreground"
                               title="Toggle Role"
                             >
                               <ShieldCheckIcon className="h-5 w-5" />
                             </button>
                             <button
                               onClick={() => handleDeleteUser(user.id)}
-                              className="text-gray-400 hover:text-red-400"
+                              className="text-muted-foreground hover:text-red-400"
                               title="Delete User"
                             >
                               <TrashIcon className="h-5 w-5" />
@@ -365,18 +365,18 @@ export default function AdminUsersPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setShowModal(false)}
             />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-lg w-full p-8">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-8">
+            <div className="relative bg-card border border-border/30 max-w-lg w-full p-8">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-8">
                 Add New User
               </h3>
               <form onSubmit={handleCreateUser} className="space-y-6">
                 <div>
                   <label className="label">Email Address</label>
                   <div className="relative">
-                    <EnvelopeIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500" />
+                    <EnvelopeIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <input
                       type="email"
-                      className="input bg-dark-800 border-dark-500 text-white w-full pl-10"
+                      className="input bg-card border-border/30 text-foreground w-full pl-10"
                       value={newEmail}
                       onChange={(e) => setNewEmail(e.target.value)}
                       placeholder="user@example.com"
@@ -388,7 +388,7 @@ export default function AdminUsersPage() {
                   <label className="label">Password</label>
                   <input
                     type="password"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Min. 6 characters"
@@ -399,26 +399,26 @@ export default function AdminUsersPage() {
                 <div>
                   <label className="label">Role</label>
                   <select
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={newRole}
                     onChange={(e) => setNewRole(e.target.value as 'admin' | 'user')}
                   >
-                    <option value="user" className="bg-dark-800">User</option>
-                    <option value="admin" className="bg-dark-800">Admin</option>
+                    <option value="user" className="bg-card">User</option>
+                    <option value="admin" className="bg-card">Admin</option>
                   </select>
                 </div>
                 <div className="flex justify-end space-x-3 pt-4">
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Cancel
                   </button>
                   <button 
                     type="submit" 
                     disabled={creating}
-                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
                   >
                     {creating ? 'Creating...' : 'Create User'}
                   </button>

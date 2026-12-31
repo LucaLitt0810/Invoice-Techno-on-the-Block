@@ -374,41 +374,41 @@ export default function PersonalPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Personal</h2>
-          <p className="mt-1 text-sm text-gray-400">Manage employees, departments, and HR records.</p>
+          <h2 className="page-title text-3xl">Personal</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Manage employees, departments, and HR records.</p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4 gap-3 flex-wrap">
           <button
             onClick={() => setShowAttendanceForm(true)}
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <ClipboardDocumentListIcon className="-ml-1 mr-2 h-5 w-5" />
             Anwesenheitsliste
           </button>
           <Link
             href="/personal/material"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <WrenchScrewdriverIcon className="-ml-1 mr-2 h-5 w-5" />
             Materialliste
           </Link>
           <button
             onClick={() => setShowImport(true)}
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <CloudArrowUpIcon className="-ml-1 mr-2 h-5 w-5" />
             Import CSV
           </button>
           <Link
             href="/personal/applications"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <DocumentTextIcon className="-ml-1 mr-2 h-5 w-5" />
             Bewerbungen
           </Link>
           <Link
             href="/personal/new"
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             New Employee
@@ -418,15 +418,15 @@ export default function PersonalPage() {
 
       {/* Import Modal */}
       {showImport && (
-        <div className="card bg-dark-800 border border-white/20">
+        <div className="card bg-card border border-white/20">
           <div className="card-body space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium text-white">Import Employees from CSV</h3>
-              <button onClick={() => setShowImport(false)} className="text-gray-400 hover:text-white">
+              <h3 className="text-lg font-medium text-foreground">Import Employees from CSV</h3>
+              <button onClick={() => setShowImport(false)} className="text-muted-foreground hover:text-foreground">
                 <XMarkIcon className="h-5 w-5" />
               </button>
             </div>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-muted-foreground">
               Export your Google Sheet as CSV. Required columns: <strong>Vorname, Nachname, Email Adresse</strong>.<br />
               Optional: Telefon Nummer, Melde Adresse (Straße, PLZ Stadt), Welche Abteilung, Bank Name, IBAN, BIC
             </p>
@@ -441,7 +441,7 @@ export default function PersonalPage() {
               />
               <label
                 htmlFor="csv-import"
-                className={`flex-1 flex items-center justify-center px-4 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider cursor-pointer ${importing ? 'opacity-50' : ''}`}
+                className={`flex-1 flex items-center justify-center px-4 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider cursor-pointer ${importing ? 'opacity-50' : ''}`}
               >
                 <CloudArrowUpIcon className="mr-2 h-5 w-5" />
                 {importing ? 'Importing...' : 'Select CSV File'}
@@ -453,36 +453,36 @@ export default function PersonalPage() {
 
       {/* Attendance List Modal */}
       {showAttendanceForm && (
-        <div className="card bg-dark-800 border border-white/20">
+        <div className="card bg-card border border-white/20">
           <div className="card-body space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-medium text-white">Anwesenheitsliste erstellen</h3>
-                <p className="mt-1 text-sm text-gray-400">Alle Mitarbeiter werden automatisch zur digitalen Liste hinzugefügt.</p>
+                <h3 className="text-lg font-medium text-foreground">Anwesenheitsliste erstellen</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Alle Mitarbeiter werden automatisch zur digitalen Liste hinzugefügt.</p>
               </div>
-              <button onClick={() => setShowAttendanceForm(false)} className="text-gray-400 hover:text-white" title="Schliessen">
+              <button onClick={() => setShowAttendanceForm(false)} className="text-muted-foreground hover:text-foreground" title="Schliessen">
                 <XMarkIcon className="h-5 w-5" />
               </button>
             </div>
             <form onSubmit={handleCreateAttendance} className="flex flex-wrap items-end gap-3">
               <div>
-                <label className="mb-1 block text-xs text-gray-400">Event Name</label>
+                <label className="mb-1 block text-xs text-muted-foreground">Event Name</label>
                 <input type="text" value={attEvent} onChange={(e) => setAttEvent(e.target.value)}
                   placeholder="z.B. Outdoor Basel" required
                   className="input w-64" />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-gray-400">Datum</label>
+                <label className="mb-1 block text-xs text-muted-foreground">Datum</label>
                 <input type="date" value={attDate} onChange={(e) => setAttDate(e.target.value)} required
                   className="input w-40" />
               </div>
               <button type="submit" disabled={creatingAttendance}
-                className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
+                className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
                 <PlusIcon className="mr-2 h-5 w-5" />
                 {creatingAttendance ? 'Wird erstellt...' : 'Digitale Liste erstellen'}
               </button>
               <button type="button" onClick={downloadBlankAttendance}
-                className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">
+                className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">
                 <DocumentArrowDownIcon className="mr-2 h-5 w-5" />
                 Leere PDF
               </button>
@@ -491,37 +491,37 @@ export default function PersonalPage() {
         </div>
       )}
 
-      <section className="card bg-dark-800 border-dark-500">
+      <section className="card bg-card border-border/30">
         <div className="card-header flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-medium text-white">Anwesenheitslisten</h3>
-            <p className="mt-1 text-sm text-gray-400">Angelegte Listen öffnen, ausfüllen und als PDF exportieren.</p>
+            <h3 className="text-lg font-medium text-foreground">Anwesenheitslisten</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Angelegte Listen öffnen, ausfüllen und als PDF exportieren.</p>
           </div>
-          <span className="text-sm text-gray-500">{attendanceLists.length}</span>
+          <span className="text-sm text-muted-foreground">{attendanceLists.length}</span>
         </div>
         {attendanceLists.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-500">Noch keine Anwesenheitsliste angelegt.</div>
+          <div className="p-8 text-center text-sm text-muted-foreground">Noch keine Anwesenheitsliste angelegt.</div>
         ) : (
           <div className="divide-y divide-white/[0.06]">
             {attendanceLists.map((list) => (
               <div key={list.id} className="flex flex-wrap items-center gap-3 px-6 py-4 hover:bg-white/[0.02]">
                 <div className="min-w-0 flex-1">
-                  <Link href={`/personal/attendance/${list.id}`} className="font-medium text-white hover:underline">
+                  <Link href={`/personal/attendance/${list.id}`} className="font-medium text-foreground hover:underline">
                     {list.event_name}
                   </Link>
-                  <p className="mt-1 text-sm text-gray-400">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     {new Date(`${list.event_date}T12:00:00`).toLocaleDateString('de-DE')}
                   </p>
                 </div>
                 <Link href={`/personal/attendance/${list.id}`}
-                  className="px-4 py-2 border border-white/30 text-sm text-white hover:bg-white hover:text-black transition-colors">
+                  className="px-4 py-2 border border-white/30 text-sm text-foreground hover:bg-white hover:text-black transition-colors">
                   Öffnen
                 </Link>
                 <a href={`/api/personal/attendance/pdf?list=${list.id}`} target="_blank" rel="noreferrer"
-                  className="p-2 text-gray-400 hover:text-white" title="PDF herunterladen">
+                  className="p-2 text-muted-foreground hover:text-foreground" title="PDF herunterladen">
                   <DocumentArrowDownIcon className="h-5 w-5" />
                 </a>
-                <button onClick={() => handleDeleteAttendance(list.id)} className="p-2 text-gray-600 hover:text-red-400" title="Liste löschen">
+                <button onClick={() => handleDeleteAttendance(list.id)} className="p-2 text-muted-foreground/60 hover:text-red-400" title="Liste löschen">
                   <TrashIcon className="h-5 w-5" />
                 </button>
               </div>
@@ -533,7 +533,7 @@ export default function PersonalPage() {
       {/* Search */}
       <div className="relative max-w-md">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
@@ -551,7 +551,7 @@ export default function PersonalPage() {
           className={`px-4 py-2 text-sm font-medium uppercase tracking-wider border transition-colors ${
             activeDept === 'all'
               ? 'border-white bg-white text-black'
-              : 'border-dark-500 text-gray-400 hover:text-white hover:border-white'
+              : 'border-border/30 text-muted-foreground hover:text-foreground hover:border-white'
           }`}
         >
           All
@@ -563,14 +563,14 @@ export default function PersonalPage() {
               className={`px-4 py-2 text-sm font-medium uppercase tracking-wider border transition-colors ${
                 activeDept === d.id
                   ? 'border-white bg-white text-black'
-                  : 'border-dark-500 text-gray-400 hover:text-white hover:border-white'
+                  : 'border-border/30 text-muted-foreground hover:text-foreground hover:border-white'
               }`}
             >
               {d.name}
             </button>
             <button
               onClick={() => handleDeleteDepartment(d.id, d.name)}
-              className="ml-1 text-gray-600 hover:text-red-400 transition-colors"
+              className="ml-1 text-muted-foreground/60 hover:text-red-400 transition-colors"
               title={`Delete ${d.name}`}
             >
               <TrashIcon className="h-3.5 w-3.5" />
@@ -579,7 +579,7 @@ export default function PersonalPage() {
         ))}
         <button
           onClick={() => setShowDeptForm(!showDeptForm)}
-          className="inline-flex items-center px-3 py-2 border border-dark-500 text-gray-400 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
+          className="inline-flex items-center px-3 py-2 border border-border/30 text-muted-foreground hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
         >
           <FolderIcon className="mr-1.5 h-4 w-4" />
           {showDeptForm ? 'Cancel' : 'Add Department'}
@@ -598,7 +598,7 @@ export default function PersonalPage() {
           />
           <button
             type="submit"
-            className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Save
           </button>
@@ -607,7 +607,7 @@ export default function PersonalPage() {
 
       {/* Employee Cards Grid */}
       {filteredEmployees.length === 0 ? (
-        <div className="text-center py-16 text-gray-500">
+        <div className="text-center py-16 text-muted-foreground">
           {searchQuery || activeDept !== 'all' ? 'No employees match your criteria.' : 'No employees yet. Create your first employee!'}
         </div>
       ) : activeDept !== 'all' || searchQuery ? (
@@ -639,7 +639,7 @@ export default function PersonalPage() {
 
             return Object.entries(groups).map(([deptName, emps]) => (
               <div key={deptName}>
-                <h3 className="mb-4 text-lg font-bold uppercase tracking-wider text-[#d0ff59]">
+                <h3 className="mb-4 text-lg font-bold uppercase tracking-wider text-primary">
                   {deptName}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -658,17 +658,17 @@ export default function PersonalPage() {
 
 function EmployeeCard({ emp, onDelete, departments }: { emp: Employee; onDelete: (id: string) => void; departments: Department[] }) {
   return (
-    <div className="card bg-dark-800 border-dark-500 flex flex-col">
+    <div className="card bg-card border-border/30 flex flex-col">
       <div className="p-6 pb-4">
         <div className="flex items-start justify-between">
           <div>
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-bold text-foreground">
               {emp.first_name} {emp.last_name}
             </h3>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               {emp.department?.name || 'Keine Abteilung'}
               {(emp.secondary_department_ids || []).length > 0 && (
-                <span className="text-gray-500">
+                <span className="text-muted-foreground">
                   {' + '}{(emp.secondary_department_ids || [])
                     .map((id) => departments.find((d) => d.id === id)?.name)
                     .filter(Boolean)
@@ -679,7 +679,7 @@ function EmployeeCard({ emp, onDelete, departments }: { emp: Employee; onDelete:
           </div>
           <button
             onClick={() => onDelete(emp.id)}
-            className="text-gray-600 hover:text-red-400 transition-colors"
+            className="text-muted-foreground/60 hover:text-red-400 transition-colors"
             title="Delete employee"
           >
             <TrashIcon className="h-5 w-5" />
@@ -688,22 +688,22 @@ function EmployeeCard({ emp, onDelete, departments }: { emp: Employee; onDelete:
       </div>
 
       <div className="px-6 py-2 space-y-3 flex-1">
-        <div className="flex items-center text-sm text-gray-300">
-          <EnvelopeIcon className="h-4 w-4 text-gray-500 mr-3 flex-shrink-0" />
+        <div className="flex items-center text-sm text-foreground/80">
+          <EnvelopeIcon className="h-4 w-4 text-muted-foreground mr-3 flex-shrink-0" />
           <span className="truncate">{emp.email}</span>
         </div>
         {emp.phone && (
-          <div className="flex items-center text-sm text-gray-300">
-            <PhoneIcon className="h-4 w-4 text-gray-500 mr-3 flex-shrink-0" />
+          <div className="flex items-center text-sm text-foreground/80">
+            <PhoneIcon className="h-4 w-4 text-muted-foreground mr-3 flex-shrink-0" />
             <span>{emp.phone}</span>
           </div>
         )}
-        <div className="flex items-start text-sm text-gray-300">
-          <MapPinIcon className="h-4 w-4 text-gray-500 mr-3 flex-shrink-0 mt-0.5" />
+        <div className="flex items-start text-sm text-foreground/80">
+          <MapPinIcon className="h-4 w-4 text-muted-foreground mr-3 flex-shrink-0 mt-0.5" />
           <span>{emp.street}, {emp.postal_code} {emp.city}</span>
         </div>
-        <div className="flex items-center text-sm text-gray-300">
-          <CalendarIcon className="h-4 w-4 text-gray-500 mr-3 flex-shrink-0" />
+        <div className="flex items-center text-sm text-foreground/80">
+          <CalendarIcon className="h-4 w-4 text-muted-foreground mr-3 flex-shrink-0" />
           <span>Since {new Date(emp.entry_date).toLocaleDateString('de-DE')}</span>
         </div>
       </div>
@@ -711,7 +711,7 @@ function EmployeeCard({ emp, onDelete, departments }: { emp: Employee; onDelete:
       <div className="p-6 pt-4">
         <Link
           href={`/personal/${emp.id}`}
-          className="flex items-center justify-center w-full px-4 py-3 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+          className="flex items-center justify-center w-full px-4 py-3 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
         >
           View Profile
           <ArrowRightIcon className="ml-2 h-4 w-4" />

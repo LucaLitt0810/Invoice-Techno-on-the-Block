@@ -167,11 +167,11 @@ export default function NewContractPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex items-center">
-          <Link href="/contracts" className="mr-4 text-gray-400 hover:text-white">
+          <Link href="/contracts" className="mr-4 text-muted-foreground hover:text-foreground">
             <ArrowLeftIcon className="h-6 w-6" />
           </Link>
           <div>
-            <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+            <h2 className="page-title text-3xl">
               New Contract
             </h2>
           </div>
@@ -180,23 +180,23 @@ export default function NewContractPage() {
 
       <form className="space-y-6">
         {/* Contract Type */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Contract Type</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Contract Type</h3>
           </div>
           <div className="card-body">
             <select
-              className="input bg-dark-800 border-dark-500 text-white"
+              className="input bg-card border-border/30 text-foreground"
               value={formData.contract_type}
               onChange={(e) => setFormData({ ...formData, contract_type: e.target.value as ContractType })}
             >
               {CONTRACT_TYPES.map((type) => (
-                <option key={type.value} value={type.value} className="bg-dark-800">
+                <option key={type.value} value={type.value} className="bg-card">
                   {type.label}
                 </option>
               ))}
             </select>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-muted-foreground">
               Template will be auto-filled based on contract type. You can modify all fields.
             </p>
           </div>
@@ -204,39 +204,39 @@ export default function NewContractPage() {
 
         {/* Coworker & Customer */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="card bg-dark-800 border-dark-500">
-            <div className="card-header border-b border-dark-500">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider">Your Coworker</h3>
+          <div className="card bg-card border-border/30">
+            <div className="card-header border-b border-border/30">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Your Coworker</h3>
             </div>
             <div className="card-body">
               <select
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.company_id}
                 onChange={(e) => setFormData({ ...formData, company_id: e.target.value })}
                 required
               >
                 <option value="">Select coworker...</option>
                 {companies.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-dark-800">{c.name}</option>
+                  <option key={c.id} value={c.id} className="bg-card">{c.name}</option>
                 ))}
               </select>
             </div>
           </div>
 
-          <div className="card bg-dark-800 border-dark-500">
-            <div className="card-header border-b border-dark-500">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider">Customer</h3>
+          <div className="card bg-card border-border/30">
+            <div className="card-header border-b border-border/30">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Customer</h3>
             </div>
             <div className="card-body">
               <select
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.customer_id}
                 onChange={(e) => setFormData({ ...formData, customer_id: e.target.value })}
                 required
               >
                 <option value="">Select customer...</option>
                 {customers.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-dark-800">{c.company_name}</option>
+                  <option key={c.id} value={c.id} className="bg-card">{c.company_name}</option>
                 ))}
               </select>
             </div>
@@ -244,16 +244,16 @@ export default function NewContractPage() {
         </div>
 
         {/* Event Details */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Event Details</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Event Details</h3>
           </div>
           <div className="card-body space-y-6">
             <div>
               <label className="label">Title / Subject *</label>
               <input
                 type="text"
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="e.g., DJ Booking for Wedding"
@@ -265,7 +265,7 @@ export default function NewContractPage() {
                 <label className="label">Event Date</label>
                 <input
                   type="date"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.event_date}
                   onChange={(e) => setFormData({ ...formData, event_date: e.target.value })}
                 />
@@ -274,7 +274,7 @@ export default function NewContractPage() {
                 <label className="label">Event Location</label>
                 <input
                   type="text"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.event_location}
                   onChange={(e) => setFormData({ ...formData, event_location: e.target.value })}
                   placeholder="Venue address"
@@ -284,7 +284,7 @@ export default function NewContractPage() {
             <div>
               <label className="label">Event Description</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 rows={3}
                 value={formData.event_description}
                 onChange={(e) => setFormData({ ...formData, event_description: e.target.value })}
@@ -295,21 +295,21 @@ export default function NewContractPage() {
         </div>
 
         {/* Payment Terms */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Payment Terms</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Payment Terms</h3>
           </div>
           <div className="card-body space-y-6">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
               <div>
                 <label className="label">Currency</label>
                 <select
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.currency}
                   onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
                 >
-                  <option value="EUR" className="bg-dark-800">EUR (€)</option>
-                  <option value="CHF" className="bg-dark-800">CHF</option>
+                  <option value="EUR" className="bg-card">EUR (€)</option>
+                  <option value="CHF" className="bg-card">CHF</option>
                 </select>
               </div>
               <div>
@@ -318,7 +318,7 @@ export default function NewContractPage() {
                   type="number"
                   min="0"
                   step="0.01"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.fee === 0 ? '' : formData.fee}
                   onChange={(e) => {
                     const value = e.target.value;
@@ -332,7 +332,7 @@ export default function NewContractPage() {
                   type="number"
                   min="0"
                   step="0.01"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.deposit === 0 ? '' : formData.deposit}
                   onChange={(e) => {
                     const value = e.target.value;
@@ -344,7 +344,7 @@ export default function NewContractPage() {
                 <label className="label">Valid Until</label>
                 <input
                   type="date"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.valid_until}
                   onChange={(e) => setFormData({ ...formData, valid_until: e.target.value })}
                 />
@@ -355,7 +355,7 @@ export default function NewContractPage() {
                 <label className="label">Deposit Due</label>
                 <input
                   type="date"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.deposit_due}
                   onChange={(e) => setFormData({ ...formData, deposit_due: e.target.value })}
                 />
@@ -364,7 +364,7 @@ export default function NewContractPage() {
                 <label className="label">Final Payment Due</label>
                 <input
                   type="date"
-                  className="input bg-dark-800 border-dark-500 text-white"
+                  className="input bg-card border-border/30 text-foreground"
                   value={formData.final_payment_due}
                   onChange={(e) => setFormData({ ...formData, final_payment_due: e.target.value })}
                 />
@@ -374,15 +374,15 @@ export default function NewContractPage() {
         </div>
 
         {/* Terms & Conditions */}
-        <div className="card bg-dark-800 border-dark-500">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Terms & Conditions</h3>
+        <div className="card bg-card border-border/30">
+          <div className="card-header border-b border-border/30">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">Terms & Conditions</h3>
           </div>
           <div className="card-body space-y-6">
             <div>
               <label className="label">Cancellation Terms</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 rows={4}
                 value={formData.cancellation_terms}
                 onChange={(e) => setFormData({ ...formData, cancellation_terms: e.target.value })}
@@ -392,7 +392,7 @@ export default function NewContractPage() {
             <div>
               <label className="label">Technical Requirements</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 rows={4}
                 value={formData.technical_requirements}
                 onChange={(e) => setFormData({ ...formData, technical_requirements: e.target.value })}
@@ -402,7 +402,7 @@ export default function NewContractPage() {
             <div>
               <label className="label">Additional Notes</label>
               <textarea
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
                 rows={3}
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -414,14 +414,14 @@ export default function NewContractPage() {
 
         {/* Actions */}
         <div className="flex items-center justify-end space-x-3">
-          <Link href="/contracts" className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider">
+          <Link href="/contracts" className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider">
             Cancel
           </Link>
           <button
             type="button"
             onClick={(e) => handleSubmit(e, 'draft')}
             disabled={loading}
-            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {loading ? 'Saving...' : 'Save Draft'}
           </button>
@@ -429,7 +429,7 @@ export default function NewContractPage() {
             type="button"
             onClick={(e) => handleSubmit(e, 'sent')}
             disabled={loading}
-            className="inline-flex items-center px-4 py-2 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-accent text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {loading ? 'Sending...' : 'Create & Send'}
           </button>

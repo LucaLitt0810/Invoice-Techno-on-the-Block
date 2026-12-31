@@ -88,19 +88,19 @@ export default function NewEmployeePage() {
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/personal" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/personal" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Personal
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">New Employee</h2>
+          <h2 className="page-title text-3xl">New Employee</h2>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="card bg-dark-800 space-y-8">
+      <form onSubmit={handleSubmit} className="card bg-card space-y-8">
         <div className="card-body space-y-8">
           {/* Personal Info */}
           <div className="space-y-6">
-            <h3 className="text-lg font-medium text-white">Personal Information</h3>
+            <h3 className="text-lg font-medium text-foreground">Personal Information</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label className="label">First Name *</label>
@@ -121,9 +121,9 @@ export default function NewEmployeePage() {
               <div>
                 <label className="label">Hauptabteilung</label>
                 <select className="input" value={formData.department_id} onChange={(e) => handleChange('department_id', e.target.value)}>
-                  <option value="" className="bg-dark-800">Abteilung waehlen...</option>
+                  <option value="" className="bg-card">Abteilung waehlen...</option>
                   {departments.map((d) => (
-                    <option key={d.id} value={d.id} className="bg-dark-800">{d.name}</option>
+                    <option key={d.id} value={d.id} className="bg-card">{d.name}</option>
                   ))}
                 </select>
               </div>
@@ -147,10 +147,10 @@ export default function NewEmployeePage() {
                         }}
                         className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                           d.id === formData.department_id
-                            ? 'border-gray-600 bg-gray-800 text-gray-500 cursor-not-allowed'
+                            ? 'border-gray-600 bg-gray-800 text-muted-foreground cursor-not-allowed'
                             : selected
-                            ? 'border-[#d0ff59] bg-[#d0ff59]/10 text-[#d0ff59]'
-                            : 'border-white/10 bg-[#0a0a0a] text-gray-400 hover:border-white/30 hover:text-white'
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-border/30 bg-background text-muted-foreground hover:border-white/30 hover:text-foreground'
                         }`}
                         disabled={d.id === formData.department_id}
                         title={d.id === formData.department_id ? 'Bereits Hauptabteilung' : ''}
@@ -169,8 +169,8 @@ export default function NewEmployeePage() {
           </div>
 
           {/* Address */}
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Address</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Address</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="label">Street *</label>
@@ -188,7 +188,7 @@ export default function NewEmployeePage() {
                 <label className="label">Country</label>
                 <select className="input" value={formData.country} onChange={(e) => handleChange('country', e.target.value)}>
                   {COUNTRIES.map((c) => (
-                    <option key={c.code} value={c.code} className="bg-dark-800">{c.name}</option>
+                    <option key={c.code} value={c.code} className="bg-card">{c.name}</option>
                   ))}
                 </select>
               </div>
@@ -196,8 +196,8 @@ export default function NewEmployeePage() {
           </div>
 
           {/* Document Links */}
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Google Drive Links</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Google Drive Links</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-1">
               <div>
                 <label className="label">NDA / Verschwiegenheitsvertrag</label>
@@ -215,8 +215,8 @@ export default function NewEmployeePage() {
           </div>
 
           {/* Bank Details */}
-          <div className="space-y-6 pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white">Bank Details</h3>
+          <div className="space-y-6 pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground">Bank Details</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div>
                 <label className="label">Bank Name</label>
@@ -234,11 +234,11 @@ export default function NewEmployeePage() {
           </div>
         </div>
 
-        <div className="px-8 py-5 border-t border-dark-500 flex justify-end space-x-4">
-          <Link href="/personal" className="px-6 py-3 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider">
+        <div className="px-8 py-5 border-t border-border/30 flex justify-end space-x-4">
+          <Link href="/personal" className="px-6 py-3 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider">
             Cancel
           </Link>
-          <button type="submit" disabled={saving} className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
+          <button type="submit" disabled={saving} className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
             {saving ? 'Saving...' : 'Create Employee'}
           </button>
         </div>

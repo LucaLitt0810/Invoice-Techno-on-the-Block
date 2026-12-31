@@ -272,11 +272,15 @@ export default function DashboardPage() {
     return (
       <div className="space-y-8">
         {/* Header */}
-        <div>
-          <h2 className="text-2xl font-bold uppercase tracking-tight text-white">
+        <div className="border-b border-border/30 pb-7">
+          <div className="mb-3 flex items-center gap-2">
+            <span className="h-px w-6 bg-signal-blue" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">Artist schedule</span>
+          </div>
+          <h1 className="text-3xl font-black uppercase tracking-[0.08em] text-foreground md:text-4xl">
             DJ-Dashboard
-          </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Overview of your bookings and schedule
           </p>
         </div>
@@ -285,8 +289,8 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           <div className="card">
             <div className="p-4 text-center">
-              <div className="text-3xl font-bold text-white">{djStats?.totalBookings || 0}</div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Total</div>
+              <div className="text-3xl font-bold text-foreground">{djStats?.totalBookings || 0}</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Total</div>
             </div>
           </div>
           <div className="card">
@@ -294,7 +298,7 @@ export default function DashboardPage() {
               <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.request }}>
                 {djStats?.request || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Request</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Request</div>
             </div>
           </div>
           <div className="card">
@@ -302,7 +306,7 @@ export default function DashboardPage() {
               <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.negotiation }}>
                 {djStats?.negotiation || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Negotiation</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Negotiation</div>
             </div>
           </div>
           <div className="card">
@@ -310,7 +314,7 @@ export default function DashboardPage() {
               <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.confirmed }}>
                 {djStats?.confirmed || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Confirmed</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Confirmed</div>
             </div>
           </div>
           <div className="card">
@@ -318,7 +322,7 @@ export default function DashboardPage() {
               <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.paid }}>
                 {djStats?.paid || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Paid</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Paid</div>
             </div>
           </div>
           <div className="card">
@@ -326,7 +330,7 @@ export default function DashboardPage() {
               <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.cancelled }}>
                 {djStats?.cancelled || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Cancelled</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Cancelled</div>
             </div>
           </div>
         </div>
@@ -336,11 +340,11 @@ export default function DashboardPage() {
           <div className="card">
             <div className="p-6">
               <div className="flex items-center">
-                <CurrencyEuroIcon className="h-6 w-6 text-gray-400" />
+                <CurrencyEuroIcon className="h-6 w-6 text-muted-foreground" />
                 <div className="ml-5 w-0 flex-1">
                   <dl>
-                    <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Gross</dt>
-                    <dd className="text-2xl font-bold text-white">
+                    <dt className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Gross</dt>
+                    <dd className="page-title text-3xl">
                       €{djStats?.totalGross?.toFixed(2) || '0.00'}
                     </dd>
                   </dl>
@@ -355,7 +359,7 @@ export default function DashboardPage() {
                 <CurrencyEuroIcon className="h-6 w-6 text-orange-400" />
                 <div className="ml-5 w-0 flex-1">
                   <dl>
-                    <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Provision</dt>
+                    <dt className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Provision</dt>
                     <dd className="text-2xl font-bold text-orange-400">
                       €{djStats?.totalProvision?.toFixed(2) || '0.00'}
                     </dd>
@@ -371,7 +375,7 @@ export default function DashboardPage() {
                 <CurrencyEuroIcon className="h-6 w-6 text-green-400" />
                 <div className="ml-5 w-0 flex-1">
                   <dl>
-                    <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Net (Your Earnings)</dt>
+                    <dt className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Net (Your Earnings)</dt>
                     <dd className="text-2xl font-bold text-green-400">
                       €{djStats?.totalNet?.toFixed(2) || '0.00'}
                     </dd>
@@ -386,14 +390,14 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Next Up */}
           <div className="card">
-            <div className="card-header border-b border-dark-500 flex items-center justify-between">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider flex items-center">
+            <div className="card-header border-b border-border/20 flex items-center justify-between">
+              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-foreground flex items-center">
                 <CalendarIcon className="h-5 w-5 mr-2" />
                 Next Up
               </h3>
               <Link 
                 href="/bookings" 
-                className="text-xs text-gray-400 hover:text-white flex items-center"
+                className="text-xs text-muted-foreground hover:text-foreground flex items-center"
               >
                 View All <ArrowRightIcon className="h-4 w-4 ml-1" />
               </Link>
@@ -403,11 +407,11 @@ export default function DashboardPage() {
                 <div className="space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-xl font-bold text-white">{nextBooking.event_name}</h4>
+                      <h4 className="text-xl font-bold text-foreground">{nextBooking.event_name}</h4>
                       {getBookingStatusBadge(nextBooking.status)}
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold text-white">
+                      <div className="page-title text-3xl">
                         €{nextBooking.fee?.toFixed(2) || '0.00'}
                       </div>
                       {nextBooking.provision > 0 && (
@@ -418,16 +422,16 @@ export default function DashboardPage() {
                     </div>
                   </div>
                   <div className="space-y-2 text-sm">
-                    <div className="flex items-center text-gray-400">
+                    <div className="flex items-center text-muted-foreground">
                       <ClockIconOutline className="h-4 w-4 mr-2" />
                       {formatDateTime(nextBooking.start_date)}
                     </div>
-                    <div className="flex items-center text-gray-400">
+                    <div className="flex items-center text-muted-foreground">
                       <MapPinIcon className="h-4 w-4 mr-2" />
                       {nextBooking.location || 'No location specified'}
                     </div>
                     {nextBooking.client_name && (
-                      <div className="flex items-center text-gray-400">
+                      <div className="flex items-center text-muted-foreground">
                         <CurrencyEuroIcon className="h-4 w-4 mr-2" />
                         Client: {nextBooking.client_name}
                       </div>
@@ -435,7 +439,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-muted-foreground">
                   <CalendarIcon className="h-12 w-12 mx-auto mb-4 opacity-30" />
                   <p>No upcoming bookings</p>
                   <Link 
@@ -451,14 +455,14 @@ export default function DashboardPage() {
 
           {/* Upcoming Unavailability */}
           <div className="card">
-            <div className="card-header border-b border-dark-500 flex items-center justify-between">
-              <h3 className="text-lg font-medium text-white uppercase tracking-wider flex items-center">
+            <div className="card-header border-b border-border/20 flex items-center justify-between">
+              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-foreground flex items-center">
                 <ClockIconOutline className="h-5 w-5 mr-2" />
                 Upcoming Unavailability
               </h3>
               <Link 
                 href="/bookings/unavailability" 
-                className="text-xs text-gray-400 hover:text-white flex items-center"
+                className="text-xs text-muted-foreground hover:text-foreground flex items-center"
               >
                 Manage <ArrowRightIcon className="h-4 w-4 ml-1" />
               </Link>
@@ -469,32 +473,32 @@ export default function DashboardPage() {
                   {upcomingUnavailability.map((unav) => (
                     <div 
                       key={unav.id} 
-                      className="flex items-center justify-between p-3 bg-dark-700 border border-dark-500"
+                      className="flex items-center justify-between p-3 bg-secondary border border-border/30"
                     >
                       <div className="flex items-center">
                         <div className="w-2 h-2 rounded-full bg-gray-500 mr-3"></div>
                         <div>
-                          <div className="text-sm font-medium text-white capitalize">
+                          <div className="text-sm font-medium text-foreground capitalize">
                             {unav.type}
                           </div>
-                          <div className="text-xs text-gray-400">
+                          <div className="text-xs text-muted-foreground">
                             {formatDate(unav.start_date)} - {formatDate(unav.end_date)}
                           </div>
                         </div>
                       </div>
                       {unav.reason && (
-                        <div className="text-xs text-gray-500">{unav.reason}</div>
+                        <div className="text-xs text-muted-foreground">{unav.reason}</div>
                       )}
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-muted-foreground">
                   <ClockIconOutline className="h-12 w-12 mx-auto mb-4 opacity-30" />
                   <p>No upcoming unavailability</p>
                   <Link 
                     href="/bookings/unavailability" 
-                    className="inline-block mt-4 px-4 py-2 border border-gray-500 text-gray-300 text-sm uppercase tracking-wider hover:bg-gray-800 transition-colors"
+                    className="inline-block mt-4 px-4 py-2 border border-gray-500 text-foreground/80 text-sm uppercase tracking-wider hover:bg-gray-800 transition-colors"
                   >
                     Add Unavailability
                   </Link>
@@ -506,8 +510,8 @@ export default function DashboardPage() {
 
         {/* My Invoices */}
         <div className="card">
-          <div className="card-header border-b border-dark-500 flex items-center justify-between">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider flex items-center">
+          <div className="card-header border-b border-border/20 flex items-center justify-between">
+            <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-foreground flex items-center">
               <BanknotesIcon className="h-5 w-5 mr-2" />
               My Invoices
             </h3>
@@ -517,29 +521,29 @@ export default function DashboardPage() {
               <div className="overflow-x-auto">
                 <table className="min-w-full">
                   <thead>
-                    <tr className="border-b border-dark-500">
-                      <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Invoice #</th>
-                      <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Customer</th>
-                      <th className="text-right text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Amount</th>
-                      <th className="text-center text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Status</th>
-                      <th className="text-center text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Actions</th>
+                    <tr className="border-b border-border/30">
+                      <th className="text-left text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Invoice #</th>
+                      <th className="text-left text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Customer</th>
+                      <th className="text-right text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Amount</th>
+                      <th className="text-center text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Status</th>
+                      <th className="text-center text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-dark-500">
+                  <tbody className="divide-y divide-border/20">
                     {djInvoices.map((invoice) => (
                       <tr key={invoice.id}>
                         <td className="py-3">
-                          <span className="text-sm font-medium text-white">
+                          <span className="text-sm font-medium text-foreground">
                             #{invoice.invoice_number}
                           </span>
                         </td>
                         <td className="py-3">
-                          <span className="text-sm text-gray-400">
+                          <span className="text-sm text-muted-foreground">
                             {invoice.customer?.company_name}
                           </span>
                         </td>
                         <td className="py-3 text-right">
-                          <span className="text-sm text-white">
+                          <span className="text-sm text-foreground">
                             {formatCurrency(invoice.total)}
                           </span>
                         </td>
@@ -550,7 +554,7 @@ export default function DashboardPage() {
                           <Link
                             href={`/api/invoices/${invoice.id}/pdf`}
                             target="_blank"
-                            className="text-gray-400 hover:text-yellow-400 inline-flex items-center"
+                            className="text-muted-foreground hover:text-yellow-400 inline-flex items-center"
                             title="View PDF"
                           >
                             <DocumentTextIcon className="h-5 w-5" />
@@ -562,7 +566,7 @@ export default function DashboardPage() {
                 </table>
               </div>
             ) : (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-muted-foreground">
                 <BanknotesIcon className="h-12 w-12 mx-auto mb-4 opacity-30" />
                 <p>No invoices assigned to you yet</p>
               </div>
@@ -574,37 +578,37 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link 
             href="/bookings"
-            className="card p-6 hover:bg-dark-700 transition-colors group"
+            className="card p-6 hover:bg-secondary transition-colors group"
           >
             <div className="flex items-center">
-              <CalendarIcon className="h-8 w-8 text-gray-400 group-hover:text-white" />
+              <CalendarIcon className="h-8 w-8 text-muted-foreground group-hover:text-foreground" />
               <div className="ml-4">
-                <div className="text-sm font-medium text-gray-400 uppercase tracking-wider">View Calendar</div>
-                <div className="text-white">See all your bookings</div>
+                <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">View Calendar</div>
+                <div className="text-foreground">See all your bookings</div>
               </div>
             </div>
           </Link>
           <Link 
             href="/bookings"
-            className="card p-6 hover:bg-dark-700 transition-colors group"
+            className="card p-6 hover:bg-secondary transition-colors group"
           >
             <div className="flex items-center">
-              <CurrencyEuroIcon className="h-8 w-8 text-gray-400 group-hover:text-white" />
+              <CurrencyEuroIcon className="h-8 w-8 text-muted-foreground group-hover:text-foreground" />
               <div className="ml-4">
-                <div className="text-sm font-medium text-gray-400 uppercase tracking-wider">New Booking</div>
-                <div className="text-white">Create a booking for yourself</div>
+                <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">New Booking</div>
+                <div className="text-foreground">Create a booking for yourself</div>
               </div>
             </div>
           </Link>
           <Link 
             href="/bookings/unavailability"
-            className="card p-6 hover:bg-dark-700 transition-colors group"
+            className="card p-6 hover:bg-secondary transition-colors group"
           >
             <div className="flex items-center">
-              <ClockIconOutline className="h-8 w-8 text-gray-400 group-hover:text-white" />
+              <ClockIconOutline className="h-8 w-8 text-muted-foreground group-hover:text-foreground" />
               <div className="ml-4">
-                <div className="text-sm font-medium text-gray-400 uppercase tracking-wider">Block Time</div>
-                <div className="text-white">Mark yourself unavailable</div>
+                <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Block Time</div>
+                <div className="text-foreground">Mark yourself unavailable</div>
               </div>
             </div>
           </Link>
@@ -616,16 +620,20 @@ export default function DashboardPage() {
   // Regular Dashboard (for non-DJs)
   return (
     <div className="space-y-8">
-      <div className="md:flex md:items-center md:justify-between">
-        <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold uppercase tracking-tight text-white">
+      <div className="relative border-b border-border/30 pb-7 md:flex md:items-end md:justify-between">
+        <div className="min-w-0 flex-1">
+          <div className="mb-3 flex items-center gap-2">
+            <span className="h-px w-6 bg-signal-blue" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">Operations overview</span>
+          </div>
+          <h1 className="text-3xl font-black uppercase tracking-[0.08em] text-foreground md:text-4xl">
             Dashboard
-          </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Overview of all shared data across all users.
           </p>
         </div>
-        <div className="mt-4 flex md:mt-0 md:ml-4 space-x-3">
+        <div className="mt-6 flex flex-wrap gap-3 md:ml-4 md:mt-0">
           <Link href="/customers/new" className="btn-outline">
             Add Customer
           </Link>
@@ -635,96 +643,77 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="card">
-          <div className="p-6">
-            <div className="flex items-center">
-              <BanknotesIcon className="h-6 w-6 text-gray-400" />
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Revenue This Month</dt>
-                  <dd className="text-2xl font-bold text-white">
-                    {formatCurrency(stats?.revenueThisMonth || 0)}
-                  </dd>
-                </dl>
-              </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="group relative overflow-hidden rounded-2xl border border-border/20 bg-card p-5 shadow-lg shadow-black/20 transition-all duration-300 hover:border-primary/30">
+          <div className="flex items-start justify-between">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <BanknotesIcon className="h-5 w-5" />
             </div>
+            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">01 / Revenue</span>
           </div>
+          <p className="mt-6 text-2xl font-black tracking-tight text-foreground">{formatCurrency(stats?.revenueThisMonth || 0)}</p>
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Revenue this month</p>
+          <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary transition-all duration-500 group-hover:w-full" />
         </div>
 
-        <div className="card">
-          <div className="p-6">
-            <div className="flex items-center">
-              <ClockIcon className="h-6 w-6 text-gray-400" />
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Open Invoices</dt>
-                  <dd className="text-2xl font-bold text-white">
-                    {stats?.openInvoices || 0}
-                    <span className="ml-2 text-sm text-gray-400">
-                      ({formatCurrency(stats?.openInvoicesAmount || 0)})
-                    </span>
-                  </dd>
-                </dl>
-              </div>
+        <div className="group relative overflow-hidden rounded-2xl border border-border/20 bg-card p-5 shadow-lg shadow-black/20 transition-all duration-300 hover:border-primary/30">
+          <div className="flex items-start justify-between">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <ClockIcon className="h-5 w-5" />
             </div>
+            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">02 / Open</span>
           </div>
+          <p className="mt-6 text-2xl font-black tracking-tight text-foreground">{stats?.openInvoices || 0}</p>
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Open invoices</p>
+          <p className="mt-1 text-xs text-muted-foreground/70">{formatCurrency(stats?.openInvoicesAmount || 0)}</p>
+          <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary transition-all duration-500 group-hover:w-full" />
         </div>
 
-        <div className="card">
-          <div className="p-6">
-            <div className="flex items-center">
-              <ExclamationTriangleIcon className="h-6 w-6 text-red-400" />
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Overdue Invoices</dt>
-                  <dd className="text-2xl font-bold text-white">
-                    {stats?.overdueInvoices || 0}
-                    <span className="ml-2 text-sm text-gray-400">
-                      ({formatCurrency(stats?.overdueInvoicesAmount || 0)})
-                    </span>
-                  </dd>
-                </dl>
-              </div>
+        <div className="group relative overflow-hidden rounded-2xl border border-border/20 bg-card p-5 shadow-lg shadow-black/20 transition-all duration-300 hover:border-destructive/30">
+          <div className="flex items-start justify-between">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+              <ExclamationTriangleIcon className="h-5 w-5" />
             </div>
+            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">03 / Overdue</span>
           </div>
+          <p className="mt-6 text-2xl font-black tracking-tight text-foreground">{stats?.overdueInvoices || 0}</p>
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Overdue invoices</p>
+          <p className="mt-1 text-xs text-muted-foreground/70">{formatCurrency(stats?.overdueInvoicesAmount || 0)}</p>
+          <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-destructive transition-all duration-500 group-hover:w-full" />
         </div>
 
-        <div className="card">
-          <div className="p-6">
-            <div className="flex items-center">
-              <CheckCircleIcon className="h-6 w-6 text-green-400" />
-              <div className="ml-5 w-0 flex-1">
-                <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Paid This Month</dt>
-                  <dd className="text-2xl font-bold text-white">
-                    {stats?.paidInvoicesThisMonth || 0}
-                    <span className="ml-2 text-sm text-gray-400">invoices</span>
-                  </dd>
-                </dl>
-              </div>
+        <div className="group relative overflow-hidden rounded-2xl border border-border/20 bg-card p-5 shadow-lg shadow-black/20 transition-all duration-300 hover:border-emerald-500/30">
+          <div className="flex items-start justify-between">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+              <CheckCircleIcon className="h-5 w-5" />
             </div>
+            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">04 / Paid</span>
           </div>
+          <p className="mt-6 text-2xl font-black tracking-tight text-foreground">{stats?.paidInvoicesThisMonth || 0}</p>
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Paid this month</p>
+          <p className="mt-1 text-xs text-muted-foreground/70">Completed invoices</p>
+          <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-emerald-500 transition-all duration-500 group-hover:w-full" />
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="card">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Revenue Trend</h3>
+          <div className="card-header border-b border-border/20">
+            <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-foreground">Revenue Trend</h3>
           </div>
           <div className="card-body">
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={stats?.monthlyRevenue || []}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-                  <XAxis dataKey="month" stroke="#666" />
-                  <YAxis stroke="#666" tickFormatter={(value) => `€${value}`} />
-                  <Tooltip 
+                  <CartesianGrid strokeDasharray="3 3" stroke="#262626" vertical={false} />
+                  <XAxis dataKey="month" stroke="#737373" tickLine={false} axisLine={false} fontSize={11} />
+                  <YAxis stroke="#737373" tickFormatter={(value) => `€${value}`} tickLine={false} axisLine={false} fontSize={11} />
+                  <Tooltip
                     formatter={(value: number) => formatCurrency(value)}
-                    contentStyle={{ backgroundColor: '#111', border: '1px solid #333' }}
+                    contentStyle={{ backgroundColor: '#0a0a0a', border: '1px solid #262626', borderRadius: '12px', color: '#fff' }}
+                    cursor={{ fill: 'rgba(255,255,255,0.03)' }}
                   />
-                  <Bar dataKey="revenue" fill="#fff" />
+                  <Bar dataKey="revenue" fill="#fff" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -732,38 +721,38 @@ export default function DashboardPage() {
         </div>
 
         <div className="card">
-          <div className="card-header border-b border-dark-500">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider">Recent Invoices</h3>
+          <div className="card-header border-b border-border/20">
+            <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-foreground">Recent Invoices</h3>
           </div>
           <div className="card-body">
             <div className="overflow-x-auto">
               <table className="min-w-full">
                 <thead>
-                  <tr className="border-b border-dark-500">
-                    <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Invoice</th>
-                    <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Customer</th>
-                    <th className="text-right text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Amount</th>
-                    <th className="text-center text-xs font-medium text-gray-500 uppercase tracking-wider pb-3">Status</th>
+                  <tr className="border-b border-border/30">
+                    <th className="text-left text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Invoice</th>
+                    <th className="text-left text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Customer</th>
+                    <th className="text-right text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Amount</th>
+                    <th className="text-center text-xs font-medium text-muted-foreground uppercase tracking-wider pb-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-dark-500">
+                <tbody className="divide-y divide-border/20">
                   {recentInvoices.map((invoice) => (
                     <tr key={invoice.id}>
                       <td className="py-3">
                         <Link 
                           href={`/invoices/${invoice.id}`}
-                          className="text-sm font-medium text-white hover:text-gray-300"
+                          className="text-sm font-medium text-foreground hover:text-foreground/80"
                         >
                           #{invoice.invoice_number}
                         </Link>
                       </td>
                       <td className="py-3">
-                        <span className="text-sm text-gray-400">
+                        <span className="text-sm text-muted-foreground">
                           {invoice.customer?.company_name}
                         </span>
                       </td>
                       <td className="py-3 text-right">
-                        <span className="text-sm text-white">
+                        <span className="text-sm text-foreground">
                           {formatCurrency(invoice.total)}
                         </span>
                       </td>

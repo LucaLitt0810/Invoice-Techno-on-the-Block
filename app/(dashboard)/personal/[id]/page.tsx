@@ -12,9 +12,9 @@ const TYPE_COLORS: Record<string, string> = {
   green: 'bg-green-900/30 text-green-400 border-green-800',
   red: 'bg-red-900/30 text-red-400 border-red-800',
   orange: 'bg-orange-900/30 text-orange-400 border-orange-800',
-  blue: 'bg-blue-900/30 text-blue-400 border-blue-800',
+  blue: 'bg-blue-900/30 text-primary border-blue-800',
   purple: 'bg-purple-900/30 text-purple-400 border-purple-800',
-  teal: 'bg-teal-900/30 text-teal-400 border-teal-800',
+  teal: 'bg-teal-900/30 text-emerald-400 border-teal-800',
   indigo: 'bg-indigo-900/30 text-indigo-400 border-indigo-800',
 };
 
@@ -219,8 +219,8 @@ export default function EmployeeDetailPage() {
   if (!employee) {
     return (
       <div className="text-center py-16">
-        <p className="text-gray-400">Employee not found.</p>
-        <Link href="/personal" className="text-blue-400 hover:text-blue-300 mt-2 inline-block">Back to Personal</Link>
+        <p className="text-muted-foreground">Employee not found.</p>
+        <Link href="/personal" className="text-primary hover:text-accent mt-2 inline-block">Back to Personal</Link>
       </div>
     );
   }
@@ -230,17 +230,17 @@ export default function EmployeeDetailPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/personal" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/personal" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Personal
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             {employee.first_name} {employee.last_name}
           </h2>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-muted-foreground">
             {employee.department?.name || 'Keine Abteilung'}
             {(employee.secondary_department_ids || []).length > 0 && (
-              <span className="text-gray-500">
+              <span className="text-muted-foreground">
                 {' + '}{(employee.secondary_department_ids || [])
                   .map((id) => departments.find((d) => d.id === id)?.name)
                   .filter(Boolean)
@@ -252,14 +252,14 @@ export default function EmployeeDetailPage() {
         <div className="mt-4 flex md:mt-0 md:ml-4 space-x-3">
           <Link
             href={`/personal/${employee.id}/edit`}
-            className="inline-flex items-center px-4 py-2 border border-white text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PencilIcon className="-ml-1 mr-2 h-5 w-5" />
             Edit
           </Link>
           <button
             onClick={handleDelete}
-            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <TrashIcon className="-ml-1 mr-2 h-5 w-5" />
             Delete
@@ -268,13 +268,13 @@ export default function EmployeeDetailPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-dark-500">
+      <div className="flex border-b border-border/30">
         <button
           onClick={() => setActiveTab('overview')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors ${
             activeTab === 'overview'
-              ? 'text-white border-b-2 border-white'
-              : 'text-gray-500 hover:text-gray-300'
+              ? 'text-foreground border-b-2 border-white'
+              : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           Overview
@@ -283,8 +283,8 @@ export default function EmployeeDetailPage() {
           onClick={() => setActiveTab('documents')}
           className={`px-6 py-3 text-sm font-medium uppercase tracking-wider transition-colors ${
             activeTab === 'documents'
-              ? 'text-white border-b-2 border-white'
-              : 'text-gray-500 hover:text-gray-300'
+              ? 'text-foreground border-b-2 border-white'
+              : 'text-muted-foreground hover:text-foreground/80'
           }`}
         >
           Documents
@@ -296,39 +296,39 @@ export default function EmployeeDetailPage() {
           {/* Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Personal Info */}
-            <div className="card bg-dark-800">
+            <div className="card bg-card">
               <div className="card-body space-y-4">
-                <h3 className="text-lg font-medium text-white">Personal Information</h3>
+                <h3 className="text-lg font-medium text-foreground">Personal Information</h3>
                 <dl className="space-y-3">
-                  <div><dt className="text-xs text-gray-500 uppercase">Email</dt><dd className="text-white">{employee.email}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Phone</dt><dd className="text-white">{employee.phone || '-'}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Address</dt><dd className="text-white">{employee.street}, {employee.postal_code} {employee.city}, {employee.country}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">Entry Date</dt><dd className="text-white">{new Date(employee.entry_date).toLocaleDateString('de-DE')}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Email</dt><dd className="text-foreground">{employee.email}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Phone</dt><dd className="text-foreground">{employee.phone || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Address</dt><dd className="text-foreground">{employee.street}, {employee.postal_code} {employee.city}, {employee.country}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Entry Date</dt><dd className="text-foreground">{new Date(employee.entry_date).toLocaleDateString('de-DE')}</dd></div>
                 </dl>
               </div>
             </div>
 
             {/* Bank Details */}
-            <div className="card bg-dark-800">
+            <div className="card bg-card">
               <div className="card-body space-y-4">
-                <h3 className="text-lg font-medium text-white">Bank Details</h3>
+                <h3 className="text-lg font-medium text-foreground">Bank Details</h3>
                 <dl className="space-y-3">
-                  <div><dt className="text-xs text-gray-500 uppercase">Bank Name</dt><dd className="text-white">{employee.bank_name || '-'}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">IBAN</dt><dd className="text-white">{employee.iban || '-'}</dd></div>
-                  <div><dt className="text-xs text-gray-500 uppercase">BIC</dt><dd className="text-white">{employee.bic || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">Bank Name</dt><dd className="text-foreground">{employee.bank_name || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">IBAN</dt><dd className="text-foreground">{employee.iban || '-'}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground uppercase">BIC</dt><dd className="text-foreground">{employee.bic || '-'}</dd></div>
                 </dl>
               </div>
             </div>
           </div>
 
           {/* Entries / Logs */}
-          <div className="card bg-dark-800">
+          <div className="card bg-card">
             <div className="card-body space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-medium text-white">Logs</h3>
+                <h3 className="text-lg font-medium text-foreground">Logs</h3>
                 <button
                   onClick={() => setShowEntryForm(!showEntryForm)}
-                  className="inline-flex items-center px-3 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                  className="inline-flex items-center px-3 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                 >
                   <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
                   {showEntryForm ? 'Cancel' : 'Add Entry'}
@@ -336,13 +336,13 @@ export default function EmployeeDetailPage() {
               </div>
 
               {showEntryForm && (
-                <form onSubmit={handleAddEntry} className="p-4 border border-dark-500 rounded-sm space-y-4">
+                <form onSubmit={handleAddEntry} className="p-4 border border-border/30 rounded-sm space-y-4">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
                       <label className="label">Type</label>
                       <select className="input" value={entryForm.type} onChange={(e) => setEntryForm((p) => ({ ...p, type: e.target.value as EmployeeEntry['type'] }))}>
                         {ENTRY_TYPE_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value} className="bg-dark-800">{opt.label}</option>
+                          <option key={opt.value} value={opt.value} className="bg-card">{opt.label}</option>
                         ))}
                       </select>
                     </div>
@@ -360,7 +360,7 @@ export default function EmployeeDetailPage() {
                     <textarea className="input min-h-[80px]" value={entryForm.description} onChange={(e) => setEntryForm((p) => ({ ...p, description: e.target.value }))} placeholder="Details..." />
                   </div>
                   <div className="flex justify-end">
-                    <button type="submit" disabled={savingEntry} className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
+                    <button type="submit" disabled={savingEntry} className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
                       {savingEntry ? 'Saving...' : 'Save Entry'}
                     </button>
                   </div>
@@ -369,20 +369,20 @@ export default function EmployeeDetailPage() {
 
               <div className="space-y-3">
                 {entries.length === 0 ? (
-                  <p className="text-gray-500 text-center py-4">No logs yet.</p>
+                  <p className="text-muted-foreground text-center py-4">No logs yet.</p>
                 ) : (
                   entries.map((entry) => (
-                    <div key={entry.id} className="p-4 border border-dark-500 rounded-sm">
+                    <div key={entry.id} className="p-4 border border-border/30 rounded-sm">
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getTypeColor(entry.type)}`}>
                               {getTypeLabel(entry.type)}
                             </span>
-                            <span className="text-sm text-gray-500">{new Date(entry.entry_date).toLocaleDateString('de-DE')}</span>
+                            <span className="text-sm text-muted-foreground">{new Date(entry.entry_date).toLocaleDateString('de-DE')}</span>
                           </div>
-                          <h4 className="text-white font-medium">{entry.title}</h4>
-                          {entry.description && <p className="text-gray-400 text-sm mt-1">{entry.description}</p>}
+                          <h4 className="text-foreground font-medium">{entry.title}</h4>
+                          {entry.description && <p className="text-muted-foreground text-sm mt-1">{entry.description}</p>}
                         </div>
                         <button onClick={() => handleDeleteEntry(entry.id)} className="text-red-400 hover:text-red-300 ml-4">
                           <TrashIcon className="h-4 w-4" />
@@ -398,17 +398,17 @@ export default function EmployeeDetailPage() {
       )}
 
       {activeTab === 'documents' && (
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body space-y-6">
-            <h3 className="text-lg font-medium text-white">Documents</h3>
+            <h3 className="text-lg font-medium text-foreground">Documents</h3>
 
             {/* NDA */}
-            <div className="border border-dark-500 rounded-sm p-4 space-y-4">
-              <h4 className="text-sm font-medium text-white uppercase tracking-wider">NDA / Verschwiegenheitsvertrag</h4>
+            <div className="border border-border/30 rounded-sm p-4 space-y-4">
+              <h4 className="text-sm font-medium text-foreground uppercase tracking-wider">NDA / Verschwiegenheitsvertrag</h4>
 
               {/* Google Drive Link */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <LinkIcon className="h-3 w-3" /> Google Drive Link
                 </label>
                 <div className="flex gap-2">
@@ -421,13 +421,13 @@ export default function EmployeeDetailPage() {
                   />
                   <button
                     onClick={() => handleUpdateLink('nda_link', linkInputs.nda)}
-                    className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+                    className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
                   >
                     Save
                   </button>
                 </div>
                 {employee.nda_link && (
-                  <a href={employee.nda_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300">
+                  <a href={employee.nda_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-primary hover:text-accent">
                     <ArrowTopRightOnSquareIcon className="mr-1 h-3 w-3" />
                     Open Link
                   </a>
@@ -438,7 +438,7 @@ export default function EmployeeDetailPage() {
 
               {/* PDF Upload */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <CloudArrowUpIcon className="h-3 w-3" /> PDF Upload
                 </label>
                 {employee.nda_pdf ? (
@@ -470,7 +470,7 @@ export default function EmployeeDetailPage() {
                     />
                     <label
                       htmlFor="nda-pdf-upload"
-                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'nda_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'nda_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploading === 'nda_pdf' ? 'Uploading...' : 'Choose PDF'}
                     </label>
@@ -484,7 +484,7 @@ export default function EmployeeDetailPage() {
               <div className="flex gap-3">
                 <Link
                   href={`/personal/${employee.id}/nda/sign`}
-                  className="flex-1 flex items-center justify-center px-3 py-2 border border-blue-500/50 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-xs font-medium uppercase tracking-wider"
+                  className="flex-1 flex items-center justify-center px-3 py-2 border border-accent/50 text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider"
                 >
                   <PencilSquareIcon className="mr-1.5 h-4 w-4" />
                   {employee.signature_verein && employee.signature_vertragsnehmer ? 'Signatures Edit' : 'Sign NDA'}
@@ -501,12 +501,12 @@ export default function EmployeeDetailPage() {
             </div>
 
             {/* Job Description */}
-            <div className="border border-dark-500 rounded-sm p-4 space-y-4">
-              <h4 className="text-sm font-medium text-white uppercase tracking-wider">Stellenbeschreibung</h4>
+            <div className="border border-border/30 rounded-sm p-4 space-y-4">
+              <h4 className="text-sm font-medium text-foreground uppercase tracking-wider">Stellenbeschreibung</h4>
 
               {/* Google Drive Link */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <LinkIcon className="h-3 w-3" /> Google Drive Link
                 </label>
                 <div className="flex gap-2">
@@ -519,13 +519,13 @@ export default function EmployeeDetailPage() {
                   />
                   <button
                     onClick={() => handleUpdateLink('job_desc_link', linkInputs.jobDesc)}
-                    className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+                    className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
                   >
                     Save
                   </button>
                 </div>
                 {employee.job_desc_link && (
-                  <a href={employee.job_desc_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300">
+                  <a href={employee.job_desc_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-primary hover:text-accent">
                     <ArrowTopRightOnSquareIcon className="mr-1 h-3 w-3" />
                     Open Link
                   </a>
@@ -536,7 +536,7 @@ export default function EmployeeDetailPage() {
 
               {/* PDF Upload */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <CloudArrowUpIcon className="h-3 w-3" /> PDF Upload
                 </label>
                 {employee.job_desc_pdf ? (
@@ -568,7 +568,7 @@ export default function EmployeeDetailPage() {
                     />
                     <label
                       htmlFor="job-desc-pdf-upload"
-                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'job_desc_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'job_desc_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploading === 'job_desc_pdf' ? 'Uploading...' : 'Choose PDF'}
                     </label>
@@ -578,12 +578,12 @@ export default function EmployeeDetailPage() {
             </div>
 
             {/* Data Storage Consent */}
-            <div className="border border-dark-500 rounded-sm p-4 space-y-4">
-              <h4 className="text-sm font-medium text-white uppercase tracking-wider">Speicherung Pers. Daten</h4>
+            <div className="border border-border/30 rounded-sm p-4 space-y-4">
+              <h4 className="text-sm font-medium text-foreground uppercase tracking-wider">Speicherung Pers. Daten</h4>
 
               {/* Google Drive Link */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <LinkIcon className="h-3 w-3" /> Google Drive Link
                 </label>
                 <div className="flex gap-2">
@@ -596,13 +596,13 @@ export default function EmployeeDetailPage() {
                   />
                   <button
                     onClick={() => handleUpdateLink('data_storage_link', linkInputs.dataStorage)}
-                    className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
+                    className="px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider"
                   >
                     Save
                   </button>
                 </div>
                 {employee.data_storage_link && (
-                  <a href={employee.data_storage_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-blue-400 hover:text-blue-300">
+                  <a href={employee.data_storage_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-primary hover:text-accent">
                     <ArrowTopRightOnSquareIcon className="mr-1 h-3 w-3" />
                     Open Link
                   </a>
@@ -613,7 +613,7 @@ export default function EmployeeDetailPage() {
 
               {/* PDF Upload */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-500 uppercase flex items-center gap-1.5">
+                <label className="text-xs text-muted-foreground uppercase flex items-center gap-1.5">
                   <CloudArrowUpIcon className="h-3 w-3" /> PDF Upload
                 </label>
                 {employee.data_storage_pdf ? (
@@ -645,7 +645,7 @@ export default function EmployeeDetailPage() {
                     />
                     <label
                       htmlFor="data-storage-pdf-upload"
-                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'data_storage_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`flex-1 flex items-center justify-center px-3 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider cursor-pointer ${uploading === 'data_storage_pdf' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploading === 'data_storage_pdf' ? 'Uploading...' : 'Choose PDF'}
                     </label>
@@ -659,7 +659,7 @@ export default function EmployeeDetailPage() {
               <div className="flex gap-3">
                 <Link
                   href={`/personal/${employee.id}/consent/sign`}
-                  className="flex-1 flex items-center justify-center px-3 py-2 border border-blue-500/50 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-xs font-medium uppercase tracking-wider"
+                  className="flex-1 flex items-center justify-center px-3 py-2 border border-accent/50 text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-xs font-medium uppercase tracking-wider"
                 >
                   <PencilSquareIcon className="mr-1.5 h-4 w-4" />
                   {employee.consent_signature_verein && employee.consent_signature_vertragsnehmer ? 'Signatures Edit' : 'Sign Consent'}

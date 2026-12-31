@@ -162,20 +162,20 @@ export default function DJDashboardPage() {
           <div className="flex items-center space-x-4">
             <Link 
               href="/admin/djs" 
-              className="text-gray-400 hover:text-white flex items-center"
+              className="text-muted-foreground hover:text-foreground flex items-center"
             >
               <ArrowLeftIcon className="h-5 w-5 mr-1" />
               Back to DJs
             </Link>
           </div>
-          <h2 className="text-2xl font-bold uppercase tracking-tight text-white mt-4">
+          <h2 className="page-title text-3xl mt-4">
             {dj?.name || 'DJ'} - Dashboard
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Overview of this DJ&apos;s bookings and schedule
           </p>
         </div>
-        <div className="flex items-center space-x-2 text-gray-400">
+        <div className="flex items-center space-x-2 text-muted-foreground">
           <UserIcon className="h-5 w-5" />
           <span className="text-sm uppercase tracking-wider">Admin View</span>
         </div>
@@ -185,8 +185,8 @@ export default function DJDashboardPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div className="card">
           <div className="p-4 text-center">
-            <div className="text-3xl font-bold text-white">{djStats?.totalBookings || 0}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Total</div>
+            <div className="text-3xl font-bold text-foreground">{djStats?.totalBookings || 0}</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Total</div>
           </div>
         </div>
         <div className="card">
@@ -194,7 +194,7 @@ export default function DJDashboardPage() {
             <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.request }}>
               {djStats?.request || 0}
             </div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Request</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Request</div>
           </div>
         </div>
         <div className="card">
@@ -202,7 +202,7 @@ export default function DJDashboardPage() {
             <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.negotiation }}>
               {djStats?.negotiation || 0}
             </div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Negotiation</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Negotiation</div>
           </div>
         </div>
         <div className="card">
@@ -210,7 +210,7 @@ export default function DJDashboardPage() {
             <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.confirmed }}>
               {djStats?.confirmed || 0}
             </div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Confirmed</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Confirmed</div>
           </div>
         </div>
         <div className="card">
@@ -218,7 +218,7 @@ export default function DJDashboardPage() {
             <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.paid }}>
               {djStats?.paid || 0}
             </div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Paid</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Paid</div>
           </div>
         </div>
         <div className="card">
@@ -226,7 +226,7 @@ export default function DJDashboardPage() {
             <div className="text-3xl font-bold" style={{ color: BOOKING_STATUS_COLORS.cancelled }}>
               {djStats?.cancelled || 0}
             </div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Cancelled</div>
+            <div className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Cancelled</div>
           </div>
         </div>
       </div>
@@ -236,11 +236,11 @@ export default function DJDashboardPage() {
         <div className="card">
           <div className="p-6">
             <div className="flex items-center">
-              <CurrencyEuroIcon className="h-6 w-6 text-gray-400" />
+              <CurrencyEuroIcon className="h-6 w-6 text-muted-foreground" />
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Gross</dt>
-                  <dd className="text-2xl font-bold text-white">
+                  <dt className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Gross</dt>
+                  <dd className="page-title text-3xl">
                     €{djStats?.totalGross?.toFixed(2) || '0.00'}
                   </dd>
                 </dl>
@@ -255,7 +255,7 @@ export default function DJDashboardPage() {
               <CurrencyEuroIcon className="h-6 w-6 text-orange-400" />
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Provision</dt>
+                  <dt className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Provision</dt>
                   <dd className="text-2xl font-bold text-orange-400">
                     €{djStats?.totalProvision?.toFixed(2) || '0.00'}
                   </dd>
@@ -271,7 +271,7 @@ export default function DJDashboardPage() {
               <CurrencyEuroIcon className="h-6 w-6 text-green-400" />
               <div className="ml-5 w-0 flex-1">
                 <dl>
-                  <dt className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Net (DJ Earnings)</dt>
+                  <dt className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Net (DJ Earnings)</dt>
                   <dd className="text-2xl font-bold text-green-400">
                     €{djStats?.totalNet?.toFixed(2) || '0.00'}
                   </dd>
@@ -286,14 +286,14 @@ export default function DJDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Next Up */}
         <div className="card">
-          <div className="card-header border-b border-dark-500 flex items-center justify-between">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider flex items-center">
+          <div className="card-header border-b border-border/30 flex items-center justify-between">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider flex items-center">
               <CalendarIcon className="h-5 w-5 mr-2" />
               Next Up
             </h3>
             <Link 
               href={`/bookings?dj_id=${djId}`}
-              className="text-xs text-gray-400 hover:text-white"
+              className="text-xs text-muted-foreground hover:text-foreground"
             >
               View in Calendar →
             </Link>
@@ -303,11 +303,11 @@ export default function DJDashboardPage() {
               <div className="space-y-4">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="text-xl font-bold text-white">{nextBooking.event_name}</h4>
+                    <h4 className="text-xl font-bold text-foreground">{nextBooking.event_name}</h4>
                     {getBookingStatusBadge(nextBooking.status)}
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl font-bold text-white">
+                    <div className="page-title text-3xl">
                       €{nextBooking.fee?.toFixed(2) || '0.00'}
                     </div>
                     {nextBooking.provision > 0 && (
@@ -318,16 +318,16 @@ export default function DJDashboardPage() {
                   </div>
                 </div>
                 <div className="space-y-2 text-sm">
-                  <div className="flex items-center text-gray-400">
+                  <div className="flex items-center text-muted-foreground">
                     <ClockIcon className="h-4 w-4 mr-2" />
                     {formatDateTime(nextBooking.start_date)}
                   </div>
-                  <div className="flex items-center text-gray-400">
+                  <div className="flex items-center text-muted-foreground">
                     <MapPinIcon className="h-4 w-4 mr-2" />
                     {nextBooking.location || 'No location specified'}
                   </div>
                   {nextBooking.client_name && (
-                    <div className="flex items-center text-gray-400">
+                    <div className="flex items-center text-muted-foreground">
                       <UserIcon className="h-4 w-4 mr-2" />
                       Client: {nextBooking.client_name}
                     </div>
@@ -335,7 +335,7 @@ export default function DJDashboardPage() {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-muted-foreground">
                 <CalendarIcon className="h-12 w-12 mx-auto mb-4 opacity-30" />
                 <p>No upcoming bookings</p>
               </div>
@@ -345,8 +345,8 @@ export default function DJDashboardPage() {
 
         {/* Upcoming Unavailability */}
         <div className="card">
-          <div className="card-header border-b border-dark-500 flex items-center justify-between">
-            <h3 className="text-lg font-medium text-white uppercase tracking-wider flex items-center">
+          <div className="card-header border-b border-border/30 flex items-center justify-between">
+            <h3 className="text-lg font-medium text-foreground uppercase tracking-wider flex items-center">
               <ClockIcon className="h-5 w-5 mr-2" />
               Upcoming Unavailability
             </h3>
@@ -357,27 +357,27 @@ export default function DJDashboardPage() {
                 {upcomingUnavailability.map((unav) => (
                   <div 
                     key={unav.id} 
-                    className="flex items-center justify-between p-3 bg-dark-700 border border-dark-500"
+                    className="flex items-center justify-between p-3 bg-secondary border border-border/30"
                   >
                     <div className="flex items-center">
                       <div className="w-2 h-2 rounded-full bg-gray-500 mr-3"></div>
                       <div>
-                        <div className="text-sm font-medium text-white capitalize">
+                        <div className="text-sm font-medium text-foreground capitalize">
                           {unav.type}
                         </div>
-                        <div className="text-xs text-gray-400">
+                        <div className="text-xs text-muted-foreground">
                           {formatDate(unav.start_date)} - {formatDate(unav.end_date)}
                         </div>
                       </div>
                     </div>
                     {unav.reason && (
-                      <div className="text-xs text-gray-500">{unav.reason}</div>
+                      <div className="text-xs text-muted-foreground">{unav.reason}</div>
                     )}
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-muted-foreground">
                 <ClockIcon className="h-12 w-12 mx-auto mb-4 opacity-30" />
                 <p>No upcoming unavailability</p>
               </div>
@@ -390,7 +390,7 @@ export default function DJDashboardPage() {
       <div className="flex space-x-4">
         <Link 
           href={`/bookings?dj_id=${djId}`}
-          className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+          className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
         >
           <CalendarIcon className="-ml-1 mr-2 h-5 w-5" />
           View DJ&apos;s Calendar

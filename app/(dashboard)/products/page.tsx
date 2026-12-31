@@ -105,10 +105,10 @@ export default function ProductsPage() {
       {/* Page header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Products & Services
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Shared products - all users can access and manage these.
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function ProductsPage() {
               setEditingProduct(null);
               setShowModal(true);
             }}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             Add Product
@@ -129,11 +129,11 @@ export default function ProductsPage() {
       {/* Search */}
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
-          className="input block w-full pl-10 bg-dark-800 border-dark-500 text-white"
+          className="input block w-full pl-10 bg-card border-border/30 text-foreground"
           placeholder="Search products by name or description..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -141,10 +141,10 @@ export default function ProductsPage() {
       </div>
 
       {/* Products table */}
-      <div className="card bg-dark-800 border-dark-500">
+      <div className="card bg-card border-border/30">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-dark-500">
-            <thead className="bg-dark-700">
+          <table className="min-w-full divide-y divide-border/20">
+            <thead className="bg-secondary">
               <tr>
                 <th className="table-header-cell">Name</th>
                 <th className="table-header-cell">Description</th>
@@ -153,26 +153,26 @@ export default function ProductsPage() {
                 <th className="table-header-cell">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-500">
+            <tbody className="divide-y divide-border/20">
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-gray-500">
+                  <td colSpan={5} className="px-6 py-10 text-center text-muted-foreground">
                     {searchQuery ? 'No products found matching your search.' : 'No products yet. Create your first product!'}
                   </td>
                 </tr>
               ) : (
                 filteredProducts.map((product) => (
-                  <tr key={product.id} className="hover:bg-dark-700/50">
-                    <td className="table-cell font-medium text-white">
+                  <tr key={product.id} className="hover:bg-secondary/50">
+                    <td className="table-cell font-medium text-foreground">
                       {product.name}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {product.description || '-'}
                     </td>
-                    <td className="table-cell text-gray-400">
+                    <td className="table-cell text-muted-foreground">
                       {PRODUCT_UNITS.find(u => u.value === product.unit)?.label || product.unit || 'Piece'}
                     </td>
-                    <td className="table-cell text-white">
+                    <td className="table-cell text-foreground">
                       {formatCurrency(product.price)}
                     </td>
                     <td className="table-cell">
@@ -182,14 +182,14 @@ export default function ProductsPage() {
                             setEditingProduct(product);
                             setShowModal(true);
                           }}
-                          className="text-gray-400 hover:text-white"
+                          className="text-muted-foreground hover:text-foreground"
                           title="Edit"
                         >
                           <PencilIcon className="h-5 w-5" />
                         </button>
                         <button
                           onClick={() => handleDelete(product.id)}
-                          className="text-gray-400 hover:text-red-400"
+                          className="text-muted-foreground hover:text-red-400"
                           title="Delete"
                         >
                           <TrashIcon className="h-5 w-5" />
@@ -233,8 +233,8 @@ function ProductModal({
           className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
           onClick={onClose}
         />
-        <div className="relative bg-dark-800 border border-dark-500 max-w-lg w-full p-8">
-          <h3 className="text-lg font-medium text-white uppercase tracking-wider mb-8">
+        <div className="relative bg-card border border-border/30 max-w-lg w-full p-8">
+          <h3 className="text-lg font-medium text-foreground uppercase tracking-wider mb-8">
             {editingProduct ? 'Edit Product' : 'Add Product'}
           </h3>
           <form onSubmit={onSave} className="space-y-6">
@@ -248,7 +248,7 @@ function ProductModal({
                 id="name"
                 required
                 defaultValue={editingProduct?.name}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               />
             </div>
             <div>
@@ -260,7 +260,7 @@ function ProductModal({
                 name="description"
                 id="description"
                 defaultValue={editingProduct?.description || ''}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               />
             </div>
             <div>
@@ -272,10 +272,10 @@ function ProductModal({
                 id="unit"
                 required
                 defaultValue={editingProduct?.unit || 'piece'}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               >
                 {PRODUCT_UNITS.map((unit) => (
-                  <option key={unit.value} value={unit.value} className="bg-dark-800">
+                  <option key={unit.value} value={unit.value} className="bg-card">
                     {unit.label}
                   </option>
                 ))}
@@ -293,18 +293,18 @@ function ProductModal({
                 min="0"
                 step="0.01"
                 defaultValue={editingProduct?.price}
-                className="input bg-dark-800 border-dark-500 text-white"
+                className="input bg-card border-border/30 text-foreground"
               />
             </div>
             <div className="flex justify-end space-x-3 pt-4">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
               >
                 Cancel
               </button>
-              <button type="submit" className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider">
+              <button type="submit" className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider">
                 {editingProduct ? 'Save Changes' : 'Create Product'}
               </button>
             </div>

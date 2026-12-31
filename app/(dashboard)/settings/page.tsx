@@ -73,27 +73,27 @@ export default function SettingsPage() {
     <div className="max-w-2xl mx-auto space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/dashboard" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/dashboard" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Dashboard
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Settings</h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <h2 className="page-title text-3xl">Settings</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage your account settings and preferences.
           </p>
         </div>
       </div>
 
       {/* Email */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="card-body space-y-6">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-blue-500/10">
-              <EnvelopeIcon className="h-5 w-5 text-blue-400" />
+              <EnvelopeIcon className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="text-lg font-medium text-white">Email Address</h3>
-              <p className="text-sm text-gray-400">Change the email address associated with your account.</p>
+              <h3 className="text-lg font-medium text-foreground">Email Address</h3>
+              <p className="text-sm text-muted-foreground">Change the email address associated with your account.</p>
             </div>
           </div>
 
@@ -122,7 +122,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
               >
                 {loading ? 'Updating...' : 'Update Email'}
               </button>
@@ -132,15 +132,15 @@ export default function SettingsPage() {
       </div>
 
       {/* Password */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="card-body space-y-6">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-blue-500/10">
-              <LockClosedIcon className="h-5 w-5 text-blue-400" />
+              <LockClosedIcon className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="text-lg font-medium text-white">Password</h3>
-              <p className="text-sm text-gray-400">Change your account password.</p>
+              <h3 className="text-lg font-medium text-foreground">Password</h3>
+              <p className="text-sm text-muted-foreground">Change your account password.</p>
             </div>
           </div>
 
@@ -173,7 +173,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
               >
                 {loading ? 'Updating...' : 'Update Password'}
               </button>

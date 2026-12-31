@@ -57,11 +57,11 @@ export default function ContractsPage() {
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      draft: 'bg-dark-600 text-gray-400 border-dark-400',
-      sent: 'bg-blue-900/50 text-blue-400 border-blue-800',
+      draft: 'bg-dark-600 text-muted-foreground border-dark-400',
+      sent: 'bg-blue-900/50 text-primary border-blue-800',
       accepted: 'bg-green-900/50 text-green-400 border-green-800',
       rejected: 'bg-red-900/50 text-red-400 border-red-800',
-      expired: 'bg-gray-700 text-gray-400 border-gray-600',
+      expired: 'bg-gray-700 text-muted-foreground border-gray-600',
     };
     return (
       <span className={`inline-flex items-center px-2 py-1 text-[10px] font-medium uppercase tracking-wider border ${styles[status] || styles.draft}`}>
@@ -73,10 +73,10 @@ export default function ContractsPage() {
   const getTypeBadge = (type: string) => {
     const typeInfo = CONTRACT_TYPES.find(t => t.value === type);
     const colors: Record<string, string> = {
-      blue: 'bg-blue-900/50 text-blue-400 border-blue-800',
+      blue: 'bg-blue-900/50 text-primary border-blue-800',
       green: 'bg-green-900/50 text-green-400 border-green-800',
       red: 'bg-red-900/50 text-red-400 border-red-800',
-      gray: 'bg-gray-700 text-gray-400 border-gray-600',
+      gray: 'bg-gray-700 text-muted-foreground border-gray-600',
     };
     return (
       <span className={`inline-flex items-center px-2 py-1 text-[10px] font-medium uppercase tracking-wider border ${colors[typeInfo?.color || 'gray']}`}>
@@ -107,17 +107,17 @@ export default function ContractsPage() {
       {/* Page header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Contracts
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage DJ booking offers, confirmations, and rejections.
           </p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4">
           <Link
             href="/contracts/new"
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             New Contract
@@ -129,24 +129,24 @@ export default function ContractsPage() {
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+            <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
           </div>
           <input
             type="text"
-            className="input block w-full pl-10 bg-dark-800 border-dark-500 text-white"
+            className="input block w-full pl-10 bg-card border-border/30 text-foreground"
             placeholder="Search contracts..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <select
-          className="input bg-dark-800 border-dark-500 text-white w-full sm:w-48"
+          className="input bg-card border-border/30 text-foreground w-full sm:w-48"
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
         >
           <option value="">All Types</option>
           {CONTRACT_TYPES.map((type) => (
-            <option key={type.value} value={type.value} className="bg-dark-800">
+            <option key={type.value} value={type.value} className="bg-card">
               {type.label}
             </option>
           ))}
@@ -154,46 +154,46 @@ export default function ContractsPage() {
       </div>
 
       {/* Contracts table */}
-      <div className="bg-dark-800 border border-dark-500 overflow-x-auto">
-        <table className="min-w-full divide-y divide-dark-500 whitespace-nowrap">
-          <thead className="bg-dark-700">
+      <div className="bg-card border border-border/30 overflow-x-auto">
+        <table className="min-w-full divide-y divide-border/20 whitespace-nowrap">
+          <thead className="bg-secondary">
             <tr>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Number</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Type</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Title</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Customer</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Date</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Fee</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-              <th className="px-4 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Number</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Type</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Title</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Customer</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Date</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Fee</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+              <th className="px-4 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-dark-500">
+          <tbody className="divide-y divide-border/20">
             {filteredContracts.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-6 py-10 text-center text-gray-500">
+                <td colSpan={8} className="px-6 py-10 text-center text-muted-foreground">
                   {searchQuery || typeFilter ? 'No contracts found matching your filters.' : 'No contracts yet. Create your first contract!'}
                 </td>
               </tr>
             ) : (
               filteredContracts.map((contract) => (
-                <tr key={contract.id} className="hover:bg-dark-700/50">
-                  <td className="px-4 py-5 font-mono text-sm text-gray-400">
+                <tr key={contract.id} className="hover:bg-secondary/50">
+                  <td className="px-4 py-5 font-mono text-sm text-muted-foreground">
                     {contract.contract_number}
                   </td>
                   <td className="px-4 py-5">
                     {getTypeBadge(contract.contract_type)}
                   </td>
-                  <td className="px-4 py-5 font-medium text-white">
+                  <td className="px-4 py-5 font-medium text-foreground">
                     {contract.title}
                   </td>
-                  <td className="px-4 py-5 text-gray-400">
+                  <td className="px-4 py-5 text-muted-foreground">
                     {contract.customer?.company_name}
                   </td>
-                  <td className="px-4 py-5 text-gray-400">
+                  <td className="px-4 py-5 text-muted-foreground">
                     {contract.event_date ? formatDate(contract.event_date) : '-'}
                   </td>
-                  <td className="px-4 py-5 text-white">
+                  <td className="px-4 py-5 text-foreground">
                     {formatCurrency(contract.fee)}
                   </td>
                   <td className="px-4 py-5">
@@ -201,13 +201,13 @@ export default function ContractsPage() {
                   </td>
                   <td className="px-4 py-5">
                     <div className="flex items-center space-x-3">
-                      <Link href={`/contracts/${contract.id}`} className="text-gray-400 hover:text-white" title="View">
+                      <Link href={`/contracts/${contract.id}`} className="text-muted-foreground hover:text-foreground" title="View">
                         <EyeIcon className="h-5 w-5" />
                       </Link>
-                      <Link href={`/api/contracts/${contract.id}/pdf`} target="_blank" className="text-gray-400 hover:text-yellow-400" title="PDF">
+                      <Link href={`/api/contracts/${contract.id}/pdf`} target="_blank" className="text-muted-foreground hover:text-yellow-400" title="PDF">
                         <DocumentTextIcon className="h-5 w-5" />
                       </Link>
-                      <button onClick={() => handleDelete(contract.id)} className="text-gray-400 hover:text-red-400" title="Delete">
+                      <button onClick={() => handleDelete(contract.id)} className="text-muted-foreground hover:text-red-400" title="Delete">
                         <TrashIcon className="h-5 w-5" />
                       </button>
                     </div>

@@ -91,26 +91,26 @@ export default function BookkeepingDashboard() {
     <div className="space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Bookkeeping</h2>
-          <p className="mt-1 text-sm text-gray-400">Financial overview and management</p>
+          <h2 className="page-title text-3xl">Bookkeeping</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Financial overview and management</p>
         </div>
       </div>
 
       {/* Quick Actions */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Link href="/bookkeeping/receipts" className="flex items-center justify-center px-4 py-3 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
+        <Link href="/bookkeeping/receipts" className="flex items-center justify-center px-4 py-3 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
           <DocumentTextIcon className="mr-1.5 h-4 w-4" />
           Receipts
         </Link>
-        <Link href="/bookkeeping/transactions" className="flex items-center justify-center px-4 py-3 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
+        <Link href="/bookkeeping/transactions" className="flex items-center justify-center px-4 py-3 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
           <ClipboardDocumentListIcon className="mr-1.5 h-4 w-4" />
           Transactions
         </Link>
-        <Link href="/bookkeeping/reports" className="flex items-center justify-center px-4 py-3 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
+        <Link href="/bookkeeping/reports" className="flex items-center justify-center px-4 py-3 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
           <BanknotesIcon className="mr-1.5 h-4 w-4" />
           Reports
         </Link>
-        <Link href="/bookkeeping/transactions?action=new" className="flex items-center justify-center px-4 py-3 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
+        <Link href="/bookkeeping/transactions?action=new" className="flex items-center justify-center px-4 py-3 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-xs font-medium uppercase tracking-wider">
           <PlusIcon className="mr-1.5 h-4 w-4" />
           New Booking
         </Link>
@@ -118,46 +118,46 @@ export default function BookkeepingDashboard() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500 uppercase">Income (This Month)</p>
+                <p className="text-xs text-muted-foreground uppercase">Income (This Month)</p>
                 <p className="text-2xl font-bold text-green-400 mt-1">{stats.income.toFixed(2)}</p>
               </div>
               <ArrowTrendingUpIcon className="h-8 w-8 text-green-500/30" />
             </div>
           </div>
         </div>
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500 uppercase">Expenses (This Month)</p>
+                <p className="text-xs text-muted-foreground uppercase">Expenses (This Month)</p>
                 <p className="text-2xl font-bold text-red-400 mt-1">{stats.expenses.toFixed(2)}</p>
               </div>
               <ArrowTrendingDownIcon className="h-8 w-8 text-red-500/30" />
             </div>
           </div>
         </div>
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500 uppercase">Profit / Loss</p>
+                <p className="text-xs text-muted-foreground uppercase">Profit / Loss</p>
                 <p className={`text-2xl font-bold mt-1 ${stats.profit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                   {stats.profit.toFixed(2)}
                 </p>
               </div>
-              <BanknotesIcon className="h-8 w-8 text-blue-500/30" />
+              <BanknotesIcon className="h-8 w-8 text-signal-blue/30" />
             </div>
           </div>
         </div>
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500 uppercase">Unprocessed Receipts</p>
+                <p className="text-xs text-muted-foreground uppercase">Unprocessed Receipts</p>
                 <p className="text-2xl font-bold text-yellow-400 mt-1">{stats.receiptUnprocessed}</p>
               </div>
               <ExclamationTriangleIcon className="h-8 w-8 text-yellow-500/30" />
@@ -167,28 +167,28 @@ export default function BookkeepingDashboard() {
       </div>
 
       {/* Recent Transactions */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="card-body space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-medium text-white">Recent Transactions</h3>
-            <Link href="/bookkeeping/transactions" className="text-sm text-blue-400 hover:text-blue-300">View All</Link>
+            <h3 className="text-lg font-medium text-foreground">Recent Transactions</h3>
+            <Link href="/bookkeeping/transactions" className="text-sm text-primary hover:text-accent">View All</Link>
           </div>
           {recentTransactions.length === 0 ? (
-            <p className="text-gray-500 text-center py-4">No transactions this month.</p>
+            <p className="text-muted-foreground text-center py-4">No transactions this month.</p>
           ) : (
             <div className="space-y-2">
               {recentTransactions.map((tx) => (
-                <div key={tx.id} className="flex items-center justify-between p-3 border border-dark-500 rounded-sm">
+                <div key={tx.id} className="flex items-center justify-between p-3 border border-border/30 rounded-sm">
                   <div className="flex items-center gap-4">
                     <span className={`text-xs px-2 py-0.5 rounded-full border ${
                       tx.type === 'income' ? 'bg-green-900/30 text-green-400 border-green-800' : 'bg-red-900/30 text-red-400 border-red-800'
                     }`}>
                       {tx.type}
                     </span>
-                    <span className="text-sm text-white">{tx.description || '-'}</span>
-                    <span className="text-xs text-gray-400">{new Date(tx.date).toLocaleDateString('de-DE')}</span>
+                    <span className="text-sm text-foreground">{tx.description || '-'}</span>
+                    <span className="text-xs text-muted-foreground">{new Date(tx.date).toLocaleDateString('de-DE')}</span>
                     {tx.category && (
-                      <span className="text-xs text-gray-500">{tx.category.name}</span>
+                      <span className="text-xs text-muted-foreground">{tx.category.name}</span>
                     )}
                   </div>
                   <span className={`text-sm font-medium ${tx.type === 'income' ? 'text-green-400' : 'text-red-400'}`}>
@@ -202,32 +202,32 @@ export default function BookkeepingDashboard() {
       </div>
 
       {/* Recent Receipts */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="card-body space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-medium text-white">Recent Receipts</h3>
-            <Link href="/bookkeeping/receipts" className="text-sm text-blue-400 hover:text-blue-300">View All</Link>
+            <h3 className="text-lg font-medium text-foreground">Recent Receipts</h3>
+            <Link href="/bookkeeping/receipts" className="text-sm text-primary hover:text-accent">View All</Link>
           </div>
           {recentReceipts.length === 0 ? (
-            <p className="text-gray-500 text-center py-4">No receipts uploaded yet.</p>
+            <p className="text-muted-foreground text-center py-4">No receipts uploaded yet.</p>
           ) : (
             <div className="space-y-2">
               {recentReceipts.map((r) => (
-                <div key={r.id} className="flex items-center justify-between p-3 border border-dark-500 rounded-sm">
+                <div key={r.id} className="flex items-center justify-between p-3 border border-border/30 rounded-sm">
                   <div className="flex items-center gap-4">
                     <span className={`text-xs px-2 py-0.5 rounded-full border ${
                       r.status === 'assigned' ? 'bg-green-900/30 text-green-400 border-green-800' :
-                      r.status === 'reviewed' ? 'bg-blue-900/30 text-blue-400 border-blue-800' :
+                      r.status === 'reviewed' ? 'bg-blue-900/30 text-primary border-blue-800' :
                       'bg-yellow-900/30 text-yellow-400 border-yellow-800'
                     }`}>
                       {r.status}
                     </span>
-                    <span className="text-sm text-white">{r.file_name || 'Receipt'}</span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-sm text-foreground">{r.file_name || 'Receipt'}</span>
+                    <span className="text-xs text-muted-foreground">
                       {r.manual_amount || r.extracted_amount ? (r.manual_amount || r.extracted_amount)?.toFixed(2) : '-'}
                     </span>
                   </div>
-                  <span className="text-xs text-gray-400">{new Date(r.created_at).toLocaleDateString('de-DE')}</span>
+                  <span className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString('de-DE')}</span>
                 </div>
               ))}
             </div>

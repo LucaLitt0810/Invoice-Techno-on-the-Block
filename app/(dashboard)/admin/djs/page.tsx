@@ -272,11 +272,11 @@ export default function AdminDJsPage() {
   return (
     <div className="space-y-6">
       {/* Admin Navigation */}
-      <div className="border-b border-dark-500 pb-4">
+      <div className="border-b border-border/30 pb-4">
         <div className="flex space-x-1">
           <a
             href="/admin/users"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <UserGroupIcon className="-ml-1 mr-2 h-5 w-5" />
             Users
@@ -290,21 +290,21 @@ export default function AdminDJsPage() {
           </a>
           <a
             href="/bookings"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <CalendarIcon className="-ml-1 mr-2 h-5 w-5" />
             Bookings
           </a>
           <a
             href="/admin/unavailability"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <CalendarIcon className="-ml-1 mr-2 h-5 w-5" />
             Unavailability
           </a>
           <a
             href="/passwords"
-            className="inline-flex items-center px-4 py-2 text-gray-400 hover:text-white hover:bg-dark-700 text-sm font-medium uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-4 py-2 text-muted-foreground hover:text-foreground hover:bg-secondary text-sm font-medium uppercase tracking-wider transition-colors"
           >
             <KeyIcon className="-ml-1 mr-2 h-5 w-5" />
             Passwords
@@ -315,17 +315,17 @@ export default function AdminDJsPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             DJ Management
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Create and manage DJs for the booking system
           </p>
         </div>
         <div className="mt-4 flex md:mt-0">
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             Add DJ
@@ -334,35 +334,35 @@ export default function AdminDJsPage() {
       </div>
 
       {/* DJs Table */}
-      <div className="card bg-dark-800 border-dark-500">
+      <div className="card bg-card border-border/30">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-dark-500">
-            <thead className="bg-dark-700">
+          <table className="min-w-full divide-y divide-border/20">
+            <thead className="bg-secondary">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   DJ ID
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Name
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Genre
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   User
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-500">
+            <tbody className="divide-y divide-border/20">
               {djs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-10 text-center text-gray-500">
+                  <td colSpan={6} className="px-6 py-10 text-center text-muted-foreground">
                     No DJs found. Create your first DJ to get started.
                   </td>
                 </tr>
@@ -370,16 +370,16 @@ export default function AdminDJsPage() {
                 djs.map((dj) => {
                   const linkedUser = getLinkedUser(dj.user_id);
                   return (
-                    <tr key={dj.id} className="hover:bg-dark-700/50">
+                    <tr key={dj.id} className="hover:bg-secondary/50">
                       <td className="px-6 py-5 whitespace-nowrap">
-                        <div className="text-sm font-mono text-blue-400">{dj.dj_code}</div>
+                        <div className="text-sm font-mono text-primary">{dj.dj_code}</div>
                       </td>
                       <td className="px-6 py-5 whitespace-nowrap">
-                        <div className="text-sm font-medium text-white">{dj.name}</div>
-                        <div className="text-xs text-gray-500">{dj.email || 'No email'}</div>
+                        <div className="text-sm font-medium text-foreground">{dj.name}</div>
+                        <div className="text-xs text-muted-foreground">{dj.email || 'No email'}</div>
                       </td>
                       <td className="px-6 py-5 whitespace-nowrap">
-                        <div className="text-sm text-gray-400">{dj.genre || '-'}</div>
+                        <div className="text-sm text-muted-foreground">{dj.genre || '-'}</div>
                       </td>
                       <td className="px-6 py-5 whitespace-nowrap">
                         {linkedUser ? (
@@ -401,7 +401,7 @@ export default function AdminDJsPage() {
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium ${
                           dj.active 
                             ? 'bg-green-900/50 text-green-400 border border-green-800' 
-                            : 'bg-gray-700 text-gray-400 border border-gray-600'
+                            : 'bg-gray-700 text-muted-foreground border border-gray-600'
                         }`}>
                           {dj.active ? 'Active' : 'Inactive'}
                         </span>
@@ -410,21 +410,21 @@ export default function AdminDJsPage() {
                         <div className="flex items-center space-x-3">
                           <Link
                             href={`/admin/djs/${dj.id}/dashboard`}
-                            className="text-gray-400 hover:text-blue-400"
+                            className="text-muted-foreground hover:text-accent"
                             title="View Dashboard"
                           >
                             <ChartBarIcon className="h-5 w-5" />
                           </Link>
                           <button
                             onClick={() => openEditModal(dj)}
-                            className="text-gray-400 hover:text-white"
+                            className="text-muted-foreground hover:text-foreground"
                             title="Edit"
                           >
                             <PencilIcon className="h-5 w-5" />
                           </button>
                           <button
                             onClick={() => handleDelete(dj)}
-                            className="text-gray-400 hover:text-red-400"
+                            className="text-muted-foreground hover:text-red-400"
                             title="Delete"
                           >
                             <TrashIcon className="h-5 w-5" />
@@ -448,14 +448,14 @@ export default function AdminDJsPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setShowModal(false)}
             />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-lg w-full p-8 max-h-[90vh] overflow-y-auto">
+            <div className="relative bg-card border border-border/30 max-w-lg w-full p-8 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+                <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
                   {editingDJ ? 'Edit DJ' : 'Add New DJ'}
                 </h3>
                 <button
                   onClick={() => setShowModal(false)}
-                  className="text-gray-400 hover:text-white"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   <XMarkIcon className="h-6 w-6" />
                 </button>
@@ -468,7 +468,7 @@ export default function AdminDJsPage() {
                   <div className="flex space-x-2">
                     <input
                       type="text"
-                      className="input bg-dark-800 border-dark-500 text-white w-full font-mono"
+                      className="input bg-card border-border/30 text-foreground w-full font-mono"
                       value={formData.dj_code}
                       onChange={(e) => setFormData({ ...formData, dj_code: e.target.value.toUpperCase() })}
                       placeholder="DJ-0001"
@@ -479,13 +479,13 @@ export default function AdminDJsPage() {
                       <button
                         type="button"
                         onClick={() => setFormData({ ...formData, dj_code: generateDJCode() })}
-                        className="px-3 py-2 border border-dark-500 text-gray-400 hover:text-white text-xs whitespace-nowrap"
+                        className="px-3 py-2 border border-border/30 text-muted-foreground hover:text-foreground text-xs whitespace-nowrap"
                       >
                         Generate
                       </button>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-gray-500">Unique identifier for this DJ</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Unique identifier for this DJ</p>
                 </div>
 
                 {/* Name */}
@@ -493,7 +493,7 @@ export default function AdminDJsPage() {
                   <label className="label">DJ Name *</label>
                   <input
                     type="text"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="DJ Max"
@@ -507,7 +507,7 @@ export default function AdminDJsPage() {
                     <label className="label">Email</label>
                     <input
                       type="email"
-                      className="input bg-dark-800 border-dark-500 text-white w-full"
+                      className="input bg-card border-border/30 text-foreground w-full"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="dj@example.com"
@@ -517,7 +517,7 @@ export default function AdminDJsPage() {
                     <label className="label">Phone</label>
                     <input
                       type="tel"
-                      className="input bg-dark-800 border-dark-500 text-white w-full"
+                      className="input bg-card border-border/30 text-foreground w-full"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+49 123 456789"
@@ -530,7 +530,7 @@ export default function AdminDJsPage() {
                   <label className="label">Genre</label>
                   <input
                     type="text"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={formData.genre}
                     onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
                     placeholder="Techno, House, etc."
@@ -541,7 +541,7 @@ export default function AdminDJsPage() {
                 <div>
                   <label className="label">Bio</label>
                   <textarea
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     rows={3}
                     value={formData.bio}
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
@@ -553,7 +553,7 @@ export default function AdminDJsPage() {
                 <div>
                   <label className="label">Linked User Account</label>
                   <select
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={formData.user_id}
                     onChange={(e) => setFormData({ ...formData, user_id: e.target.value })}
                   >
@@ -564,7 +564,7 @@ export default function AdminDJsPage() {
                       </option>
                     ))}
                   </select>
-                  <p className="mt-1 text-xs text-gray-500">Link to existing user account</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Link to existing user account</p>
                 </div>
 
                 {/* Active Status */}
@@ -572,11 +572,11 @@ export default function AdminDJsPage() {
                   <input
                     type="checkbox"
                     id="active"
-                    className="h-4 w-4 bg-dark-800 border-dark-500 rounded"
+                    className="h-4 w-4 bg-card border-border/30 rounded"
                     checked={formData.active}
                     onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
                   />
-                  <label htmlFor="active" className="ml-2 text-sm text-gray-300">
+                  <label htmlFor="active" className="ml-2 text-sm text-foreground/80">
                     Active DJ
                   </label>
                 </div>
@@ -585,13 +585,13 @@ export default function AdminDJsPage() {
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     {editingDJ ? 'Update DJ' : 'Create DJ'}
                   </button>
@@ -610,24 +610,24 @@ export default function AdminDJsPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setShowInviteModal(false)}
             />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-md w-full p-8">
+            <div className="relative bg-card border border-border/30 max-w-md w-full p-8">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+                <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
                   Invite DJ
                 </h3>
                 <button
                   onClick={() => setShowInviteModal(false)}
-                  className="text-gray-400 hover:text-white"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   <XMarkIcon className="h-6 w-6" />
                 </button>
               </div>
 
-              <div className="mb-4 p-3 bg-dark-700 rounded">
-                <p className="text-sm text-gray-300">
-                  Creating login for: <span className="text-white font-medium">{selectedDJForInvite.name}</span>
+              <div className="mb-4 p-3 bg-secondary rounded">
+                <p className="text-sm text-foreground/80">
+                  Creating login for: <span className="text-foreground font-medium">{selectedDJForInvite.name}</span>
                 </p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   DJ ID: {selectedDJForInvite.dj_code}
                 </p>
               </div>
@@ -637,7 +637,7 @@ export default function AdminDJsPage() {
                   <label className="label">Email *</label>
                   <input
                     type="email"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={inviteData.email}
                     onChange={(e) => setInviteData({ ...inviteData, email: e.target.value })}
                     placeholder="dj@example.com"
@@ -648,21 +648,21 @@ export default function AdminDJsPage() {
                   <label className="label">Password *</label>
                   <input
                     type="text"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={inviteData.password}
                     onChange={(e) => setInviteData({ ...inviteData, password: e.target.value })}
                     placeholder="Min. 6 characters"
                     required
                     minLength={6}
                   />
-                  <p className="mt-1 text-xs text-gray-500">Share this password with the DJ</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Share this password with the DJ</p>
                 </div>
 
                 <div className="flex justify-end space-x-3 pt-4">
                   <button
                     type="button"
                     onClick={() => setShowInviteModal(false)}
-                    className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Cancel
                   </button>

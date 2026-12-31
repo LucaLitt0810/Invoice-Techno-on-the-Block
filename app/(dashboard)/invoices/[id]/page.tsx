@@ -143,8 +143,8 @@ export default function InvoiceDetailPage() {
   if (!invoice) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-lg font-medium text-white">Invoice not found</h2>
-        <Link href="/invoices" className="mt-4 text-gray-400 hover:text-white">
+        <h2 className="text-lg font-medium text-foreground">Invoice not found</h2>
+        <Link href="/invoices" className="mt-4 text-muted-foreground hover:text-foreground">
           Back to invoices
         </Link>
       </div>
@@ -159,16 +159,16 @@ export default function InvoiceDetailPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex items-center">
-          <Link href="/invoices" className="mr-4 text-gray-400 hover:text-white">
+          <Link href="/invoices" className="mr-4 text-muted-foreground hover:text-foreground">
             <ArrowLeftIcon className="h-6 w-6" />
           </Link>
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="page-title text-3xl">
               Invoice {invoice.invoice_number}
             </h2>
             <div className="mt-1 flex items-center space-x-3">
               {getStatusBadge(invoice.status, invoice.due_date)}
-              <span className="text-gray-400">
+              <span className="text-muted-foreground">
                 Created on {formatDate(invoice.created_at)}
               </span>
             </div>
@@ -186,7 +186,7 @@ export default function InvoiceDetailPage() {
           <button
             onClick={handleSendEmail}
             disabled={sending}
-            className="inline-flex items-center px-4 py-2 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center px-4 py-2 border border-accent text-primary hover:bg-primary/90 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <EnvelopeIcon className="-ml-1 mr-2 h-5 w-5" />
             {sending ? 'Sending...' : 'Send'}
@@ -195,7 +195,7 @@ export default function InvoiceDetailPage() {
           {invoice.status !== 'paid' && (
             <button
               onClick={handleMarkAsPaid}
-              className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-green-500 text-green-400 hover:bg-green-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <CheckCircleIcon className="-ml-1 mr-2 h-5 w-5" />
               Mark Paid
@@ -203,7 +203,7 @@ export default function InvoiceDetailPage() {
           )}
           <button
             onClick={handleDelete}
-            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-red-500 text-red-400 hover:bg-red-500 hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <TrashIcon className="-ml-1 mr-2 h-5 w-5" />
             Delete
@@ -212,7 +212,7 @@ export default function InvoiceDetailPage() {
       </div>
 
       {/* Invoice Preview */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="p-8">
           {/* Coworker & Customer Info */}
           <div className="flex justify-between mb-8">
@@ -224,53 +224,53 @@ export default function InvoiceDetailPage() {
                   className="h-16 mb-4 object-contain"
                 />
               )}
-              <h3 className="text-lg font-bold text-white">{invoice.company?.name}</h3>
-              <p className="text-sm text-gray-400">{invoice.company?.street}</p>
-              <p className="text-sm text-gray-400">
+              <h3 className="text-lg font-bold text-foreground">{invoice.company?.name}</h3>
+              <p className="text-sm text-muted-foreground">{invoice.company?.street}</p>
+              <p className="text-sm text-muted-foreground">
                 {invoice.company?.postal_code} {invoice.company?.city}
               </p>
-              <p className="text-sm text-gray-400">{invoice.company?.email}</p>
+              <p className="text-sm text-muted-foreground">{invoice.company?.email}</p>
               {invoice.company?.phone && (
-                <p className="text-sm text-gray-400">{invoice.company.phone}</p>
+                <p className="text-sm text-muted-foreground">{invoice.company.phone}</p>
               )}
               {invoice.company?.vat_id && (
-                <p className="text-sm text-gray-400 mt-2">VAT: {invoice.company.vat_id}</p>
+                <p className="text-sm text-muted-foreground mt-2">VAT: {invoice.company.vat_id}</p>
               )}
             </div>
             <div className="text-right">
-              <h3 className="text-lg font-bold text-white mb-4">Invoice To:</h3>
-              <p className="font-medium text-white">{invoice.customer?.company_name}</p>
-              <p className="text-sm text-gray-400">{invoice.customer?.street}</p>
-              <p className="text-sm text-gray-400">
+              <h3 className="text-lg font-bold text-foreground mb-4">Invoice To:</h3>
+              <p className="font-medium text-foreground">{invoice.customer?.company_name}</p>
+              <p className="text-sm text-muted-foreground">{invoice.customer?.street}</p>
+              <p className="text-sm text-muted-foreground">
                 {invoice.customer?.postal_code} {invoice.customer?.city}
               </p>
-              <p className="text-sm text-gray-400">{invoice.customer?.email}</p>
+              <p className="text-sm text-muted-foreground">{invoice.customer?.email}</p>
 
             </div>
           </div>
 
           {/* Invoice Details */}
-          <div className="border-t border-b border-dark-500 py-4 mb-8">
+          <div className="border-t border-b border-border/30 py-4 mb-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <p className="text-sm text-gray-500">Invoice Number</p>
-                <p className="font-medium text-white">{invoice.invoice_number}</p>
+                <p className="text-sm text-muted-foreground">Invoice Number</p>
+                <p className="font-medium text-foreground">{invoice.invoice_number}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">Invoice Date</p>
-                <p className="font-medium text-white">{formatDate(invoice.invoice_date)}</p>
+                <p className="text-sm text-muted-foreground">Invoice Date</p>
+                <p className="font-medium text-foreground">{formatDate(invoice.invoice_date)}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">Due Date</p>
-                <p className="font-medium text-white">{formatDate(invoice.due_date)}</p>
+                <p className="text-sm text-muted-foreground">Due Date</p>
+                <p className="font-medium text-foreground">{formatDate(invoice.due_date)}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">Status</p>
+                <p className="text-sm text-muted-foreground">Status</p>
                 <div className="mt-1">{getStatusBadge(invoice.status, invoice.due_date)}</div>
               </div>
               <div>
-                <p className="text-sm text-gray-500">DJ</p>
-                <p className="font-medium text-white">{invoice.dj?.name || '-'}</p>
+                <p className="text-sm text-muted-foreground">DJ</p>
+                <p className="font-medium text-foreground">{invoice.dj?.name || '-'}</p>
               </div>
             </div>
           </div>
@@ -278,24 +278,24 @@ export default function InvoiceDetailPage() {
           {/* Items Table */}
           <table className="min-w-full mb-8">
             <thead>
-              <tr className="border-b border-dark-500">
-                <th className="text-left py-2 text-sm font-medium text-gray-400">Description</th>
-                <th className="text-left py-2 text-sm font-medium text-gray-400">Service Date</th>
-                <th className="text-right py-2 text-sm font-medium text-gray-400">Quantity</th>
-                <th className="text-right py-2 text-sm font-medium text-gray-400">Unit</th>
-                <th className="text-right py-2 text-sm font-medium text-gray-400">Price</th>
-                <th className="text-right py-2 text-sm font-medium text-gray-400">Total</th>
+              <tr className="border-b border-border/30">
+                <th className="text-left py-2 text-sm font-medium text-muted-foreground">Description</th>
+                <th className="text-left py-2 text-sm font-medium text-muted-foreground">Service Date</th>
+                <th className="text-right py-2 text-sm font-medium text-muted-foreground">Quantity</th>
+                <th className="text-right py-2 text-sm font-medium text-muted-foreground">Unit</th>
+                <th className="text-right py-2 text-sm font-medium text-muted-foreground">Price</th>
+                <th className="text-right py-2 text-sm font-medium text-muted-foreground">Total</th>
               </tr>
             </thead>
             <tbody>
               {invoice.items?.map((item, index) => (
-                <tr key={index} className="border-b border-dark-500">
-                  <td className="py-3 text-white">{item.description}</td>
-                  <td className="py-3 text-gray-400">{item.service_date ? formatDate(item.service_date) : '-'}</td>
-                  <td className="py-3 text-right text-white">{item.quantity}</td>
-                  <td className="py-3 text-right text-gray-400">{item.unit || 'pcs'}</td>
-                  <td className="py-3 text-right text-white">{formatCurrency(item.price)}</td>
-                  <td className="py-3 text-right text-white">{formatCurrency(item.total)}</td>
+                <tr key={index} className="border-b border-border/30">
+                  <td className="py-3 text-foreground">{item.description}</td>
+                  <td className="py-3 text-muted-foreground">{item.service_date ? formatDate(item.service_date) : '-'}</td>
+                  <td className="py-3 text-right text-foreground">{item.quantity}</td>
+                  <td className="py-3 text-right text-muted-foreground">{item.unit || 'pcs'}</td>
+                  <td className="py-3 text-right text-foreground">{formatCurrency(item.price)}</td>
+                  <td className="py-3 text-right text-foreground">{formatCurrency(item.total)}</td>
                 </tr>
               ))}
             </tbody>
@@ -305,16 +305,16 @@ export default function InvoiceDetailPage() {
           <div className="flex justify-end">
             <div className="w-64">
               <div className="flex justify-between py-2">
-                <span className="text-gray-400">Subtotal</span>
-                <span className="font-medium text-white">{formatCurrency(invoice.subtotal)}</span>
+                <span className="text-muted-foreground">Subtotal</span>
+                <span className="font-medium text-foreground">{formatCurrency(invoice.subtotal)}</span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-gray-400">Tax ({invoice.tax_rate}%)</span>
-                <span className="font-medium text-white">{formatCurrency(invoice.tax)}</span>
+                <span className="text-muted-foreground">Tax ({invoice.tax_rate}%)</span>
+                <span className="font-medium text-foreground">{formatCurrency(invoice.tax)}</span>
               </div>
-              <div className="flex justify-between py-2 border-t border-dark-500">
-                <span className="font-bold text-white">Total</span>
-                <span className="font-bold text-lg text-white">{formatCurrency(invoice.total)}</span>
+              <div className="flex justify-between py-2 border-t border-border/30">
+                <span className="font-bold text-foreground">Total</span>
+                <span className="font-bold text-lg text-foreground">{formatCurrency(invoice.total)}</span>
               </div>
               {invoice.status === 'paid' && (
                 <div className="flex justify-between py-2 text-green-400">
@@ -337,20 +337,20 @@ export default function InvoiceDetailPage() {
 
           {/* Payment Instructions */}
           {(invoice.company?.iban || invoice.notes) && (
-            <div className="mt-8 pt-8 border-t border-dark-500">
+            <div className="mt-8 pt-8 border-t border-border/30">
               {invoice.notes && (
                 <div className="mb-4">
-                  <h4 className="font-medium text-white mb-2">Notes</h4>
-                  <p className="text-sm text-gray-400 whitespace-pre-line">{invoice.notes}</p>
+                  <h4 className="font-medium text-foreground mb-2">Notes</h4>
+                  <p className="text-sm text-muted-foreground whitespace-pre-line">{invoice.notes}</p>
                 </div>
               )}
               {invoice.company?.iban && (
                 <div>
-                  <h4 className="font-medium text-white mb-2">Payment Instructions</h4>
-                  <p className="text-sm text-gray-400">Bank: {invoice.company.bank_name}</p>
-                  <p className="text-sm text-gray-400">IBAN: {invoice.company.iban}</p>
+                  <h4 className="font-medium text-foreground mb-2">Payment Instructions</h4>
+                  <p className="text-sm text-muted-foreground">Bank: {invoice.company.bank_name}</p>
+                  <p className="text-sm text-muted-foreground">IBAN: {invoice.company.iban}</p>
                   {invoice.company.bic && (
-                    <p className="text-sm text-gray-400">BIC: {invoice.company.bic}</p>
+                    <p className="text-sm text-muted-foreground">BIC: {invoice.company.bic}</p>
                   )}
                 </div>
               )}

@@ -9,7 +9,7 @@ import { AgencyLead, AGENCY_STATUS_OPTIONS } from '@/types';
 import { ArrowLeftIcon, ArrowTopRightOnSquareIcon, PencilIcon } from '@heroicons/react/24/outline';
 
 const STATUS_COLORS: Record<string, string> = {
-  blue: 'bg-blue-900/30 text-blue-400 border-blue-800',
+  blue: 'bg-blue-900/30 text-primary border-blue-800',
   yellow: 'bg-yellow-900/30 text-yellow-400 border-yellow-800',
   green: 'bg-green-900/30 text-green-400 border-green-800',
 };
@@ -105,8 +105,8 @@ export default function AgencyLeadDetailPage() {
   if (!lead) {
     return (
       <div className="text-center py-16">
-        <p className="text-gray-400">Lead not found.</p>
-        <Link href="/agency" className="text-blue-400 hover:text-blue-300 mt-2 inline-block">
+        <p className="text-muted-foreground">Lead not found.</p>
+        <Link href="/agency" className="text-primary hover:text-accent mt-2 inline-block">
           Back to Agency
         </Link>
       </div>
@@ -118,12 +118,12 @@ export default function AgencyLeadDetailPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href="/agency" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href="/agency" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Agency
           </Link>
           <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold text-white uppercase tracking-tight">{lead.company_name}</h2>
+            <h2 className="page-title text-3xl">{lead.company_name}</h2>
             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(lead.status)}`}>
               {getStatusLabel(lead.status)}
             </span>
@@ -133,7 +133,7 @@ export default function AgencyLeadDetailPage() {
           {!editMode ? (
             <button
               onClick={() => setEditMode(true)}
-              className="inline-flex items-center px-4 py-2 border border-white text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+              className="inline-flex items-center px-4 py-2 border border-white text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PencilIcon className="-ml-1 mr-2 h-5 w-5" />
               Edit
@@ -145,14 +145,14 @@ export default function AgencyLeadDetailPage() {
                   setEditMode(false);
                   setEditData({ status: lead.status, notes: lead.notes || '' });
                 }}
-                className="px-4 py-2 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
+                className="px-4 py-2 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+                className="px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
@@ -162,54 +162,54 @@ export default function AgencyLeadDetailPage() {
       </div>
 
       {/* Lead Info */}
-      <div className="card bg-dark-800">
+      <div className="card bg-card">
         <div className="card-body space-y-6">
           {/* Contact Info */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="text-lg font-medium text-white mb-4">Contact Information</h3>
+              <h3 className="text-lg font-medium text-foreground mb-4">Contact Information</h3>
               <dl className="space-y-3">
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">Company</dt>
-                  <dd className="text-white">{lead.company_name}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">Company</dt>
+                  <dd className="text-foreground">{lead.company_name}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">Contact Person</dt>
-                  <dd className="text-white">{lead.contact_person || '-'}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">Contact Person</dt>
+                  <dd className="text-foreground">{lead.contact_person || '-'}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">Email</dt>
-                  <dd className="text-white">{lead.email}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">Email</dt>
+                  <dd className="text-foreground">{lead.email}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">Phone</dt>
-                  <dd className="text-white">{lead.phone || '-'}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">Phone</dt>
+                  <dd className="text-foreground">{lead.phone || '-'}</dd>
                 </div>
               </dl>
             </div>
 
             <div>
-              <h3 className="text-lg font-medium text-white mb-4">Address</h3>
+              <h3 className="text-lg font-medium text-foreground mb-4">Address</h3>
               <dl className="space-y-3">
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">Street</dt>
-                  <dd className="text-white">{lead.street}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">Street</dt>
+                  <dd className="text-foreground">{lead.street}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">City</dt>
-                  <dd className="text-white">{lead.postal_code} {lead.city}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">City</dt>
+                  <dd className="text-foreground">{lead.postal_code} {lead.city}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-gray-500 uppercase">Country</dt>
-                  <dd className="text-white">{lead.country}</dd>
+                  <dt className="text-xs text-muted-foreground uppercase">Country</dt>
+                  <dd className="text-foreground">{lead.country}</dd>
                 </div>
               </dl>
             </div>
           </div>
 
           {/* Status & Notes - Editable */}
-          <div className="pt-6 border-t border-dark-500">
-            <h3 className="text-lg font-medium text-white mb-4">Lead Details</h3>
+          <div className="pt-6 border-t border-border/30">
+            <h3 className="text-lg font-medium text-foreground mb-4">Lead Details</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label className="label">Status</label>
@@ -220,7 +220,7 @@ export default function AgencyLeadDetailPage() {
                     onChange={(e) => setEditData((prev) => ({ ...prev, status: e.target.value as AgencyLead['status'] }))}
                   >
                     {AGENCY_STATUS_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value} className="bg-dark-800">
+                      <option key={opt.value} value={opt.value} className="bg-card">
                         {opt.label}
                       </option>
                     ))}
@@ -237,13 +237,13 @@ export default function AgencyLeadDetailPage() {
                 {lead.customer ? (
                   <Link
                     href={`/customer-detail/${lead.customer_id}`}
-                    className="inline-flex items-center text-blue-400 hover:text-blue-300"
+                    className="inline-flex items-center text-primary hover:text-accent"
                   >
                     {lead.customer.company_name}
                     <ArrowTopRightOnSquareIcon className="ml-1 h-4 w-4" />
                   </Link>
                 ) : (
-                  <span className="text-gray-500">No customer linked</span>
+                  <span className="text-muted-foreground">No customer linked</span>
                 )}
               </div>
 
@@ -257,14 +257,14 @@ export default function AgencyLeadDetailPage() {
                     placeholder="Add any notes about this lead..."
                   />
                 ) : (
-                  <p className="text-gray-300 whitespace-pre-wrap">{lead.notes || 'No notes added.'}</p>
+                  <p className="text-foreground/80 whitespace-pre-wrap">{lead.notes || 'No notes added.'}</p>
                 )}
               </div>
             </div>
           </div>
 
           {/* Meta */}
-          <div className="pt-6 border-t border-dark-500 text-sm text-gray-500">
+          <div className="pt-6 border-t border-border/30 text-sm text-muted-foreground">
             <p>Created: {new Date(lead.created_at).toLocaleString('de-DE')}</p>
             <p>Last updated: {new Date(lead.updated_at).toLocaleString('de-DE')}</p>
           </div>

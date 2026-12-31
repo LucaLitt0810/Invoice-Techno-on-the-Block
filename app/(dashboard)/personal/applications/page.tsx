@@ -61,7 +61,7 @@ export default function ApplicationsPage() {
       green: 'bg-green-900/30 text-green-400 border-green-800',
       red: 'bg-red-900/30 text-red-400 border-red-800',
       orange: 'bg-orange-900/30 text-orange-400 border-orange-800',
-      blue: 'bg-blue-900/30 text-blue-400 border-blue-800',
+      blue: 'bg-blue-900/30 text-primary border-blue-800',
       purple: 'bg-purple-900/30 text-purple-400 border-purple-800',
       yellow: 'bg-yellow-900/30 text-yellow-400 border-yellow-800',
     };
@@ -89,19 +89,19 @@ export default function ApplicationsPage() {
     <div className="space-y-8">
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">Bewerbungen</h2>
-          <p className="mt-1 text-sm text-gray-400">Bewerbungsverfahren verwalten und Mitarbeiter übernehmen.</p>
+          <h2 className="page-title text-3xl">Bewerbungen</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Bewerbungsverfahren verwalten und Mitarbeiter übernehmen.</p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4 gap-3 flex-wrap">
           <Link
             href="/personal"
-            className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Zurück zu Personal
           </Link>
           <Link
             href="/personal/applications/new"
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             Neue Bewerbung
@@ -111,7 +111,7 @@ export default function ApplicationsPage() {
 
       <div className="relative max-w-md">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
@@ -128,7 +128,7 @@ export default function ApplicationsPage() {
           className={`px-4 py-2 text-sm font-medium uppercase tracking-wider border transition-colors ${
             activeStatus === 'all'
               ? 'border-white bg-white text-black'
-              : 'border-dark-500 text-gray-400 hover:text-white hover:border-white'
+              : 'border-border/30 text-muted-foreground hover:text-foreground hover:border-white'
           }`}
         >
           Alle
@@ -140,7 +140,7 @@ export default function ApplicationsPage() {
             className={`px-4 py-2 text-sm font-medium uppercase tracking-wider border transition-colors ${
               activeStatus === opt.value
                 ? 'border-white bg-white text-black'
-                : 'border-dark-500 text-gray-400 hover:text-white hover:border-white'
+                : 'border-border/30 text-muted-foreground hover:text-foreground hover:border-white'
             }`}
           >
             {opt.label}
@@ -149,27 +149,27 @@ export default function ApplicationsPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-16 text-gray-500">
+        <div className="text-center py-16 text-muted-foreground">
           {searchQuery || activeStatus !== 'all' ? 'Keine Bewerbungen gefunden.' : 'Noch keine Bewerbungen vorhanden.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filtered.map((app) => (
-            <div key={app.id} className="card bg-dark-800 border-dark-500 flex flex-col">
+            <div key={app.id} className="card bg-card border-border/30 flex flex-col">
               <div className="p-6 pb-4">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-bold text-foreground">
                       {app.first_name} {app.last_name}
                     </h3>
-                    <p className="text-sm text-gray-400 mt-1">{app.email}</p>
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-muted-foreground mt-1">{app.email}</p>
+                    <p className="text-sm text-muted-foreground mt-1">
                       {app.desired_department?.name || 'Keine Wunschabteilung'}
                     </p>
                   </div>
                   <button
                     onClick={() => handleDelete(app.id)}
-                    className="text-gray-600 hover:text-red-400 transition-colors"
+                    className="text-muted-foreground/60 hover:text-red-400 transition-colors"
                     title="Bewerbung löschen"
                   >
                     <TrashIcon className="h-5 w-5" />
@@ -183,8 +183,8 @@ export default function ApplicationsPage() {
               </div>
 
               <div className="px-6 py-2 space-y-3 flex-1">
-                <div className="flex items-center text-sm text-gray-300">
-                  <DocumentTextIcon className="h-4 w-4 text-gray-500 mr-3 flex-shrink-0" />
+                <div className="flex items-center text-sm text-foreground/80">
+                  <DocumentTextIcon className="h-4 w-4 text-muted-foreground mr-3 flex-shrink-0" />
                   <span>
                     NDA: {app.signature_vertragsnehmer ? 'Unterschrieben' : 'Offen'} | Einverständnis:{' '}
                     {app.consent_signature_vertragsnehmer ? 'Unterschrieben' : 'Offen'}
@@ -195,7 +195,7 @@ export default function ApplicationsPage() {
               <div className="p-6 pt-4">
                 <Link
                   href={`/personal/applications/${app.id}`}
-                  className="flex items-center justify-center w-full px-4 py-3 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                  className="flex items-center justify-center w-full px-4 py-3 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                 >
                   Details
                   <ArrowRightIcon className="ml-2 h-4 w-4" />

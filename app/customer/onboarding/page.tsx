@@ -140,42 +140,44 @@ export default function CustomerOnboardingPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#0a0a0a]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
+        <div className="h-10 w-10 animate-spin rounded-full border border-border border-t-primary" />
+        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">Daten werden geladen</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="relative flex min-h-[calc(100vh-10rem)] items-center justify-center overflow-hidden py-4">
       {/* Background glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="pointer-events-none absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal-blue/10 blur-[140px]" />
 
-      <div className="relative z-10 w-full max-w-lg">
+      <div className="relative z-10 w-full max-w-xl">
         {/* Header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600/10 border border-blue-500/20 mb-5">
-            <ShieldCheckIcon className="h-7 w-7 text-blue-400" />
+        <div className="mb-9 text-center">
+          <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10">
+            <ShieldCheckIcon className="h-6 w-6 text-primary" />
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Willkommen</h1>
-          <p className="text-sm text-gray-500 mt-2">Schliessen Sie den Onboarding-Workflow ab</p>
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-signal-blue">Customer onboarding</p>
+          <h1 className="text-3xl font-black uppercase tracking-[0.08em] text-foreground">Willkommen</h1>
+          <p className="mt-3 text-sm text-muted-foreground">Schliessen Sie den Onboarding-Workflow ab</p>
         </div>
 
         {/* Steps */}
-        <div className="flex items-center justify-center mb-10">
+        <div className="mb-9 flex items-center justify-center">
           <StepCircle number={1} label="Daten" active={step >= 1} done={step > 1} />
-          <div className={`w-16 h-[2px] mx-2 transition-colors duration-500 ${step > 1 ? 'bg-blue-500' : 'bg-white/10'}`} />
+          <div className={`mx-3 h-px w-16 transition-colors duration-500 ${step > 1 ? 'bg-primary' : 'bg-border/40'}`} />
           <StepCircle number={2} label="Passwort" active={step >= 2} done={false} />
         </div>
 
         {/* Card */}
-        <div className="bg-black/40 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-8 shadow-2xl shadow-blue-900/10">
+        <div className="rounded-2xl border border-border/20 bg-card p-6 shadow-2xl shadow-black/30 sm:p-8">
           {/* Step 1 */}
           {step === 1 && (
             <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
               <div>
-                <h2 className="text-lg font-semibold text-white">Kundendaten überprüfen</h2>
-                <p className="text-sm text-gray-500 mt-1">Sie können die Daten direkt bearbeiten</p>
+                <h2 className="text-lg font-semibold text-foreground">Kundendaten überprüfen</h2>
+                <p className="text-sm text-muted-foreground mt-1">Sie können die Daten direkt bearbeiten</p>
               </div>
 
               <div className="space-y-3.5">
@@ -184,7 +186,7 @@ export default function CustomerOnboardingPage() {
                     type="text"
                     value={formData.company_name}
                     onChange={(e) => handleChange('company_name', e.target.value)}
-                    className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                    className="input"
                   />
                 </Field>
 
@@ -193,7 +195,7 @@ export default function CustomerOnboardingPage() {
                     type="email"
                     value={formData.email}
                     onChange={(e) => handleChange('email', e.target.value)}
-                    className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                    className="input"
                   />
                 </Field>
 
@@ -202,7 +204,7 @@ export default function CustomerOnboardingPage() {
                     type="text"
                     value={formData.contact_person}
                     onChange={(e) => handleChange('contact_person', e.target.value)}
-                    className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                    className="input"
                   />
                 </Field>
 
@@ -212,7 +214,7 @@ export default function CustomerOnboardingPage() {
                     value={formData.phone}
                     onChange={(e) => handleChange('phone', e.target.value)}
                     placeholder="-"
-                    className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                    className="input"
                   />
                 </Field>
 
@@ -221,7 +223,7 @@ export default function CustomerOnboardingPage() {
                     type="text"
                     value={formData.street}
                     onChange={(e) => handleChange('street', e.target.value)}
-                    className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                    className="input"
                   />
                 </Field>
 
@@ -231,7 +233,7 @@ export default function CustomerOnboardingPage() {
                       type="text"
                       value={formData.postal_code}
                       onChange={(e) => handleChange('postal_code', e.target.value)}
-                      className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                      className="input"
                     />
                   </Field>
                   <Field icon={null} label="Stadt">
@@ -239,7 +241,7 @@ export default function CustomerOnboardingPage() {
                       type="text"
                       value={formData.city}
                       onChange={(e) => handleChange('city', e.target.value)}
-                      className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                      className="input"
                     />
                   </Field>
                   <Field icon={null} label="Land">
@@ -247,29 +249,29 @@ export default function CustomerOnboardingPage() {
                       type="text"
                       value={formData.country}
                       onChange={(e) => handleChange('country', e.target.value)}
-                      className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                      className="input"
                     />
                   </Field>
                 </div>
               </div>
 
               <label className="flex items-start gap-3 cursor-pointer group pt-1">
-                <div className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center transition-all duration-200 ${dataConfirmed ? 'bg-blue-600 border-blue-500' : 'border-white/20 bg-white/5 group-hover:border-blue-500/50'}`}>
+                <div className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-all duration-200 ${dataConfirmed ? 'border-primary bg-primary' : 'border-border/60 bg-white/[0.03] group-hover:border-primary/50'}`}>
                   {dataConfirmed && (
-                    <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="h-3 w-3 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   )}
                 </div>
                 <input type="checkbox" checked={dataConfirmed} onChange={(e) => setDataConfirmed(e.target.checked)} className="sr-only" />
-                <span className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors leading-relaxed">
+                <span className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors leading-relaxed">
                   Ich bestätige, dass meine Kundendaten vollständig und korrekt sind.
                 </span>
               </label>
 
               <button
                 onClick={handleConfirmData}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-semibold tracking-wide transition-all duration-200 hover:shadow-lg hover:shadow-blue-600/25 active:scale-[0.98]"
+                className="btn-primary w-full gap-2"
               >
                 Weiter <ArrowRightIcon className="h-4 w-4" />
               </button>
@@ -280,13 +282,13 @@ export default function CustomerOnboardingPage() {
           {step === 2 && (
             <form onSubmit={handleSubmit} className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
               <div>
-                <h2 className="text-lg font-semibold text-white">Passwort festlegen</h2>
-                <p className="text-sm text-gray-500 mt-1">Legen Sie ein sicheres Passwort für Ihr Konto fest</p>
+                <h2 className="text-lg font-semibold text-foreground">Passwort festlegen</h2>
+                <p className="text-sm text-muted-foreground mt-1">Legen Sie ein sicheres Passwort für Ihr Konto fest</p>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Neues Passwort</label>
+                  <label className="block text-xs text-muted-foreground uppercase tracking-wider mb-1.5">Neues Passwort</label>
                   <div className="relative">
                     <input
                       type={showPassword ? 'text' : 'password'}
@@ -295,9 +297,9 @@ export default function CustomerOnboardingPage() {
                       required
                       minLength={6}
                       placeholder="Mindestens 6 Zeichen"
-                      className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                      className="input pr-11"
                     />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground/80">
                       {showPassword ? <EyeSlashIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
                     </button>
                   </div>
@@ -305,7 +307,7 @@ export default function CustomerOnboardingPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-gray-500 uppercase tracking-wider mb-1.5">Passwort bestätigen</label>
+                  <label className="block text-xs text-muted-foreground uppercase tracking-wider mb-1.5">Passwort bestätigen</label>
                   <div className="relative">
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -314,9 +316,9 @@ export default function CustomerOnboardingPage() {
                       required
                       minLength={6}
                       placeholder="Passwort wiederholen"
-                      className="w-full bg-white/5 border border-white/[0.08] rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.15)] transition-all"
+                      className="input pr-11"
                     />
-                    <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+                    <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground/80">
                       {showConfirmPassword ? <EyeSlashIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
                     </button>
                   </div>
@@ -333,14 +335,14 @@ export default function CustomerOnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-white/10 text-gray-400 hover:text-white hover:border-white/20 rounded-xl text-sm font-medium transition-all active:scale-[0.98]"
+                  className="btn-outline flex-1 gap-2"
                 >
                   <ArrowLeftIcon className="h-4 w-4" /> Zurück
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || password.length < 6 || password !== confirmPassword}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-semibold tracking-wide transition-all hover:shadow-lg hover:shadow-blue-600/25 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="btn-primary flex-1 gap-2"
                 >
                   {submitting ? (
                     <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Wird gespeichert...</>
@@ -353,7 +355,7 @@ export default function CustomerOnboardingPage() {
           )}
         </div>
 
-        <p className="text-center text-xs text-gray-600 mt-8">Techno on the Block · Workspace</p>
+        <p className="text-center text-xs text-muted-foreground/60 mt-8">Techno on the Block · Workspace</p>
       </div>
     </div>
   );
@@ -362,10 +364,10 @@ export default function CustomerOnboardingPage() {
 function StepCircle({ number, label, active, done }: { number: number; label: string; active: boolean; done: boolean }) {
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-500 ${done ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' : active ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40' : 'bg-white/5 text-gray-600 border border-white/10'}`}>
-        {done ? <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg> : number}
+      <div className={`flex h-10 w-10 items-center justify-center rounded-full text-xs font-black transition-all duration-500 ${done ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20' : active ? 'border border-primary/40 bg-primary/10 text-primary' : 'border border-border/40 bg-white/[0.03] text-muted-foreground/50'}`}>
+        {done ? <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg> : number}
       </div>
-      <span className={`text-xs uppercase tracking-wider transition-colors ${active ? 'text-blue-400' : 'text-gray-600'}`}>{label}</span>
+      <span className={`text-[9px] font-bold uppercase tracking-[0.16em] transition-colors ${active ? 'text-primary' : 'text-muted-foreground/50'}`}>{label}</span>
     </div>
   );
 }
@@ -374,8 +376,8 @@ function Field({ icon, label, children }: { icon: React.ReactNode | null; label:
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-2">
-        {icon && <span className="text-blue-500/70">{icon}</span>}
-        <label className="text-[11px] text-gray-500 uppercase tracking-wider">{label}</label>
+        {icon && <span className="text-muted-foreground">{icon}</span>}
+        <label className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{label}</label>
       </div>
       {children}
     </div>
@@ -403,7 +405,7 @@ function PasswordStrength({ password }: { password: string }) {
           <div key={i} className={`flex-1 rounded-full transition-all ${i <= score + 1 ? level.color : 'bg-white/10'}`} />
         ))}
       </div>
-      <p className={`text-xs ${score >= 2 ? 'text-gray-500' : 'text-red-400'}`}>{level.label}</p>
+      <p className={`text-xs ${score >= 2 ? 'text-muted-foreground' : 'text-red-400'}`}>{level.label}</p>
     </div>
   );
 }

@@ -298,19 +298,19 @@ export default function PasswordsPage() {
   if (isLocked) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="bg-dark-800 border border-dark-500 p-10 max-w-md w-full text-center">
-          <LockClosedIcon className="mx-auto h-16 w-16 text-white mb-6" />
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight mb-2">
+        <div className="bg-card border border-border/30 p-10 max-w-md w-full text-center">
+          <LockClosedIcon className="mx-auto h-16 w-16 text-foreground mb-6" />
+          <h2 className="page-title text-3xl mb-2">
             Password Manager
           </h2>
-          <p className="text-sm text-gray-400 mb-8">
+          <p className="text-sm text-muted-foreground mb-8">
             Enter your PIN to access your passwords.
           </p>
 
           <div className="space-y-4">
             <input
               type="password"
-              className="input bg-dark-800 border-dark-500 text-white w-full text-center text-lg tracking-widest"
+              className="input bg-card border-border/30 text-foreground w-full text-center text-lg tracking-widest"
               placeholder="••••"
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
@@ -319,15 +319,15 @@ export default function PasswordsPage() {
             />
             <button
               onClick={handleUnlock}
-              className="w-full inline-flex items-center justify-center px-4 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="w-full inline-flex items-center justify-center px-4 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <ArrowRightIcon className="mr-2 h-5 w-5" />
               Unlock
             </button>
           </div>
 
-          <p className="mt-6 text-xs text-gray-500">
-            Default PIN: <span className="text-gray-300 font-mono">123</span>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Default PIN: <span className="text-foreground/80 font-mono">123</span>
           </p>
         </div>
       </div>
@@ -339,24 +339,24 @@ export default function PasswordsPage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Passwords
           </h2>
-          <p className="mt-1 text-sm text-gray-400">
+          <p className="mt-1 text-sm text-muted-foreground">
             Securely store and manage your passwords.
           </p>
         </div>
         <div className="mt-4 flex md:mt-0 md:ml-4 space-x-3">
           <button
             onClick={() => setSettingsOpen(true)}
-            className="inline-flex items-center px-4 py-2 border border-dark-500 text-gray-400 hover:border-white hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-border/30 text-muted-foreground hover:border-white hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             title="Change PIN"
           >
             <CogIcon className="h-5 w-5" />
           </button>
           <button
             onClick={() => openModal()}
-            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
           >
             <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
             Add Password
@@ -379,11 +379,11 @@ export default function PasswordsPage() {
       {/* Search */}
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-500" />
+          <MagnifyingGlassIcon className="h-5 w-5 text-muted-foreground" />
         </div>
         <input
           type="text"
-          className="input block w-full pl-10 bg-dark-800 border-dark-500 text-white"
+          className="input block w-full pl-10 bg-card border-border/30 text-foreground"
           placeholder="Search passwords..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -392,18 +392,18 @@ export default function PasswordsPage() {
 
       {/* Table */}
       {filteredEntries.length === 0 ? (
-        <div className="card bg-dark-800 border-dark-500">
+        <div className="card bg-card border-border/30">
           <div className="px-8 py-12 text-center">
-            <KeyIcon className="mx-auto h-12 w-12 text-gray-600" />
-            <h3 className="mt-4 text-lg font-medium text-white uppercase tracking-wider">
+            <KeyIcon className="mx-auto h-12 w-12 text-muted-foreground/60" />
+            <h3 className="mt-4 text-lg font-medium text-foreground uppercase tracking-wider">
               No passwords yet
             </h3>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-muted-foreground">
               Get started by adding your first password entry.
             </p>
             <button
               onClick={() => openModal()}
-              className="mt-6 inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+              className="mt-6 inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
             >
               <PlusIcon className="-ml-1 mr-2 h-5 w-5" />
               Add Password
@@ -411,43 +411,43 @@ export default function PasswordsPage() {
           </div>
         </div>
       ) : (
-        <div className="bg-dark-800 border border-dark-500 overflow-x-auto">
-          <table className="min-w-full divide-y divide-dark-500 whitespace-nowrap">
-            <thead className="bg-dark-700">
+        <div className="bg-card border border-border/30 overflow-x-auto">
+          <table className="min-w-full divide-y divide-border/20 whitespace-nowrap">
+            <thead className="bg-secondary">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                   Title
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                   Username
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                   Password
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                   URL
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-500">
+            <tbody className="divide-y divide-border/20">
               {filteredEntries.map((entry) => (
-                <tr key={entry.id} className="hover:bg-dark-700/50">
+                <tr key={entry.id} className="hover:bg-secondary/50">
                   <td className="px-6 py-5">
-                    <div className="text-sm font-medium text-white">
+                    <div className="text-sm font-medium text-foreground">
                       {entry.title}
                     </div>
                     {entry.notes && (
-                      <div className="text-xs text-gray-500 mt-1">
+                      <div className="text-xs text-muted-foreground mt-1">
                         {entry.notes}
                       </div>
                     )}
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex items-center space-x-2">
-                      <span className="text-sm text-gray-400">
+                      <span className="text-sm text-muted-foreground">
                         {entry.username || '-'}
                       </span>
                       {entry.username && (
@@ -455,7 +455,7 @@ export default function PasswordsPage() {
                           onClick={() =>
                             copyToClipboard(entry.username, 'Username')
                           }
-                          className="text-gray-500 hover:text-white"
+                          className="text-muted-foreground hover:text-foreground"
                           title="Copy username"
                         >
                           <ClipboardIcon className="h-4 w-4" />
@@ -465,14 +465,14 @@ export default function PasswordsPage() {
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex items-center space-x-2">
-                      <span className="text-sm text-gray-400 font-mono">
+                      <span className="text-sm text-muted-foreground font-mono">
                         {showPassword[entry.id]
                           ? entry.password
                           : '••••••••'}
                       </span>
                       <button
                         onClick={() => toggleShowPassword(entry.id)}
-                        className="text-gray-500 hover:text-white"
+                        className="text-muted-foreground hover:text-foreground"
                         title={showPassword[entry.id] ? 'Hide' : 'Show'}
                       >
                         {showPassword[entry.id] ? (
@@ -485,7 +485,7 @@ export default function PasswordsPage() {
                         onClick={() =>
                           copyToClipboard(entry.password, 'Password')
                         }
-                        className="text-gray-500 hover:text-white"
+                        className="text-muted-foreground hover:text-foreground"
                         title="Copy password"
                       >
                         <ClipboardIcon className="h-4 w-4" />
@@ -498,26 +498,26 @@ export default function PasswordsPage() {
                         href={entry.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-blue-400 hover:text-blue-300 underline"
+                        className="text-sm text-primary hover:text-accent underline"
                       >
                         {entry.url}
                       </a>
                     ) : (
-                      <span className="text-sm text-gray-500">-</span>
+                      <span className="text-sm text-muted-foreground">-</span>
                     )}
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex items-center space-x-3">
                       <button
                         onClick={() => openModal(entry)}
-                        className="text-gray-400 hover:text-white"
+                        className="text-muted-foreground hover:text-foreground"
                         title="Edit"
                       >
                         <PencilIcon className="h-5 w-5" />
                       </button>
                       <button
                         onClick={() => handleDelete(entry.id)}
-                        className="text-gray-400 hover:text-red-400"
+                        className="text-muted-foreground hover:text-red-400"
                         title="Delete"
                       >
                         <TrashIcon className="h-5 w-5" />
@@ -539,14 +539,14 @@ export default function PasswordsPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={closeModal}
             />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-2xl w-full p-8 max-h-[90vh] overflow-y-auto">
+            <div className="relative bg-card border border-border/30 max-w-2xl w-full p-8 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+                <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
                   {editingEntry ? 'Edit Password' : 'New Password'}
                 </h3>
                 <button
                   onClick={closeModal}
-                  className="text-gray-400 hover:text-white"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   <XMarkIcon className="h-6 w-6" />
                 </button>
@@ -557,7 +557,7 @@ export default function PasswordsPage() {
                   <label className="label">Title *</label>
                   <input
                     type="text"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={formData.title}
                     onChange={(e) =>
                       setFormData({ ...formData, title: e.target.value })
@@ -572,7 +572,7 @@ export default function PasswordsPage() {
                     <label className="label">Username</label>
                     <input
                       type="text"
-                      className="input bg-dark-800 border-dark-500 text-white w-full"
+                      className="input bg-card border-border/30 text-foreground w-full"
                       value={formData.username}
                       onChange={(e) =>
                         setFormData({ ...formData, username: e.target.value })
@@ -584,7 +584,7 @@ export default function PasswordsPage() {
                     <label className="label">Password *</label>
                     <input
                       type="text"
-                      className="input bg-dark-800 border-dark-500 text-white w-full font-mono"
+                      className="input bg-card border-border/30 text-foreground w-full font-mono"
                       value={formData.password}
                       onChange={(e) =>
                         setFormData({ ...formData, password: e.target.value })
@@ -599,7 +599,7 @@ export default function PasswordsPage() {
                   <label className="label">URL / Website</label>
                   <input
                     type="url"
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     value={formData.url}
                     onChange={(e) =>
                       setFormData({ ...formData, url: e.target.value })
@@ -611,7 +611,7 @@ export default function PasswordsPage() {
                 <div>
                   <label className="label">Notes</label>
                   <textarea
-                    className="input bg-dark-800 border-dark-500 text-white w-full"
+                    className="input bg-card border-border/30 text-foreground w-full"
                     rows={3}
                     value={formData.notes}
                     onChange={(e) =>
@@ -625,13 +625,13 @@ export default function PasswordsPage() {
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     {editingEntry ? 'Update' : 'Save'}
                   </button>
@@ -650,14 +650,14 @@ export default function PasswordsPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setSettingsOpen(false)}
             />
-            <div className="relative bg-dark-800 border border-dark-500 max-w-md w-full p-8">
+            <div className="relative bg-card border border-border/30 max-w-md w-full p-8">
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-lg font-medium text-white uppercase tracking-wider">
+                <h3 className="text-lg font-medium text-foreground uppercase tracking-wider">
                   Change PIN
                 </h3>
                 <button
                   onClick={() => setSettingsOpen(false)}
-                  className="text-gray-400 hover:text-white"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   <XMarkIcon className="h-6 w-6" />
                 </button>
@@ -668,7 +668,7 @@ export default function PasswordsPage() {
                   <label className="label">New PIN</label>
                   <input
                     type="password"
-                    className="input bg-dark-800 border-dark-500 text-white w-full text-center text-lg tracking-widest"
+                    className="input bg-card border-border/30 text-foreground w-full text-center text-lg tracking-widest"
                     value={newPin}
                     onChange={(e) => setNewPin(e.target.value)}
                     placeholder="••••"
@@ -678,7 +678,7 @@ export default function PasswordsPage() {
                   <label className="label">Confirm New PIN</label>
                   <input
                     type="password"
-                    className="input bg-dark-800 border-dark-500 text-white w-full text-center text-lg tracking-widest"
+                    className="input bg-card border-border/30 text-foreground w-full text-center text-lg tracking-widest"
                     value={confirmNewPin}
                     onChange={(e) => setConfirmNewPin(e.target.value)}
                     placeholder="••••"
@@ -689,14 +689,14 @@ export default function PasswordsPage() {
                   <button
                     type="button"
                     onClick={() => setSettingsOpen(false)}
-                    className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={handleChangePin}
-                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
+                    className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider"
                   >
                     Update PIN
                   </button>

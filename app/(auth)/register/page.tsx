@@ -50,31 +50,20 @@ export default function RegisterPage() {
   };
 
   return (
-    <>
-      <div className="text-center mb-10">
-        <Link href="/" className="block">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/20 mb-5">
-            <svg className="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
-            </svg>
+    <div className="animate-fade-in-up">
+      <div className="card-glass">
+        <div className="border-b border-border/20 p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-4">
+            <p className="eyebrow"><span className="text-accent">02</span> / New membership</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Register</span>
           </div>
-          <div className="text-xl font-bold tracking-wide text-blue-400">Techno on the Block</div>
-          <div className="text-sm font-medium text-gray-500 uppercase tracking-widest mt-1">Workspace</div>
-        </Link>
-      </div>
-
-      <div className="card-glass p-8">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold uppercase tracking-wider mb-2">Create Account</h2>
-          <p className="text-gray-400 text-sm">
-            Or{' '}
-            <Link href="/login" className="text-white hover:text-gray-300 underline underline-offset-4">
-              sign in to existing account
-            </Link>
+          <h1 className="auth-title mt-6 text-3xl sm:text-4xl">Create account</h1>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">
+            Set up your credentials for the Techno on the Block workspace.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-8">
           <div>
             <label htmlFor="email" className="label">Email Address</label>
             <input
@@ -103,6 +92,9 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+              Minimum 6 characters
+            </p>
           </div>
 
           <div>
@@ -123,12 +115,20 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full"
+            className="btn-primary group w-full"
           >
-            {loading ? 'Creating account...' : 'Create Account'}
+            <span>{loading ? 'Creating account...' : 'Create Account'}</span>
+            {!loading && <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>}
           </button>
         </form>
       </div>
-    </>
+
+      <p className="mt-6 text-center text-xs text-muted-foreground">
+        Already registered?{' '}
+        <Link href="/login" className="font-semibold text-foreground underline-offset-4 hover:underline">
+          Sign in to existing account
+        </Link>
+      </p>
+    </div>
   );
 }

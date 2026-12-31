@@ -268,8 +268,8 @@ export default function EditInvoicePage() {
   if (!invoice) {
     return (
       <div className="text-center py-16">
-        <p className="text-gray-400">Invoice not found.</p>
-        <Link href="/invoices" className="text-blue-400 hover:text-blue-300 mt-2 inline-block">
+        <p className="text-muted-foreground">Invoice not found.</p>
+        <Link href="/invoices" className="text-primary hover:text-accent mt-2 inline-block">
           Back to Invoices
         </Link>
       </div>
@@ -284,11 +284,11 @@ export default function EditInvoicePage() {
       {/* Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <Link href={`/invoices/${params.id}`} className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-2">
+          <Link href={`/invoices/${params.id}`} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
             <ArrowLeftIcon className="mr-1 h-4 w-4" />
             Back to Invoice
           </Link>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="page-title text-3xl">
             Edit Invoice {invoice.invoice_number}
           </h2>
         </div>
@@ -296,9 +296,9 @@ export default function EditInvoicePage() {
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Invoice Info */}
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body space-y-6">
-            <h3 className="text-lg font-medium text-white">Invoice Information</h3>
+            <h3 className="text-lg font-medium text-foreground">Invoice Information</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div>
                 <label className="label">Invoice Date *</label>
@@ -327,11 +327,11 @@ export default function EditInvoicePage() {
                   value={formData.status}
                   onChange={(e) => handleChange('status', e.target.value)}
                 >
-                  <option value="created" className="bg-dark-800">Created</option>
-                  <option value="sent" className="bg-dark-800">Sent</option>
-                  <option value="paid" className="bg-dark-800">Paid</option>
-                  <option value="overdue" className="bg-dark-800">Overdue</option>
-                  <option value="cancelled" className="bg-dark-800">Cancelled</option>
+                  <option value="created" className="bg-card">Created</option>
+                  <option value="sent" className="bg-card">Sent</option>
+                  <option value="paid" className="bg-card">Paid</option>
+                  <option value="overdue" className="bg-card">Overdue</option>
+                  <option value="cancelled" className="bg-card">Cancelled</option>
                 </select>
               </div>
               <div>
@@ -341,15 +341,15 @@ export default function EditInvoicePage() {
                   value={formData.dj_id}
                   onChange={(e) => handleChange('dj_id', e.target.value)}
                 >
-                  <option value="" className="bg-dark-800">No DJ assigned...</option>
+                  <option value="" className="bg-card">No DJ assigned...</option>
                   {djs.map((dj) => (
-                    <option key={dj.id} value={dj.id} className="bg-dark-800">
+                    <option key={dj.id} value={dj.id} className="bg-card">
                       {dj.name} {dj.dj_code ? `(${dj.dj_code})` : ''}
                     </option>
                   ))}
                 </select>
                 {selectedDJ && (
-                  <p className="mt-1 text-xs text-gray-400">{selectedDJ.email || 'No email'}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{selectedDJ.email || 'No email'}</p>
                 )}
               </div>
               <div>
@@ -360,7 +360,7 @@ export default function EditInvoicePage() {
                   onChange={(e) => handleChange('tax_type', e.target.value as TaxType)}
                 >
                   {TAX_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value} className="bg-dark-800">
+                    <option key={opt.value} value={opt.value} className="bg-card">
                       {opt.label}
                     </option>
                   ))}
@@ -374,7 +374,7 @@ export default function EditInvoicePage() {
                   onChange={(e) => handleChange('currency', e.target.value as 'EUR' | 'CHF')}
                 >
                   {CURRENCIES.map((c) => (
-                    <option key={c.value} value={c.value} className="bg-dark-800">
+                    <option key={c.value} value={c.value} className="bg-card">
                       {c.label}
                     </option>
                   ))}
@@ -384,11 +384,11 @@ export default function EditInvoicePage() {
                 <label className="flex items-center space-x-3 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="h-5 w-5 rounded border-dark-500 bg-dark-800 text-white focus:ring-white"
+                    className="h-5 w-5 rounded border-border/30 bg-card text-foreground focus:ring-white"
                     checked={formData.ahv_waiver}
                     onChange={(e) => handleChange('ahv_waiver', e.target.checked)}
                   />
-                  <span className="text-sm text-gray-300">AHV Verzicht</span>
+                  <span className="text-sm text-foreground/80">AHV Verzicht</span>
                 </label>
               </div>
             </div>
@@ -417,14 +417,14 @@ export default function EditInvoicePage() {
         </div>
 
         {/* Items */}
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body space-y-6">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium text-white">Items</h3>
+              <h3 className="text-lg font-medium text-foreground">Items</h3>
               <button
                 type="button"
                 onClick={addItem}
-                className="inline-flex items-center px-3 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
+                className="inline-flex items-center px-3 py-2 border border-white/30 text-foreground hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider"
               >
                 <PlusIcon className="-ml-1 mr-2 h-4 w-4" />
                 Add Item
@@ -432,14 +432,14 @@ export default function EditInvoicePage() {
             </div>
 
             {items.map((item, index) => (
-              <div key={index} className="p-4 border border-dark-500 rounded-sm space-y-4">
+              <div key={index} className="p-4 border border-border/30 rounded-sm space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="flex-1 grid grid-cols-1 gap-4 sm:grid-cols-12">
                     <div className="sm:col-span-3">
                       <label className="label">Description</label>
                       <input
                         type="text"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.description}
                         onChange={(e) => handleItemChange(index, 'description', e.target.value)}
                         placeholder="Item description"
@@ -449,7 +449,7 @@ export default function EditInvoicePage() {
                       <label className="label">Service Date</label>
                       <input
                         type="date"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.service_date || ''}
                         onChange={(e) => handleItemChange(index, 'service_date', e.target.value)}
                       />
@@ -457,12 +457,12 @@ export default function EditInvoicePage() {
                     <div className="sm:col-span-2">
                       <label className="label">Unit</label>
                       <select
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.unit || 'piece'}
                         onChange={(e) => handleItemChange(index, 'unit', e.target.value)}
                       >
                         {PRODUCT_UNITS.map((unit) => (
-                          <option key={unit.value} value={unit.value} className="bg-dark-800">
+                          <option key={unit.value} value={unit.value} className="bg-card">
                             {unit.label}
                           </option>
                         ))}
@@ -474,7 +474,7 @@ export default function EditInvoicePage() {
                         type="number"
                         min="0"
                         step="0.01"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.quantity}
                         onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
                       />
@@ -485,15 +485,15 @@ export default function EditInvoicePage() {
                         type="number"
                         min="0"
                         step="0.01"
-                        className="input bg-dark-800 border-dark-500 text-white"
+                        className="input bg-card border-border/30 text-foreground"
                         value={item.price}
                         onChange={(e) => handleItemChange(index, 'price', e.target.value)}
                       />
                     </div>
                     <div className="sm:col-span-2 flex items-end">
                       <div className="text-right w-full pb-3">
-                        <p className="text-sm text-gray-400">Total</p>
-                        <p className="text-lg font-medium text-white">
+                        <p className="text-sm text-muted-foreground">Total</p>
+                        <p className="text-lg font-medium text-foreground">
                           {item.total.toFixed(2)} {formData.currency}
                         </p>
                       </div>
@@ -512,22 +512,22 @@ export default function EditInvoicePage() {
             ))}
 
             {items.length === 0 && (
-              <p className="text-gray-500 text-center py-4">No items. Click "Add Item" to add one.</p>
+              <p className="text-muted-foreground text-center py-4">No items. Click &quot;Add Item&quot; to add one.</p>
             )}
           </div>
         </div>
 
         {/* Totals */}
-        <div className="card bg-dark-800">
+        <div className="card bg-card">
           <div className="card-body">
             <div className="space-y-2 text-right">
-              <p className="text-gray-400">
-                Subtotal: <span className="text-white font-medium">{subtotal.toFixed(2)} {formData.currency}</span>
+              <p className="text-muted-foreground">
+                Subtotal: <span className="text-foreground font-medium">{subtotal.toFixed(2)} {formData.currency}</span>
               </p>
-              <p className="text-gray-400">
-                Tax ({taxOption?.rate || 0}%): <span className="text-white font-medium">{tax.toFixed(2)} {formData.currency}</span>
+              <p className="text-muted-foreground">
+                Tax ({taxOption?.rate || 0}%): <span className="text-foreground font-medium">{tax.toFixed(2)} {formData.currency}</span>
               </p>
-              <p className="text-xl font-bold text-white">
+              <p className="text-xl font-bold text-foreground">
                 Total: {total.toFixed(2)} {formData.currency}
               </p>
             </div>
@@ -538,14 +538,14 @@ export default function EditInvoicePage() {
         <div className="flex justify-end space-x-4">
           <Link
             href={`/invoices/${params.id}`}
-            className="px-6 py-3 border border-dark-500 text-gray-300 hover:text-white hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
+            className="px-6 py-3 border border-border/30 text-foreground/80 hover:text-foreground hover:border-white transition-colors text-sm font-medium uppercase tracking-wider"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="px-6 py-3 border border-white bg-white text-black hover:bg-transparent hover:text-foreground transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Update Invoice'}
           </button>

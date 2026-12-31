@@ -158,7 +158,7 @@ export default function MaterialPage() {
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#d0ff59] border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
   }
@@ -167,78 +167,78 @@ export default function MaterialPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/personal" className="rounded-lg bg-[#1a1a1a] p-2 text-gray-400 hover:text-white">
+          <Link href="/personal" className="rounded-lg bg-card p-2 text-muted-foreground hover:text-foreground">
             <ArrowLeftIcon className="h-5 w-5" />
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-white">Materialverwaltung</h1>
-            <p className="text-sm text-gray-400">Materialien erfassen, ausgeben und verfolgen</p>
+            <h1 className="page-title text-3xl">Materialverwaltung</h1>
+            <p className="text-sm text-muted-foreground">Materialien erfassen, ausgeben und verfolgen</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <button onClick={() => setShowAssignForm(true)}
-            className="flex items-center gap-2 rounded-lg bg-[#d0ff59] px-4 py-2 text-sm font-medium text-black hover:opacity-90">
+            className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-black hover:opacity-90">
             <PlusIcon className="h-4 w-4" /> Ausgabe erfassen
           </button>
           <button onClick={() => setShowMaterialForm(true)}
-            className="flex items-center gap-2 rounded-lg border border-[#d0ff59] px-4 py-2 text-sm font-medium text-[#d0ff59] hover:bg-[#d0ff59]/10">
+            className="flex items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10">
             <PlusIcon className="h-4 w-4" /> Material
           </button>
         </div>
       </div>
 
       {/* Digital List Generator */}
-      <div className="rounded-xl bg-[#1a1a1a] p-4">
-        <h3 className="text-sm font-medium text-white">Materialliste erstellen</h3>
-        <p className="mb-3 mt-1 text-sm text-gray-400">Mitarbeiter und offene Materialausgaben werden automatisch übernommen.</p>
+      <div className="rounded-xl bg-card p-4">
+        <h3 className="text-sm font-medium text-foreground">Materialliste erstellen</h3>
+        <p className="mb-3 mt-1 text-sm text-muted-foreground">Mitarbeiter und offene Materialausgaben werden automatisch übernommen.</p>
         <form onSubmit={handleCreateList} className="flex flex-wrap items-end gap-3">
           <div>
-            <label className="mb-1 block text-xs text-gray-400">Event Name</label>
+            <label className="mb-1 block text-xs text-muted-foreground">Event Name</label>
             <input type="text" value={pdfEvent} onChange={(e) => setPdfEvent(e.target.value)}
               placeholder="z.B. Outdoor Basel" required
-              className="w-48 rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-[#d0ff59] focus:outline-none" />
+              className="w-48 rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none" />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-gray-400">Datum</label>
+            <label className="mb-1 block text-xs text-muted-foreground">Datum</label>
             <input type="date" value={pdfDate} onChange={(e) => setPdfDate(e.target.value)} required
-              className="w-40 rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+              className="w-40 rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
           </div>
           <button type="submit" disabled={creatingList}
-            className="flex items-center gap-2 rounded-lg bg-[#d0ff59] px-4 py-2 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50">
+            className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50">
             <PlusIcon className="h-4 w-4" /> {creatingList ? 'Wird erstellt...' : 'Digitale Liste erstellen'}
           </button>
           <button type="button" onClick={downloadMaterialList}
-            className="flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-white hover:bg-white hover:text-black">
+            className="flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-foreground hover:bg-white hover:text-black">
             <DocumentArrowDownIcon className="h-4 w-4" /> Leere PDF
           </button>
         </form>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-white/10 bg-[#1a1a1a]">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+      <section className="overflow-hidden rounded-xl border border-border/30 bg-card">
+        <div className="flex items-center justify-between border-b border-border/30 px-4 py-3">
           <div>
-            <h3 className="text-sm font-medium text-white">Angelegte Materiallisten</h3>
-            <p className="mt-1 text-xs text-gray-400">Digitale Liste öffnen, ausfüllen und als PDF exportieren.</p>
+            <h3 className="text-sm font-medium text-foreground">Angelegte Materiallisten</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Digitale Liste öffnen, ausfüllen und als PDF exportieren.</p>
           </div>
-          <span className="text-sm text-gray-500">{materialLists.length}</span>
+          <span className="text-sm text-muted-foreground">{materialLists.length}</span>
         </div>
         {materialLists.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-500">Noch keine Materialliste angelegt.</div>
+          <div className="p-8 text-center text-sm text-muted-foreground">Noch keine Materialliste angelegt.</div>
         ) : (
           <div className="divide-y divide-white/5">
             {materialLists.map((list) => (
               <div key={list.id} className="flex flex-wrap items-center gap-3 px-4 py-3 hover:bg-white/5">
                 <div className="min-w-0 flex-1">
-                  <Link href={`/personal/material/${list.id}`} className="font-medium text-white hover:underline">{list.event_name}</Link>
-                  <p className="mt-1 text-sm text-gray-400">{new Date(`${list.event_date}T12:00:00`).toLocaleDateString('de-DE')}</p>
+                  <Link href={`/personal/material/${list.id}`} className="font-medium text-foreground hover:underline">{list.event_name}</Link>
+                  <p className="mt-1 text-sm text-muted-foreground">{new Date(`${list.event_date}T12:00:00`).toLocaleDateString('de-DE')}</p>
                 </div>
                 <Link href={`/personal/material/${list.id}`}
-                  className="rounded-lg border border-white/20 px-4 py-2 text-sm text-white hover:bg-white hover:text-black">Öffnen</Link>
+                  className="rounded-lg border border-white/20 px-4 py-2 text-sm text-foreground hover:bg-white hover:text-black">Öffnen</Link>
                 <a href={`/api/personal/material-list/pdf?list=${list.id}`} target="_blank" rel="noreferrer"
-                  className="p-2 text-gray-400 hover:text-white" title="PDF herunterladen">
+                  className="p-2 text-muted-foreground hover:text-foreground" title="PDF herunterladen">
                   <DocumentArrowDownIcon className="h-5 w-5" />
                 </a>
-                <button onClick={() => handleDeleteList(list.id)} className="p-2 text-gray-600 hover:text-red-400" title="Liste löschen">
+                <button onClick={() => handleDeleteList(list.id)} className="p-2 text-muted-foreground/60 hover:text-red-400" title="Liste löschen">
                   <TrashIcon className="h-4 w-4" />
                 </button>
               </div>
@@ -248,13 +248,13 @@ export default function MaterialPage() {
       </section>
 
       {/* Tabs */}
-      <div className="flex gap-1 rounded-lg bg-[#1a1a1a] p-1">
+      <div className="flex gap-1 rounded-lg bg-card p-1">
         <button onClick={() => setActiveTab('materials')}
-          className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'materials' ? 'bg-[#d0ff59] text-black' : 'text-gray-400 hover:text-white'}`}>
+          className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'materials' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-foreground'}`}>
           Materialien ({materials.length})
         </button>
         <button onClick={() => setActiveTab('assignments')}
-          className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'assignments' ? 'bg-[#d0ff59] text-black' : 'text-gray-400 hover:text-white'}`}>
+          className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'assignments' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-foreground'}`}>
           Ausgaben ({openAssignments.length} offen)
         </button>
       </div>
@@ -263,11 +263,11 @@ export default function MaterialPage() {
       {activeTab === 'materials' && (
         <div className="rounded-xl border border-white/5">
           {materials.length === 0 ? (
-            <div className="p-8 text-center text-gray-500">Keine Materialien vorhanden</div>
+            <div className="p-8 text-center text-muted-foreground">Keine Materialien vorhanden</div>
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="border-b border-white/5 text-left text-xs text-gray-400">
+                <tr className="border-b border-white/5 text-left text-xs text-muted-foreground">
                   <th className="px-4 py-3">Name</th>
                   <th className="px-4 py-3">Beschreibung</th>
                   <th className="px-4 py-3">Bestand</th>
@@ -276,12 +276,12 @@ export default function MaterialPage() {
               </thead>
               <tbody>
                 {materials.map((m) => (
-                  <tr key={m.id} className="border-b border-white/5 text-sm text-white hover:bg-white/5">
+                  <tr key={m.id} className="border-b border-white/5 text-sm text-foreground hover:bg-white/5">
                     <td className="px-4 py-3 font-medium">{m.name}</td>
-                    <td className="px-4 py-3 text-gray-400">{m.description || '-'}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{m.description || '-'}</td>
                     <td className="px-4 py-3">{m.quantity} {m.unit}</td>
                     <td className="px-4 py-3 text-right">
-                      <button onClick={() => handleDeleteMaterial(m.id)} className="text-gray-500 hover:text-red-400">
+                      <button onClick={() => handleDeleteMaterial(m.id)} className="text-muted-foreground hover:text-red-400">
                         <TrashIcon className="h-4 w-4" />
                       </button>
                     </td>
@@ -297,11 +297,11 @@ export default function MaterialPage() {
       {activeTab === 'assignments' && (
         <div className="rounded-xl border border-white/5">
           {assignments.length === 0 ? (
-            <div className="p-8 text-center text-gray-500">Keine Ausgaben erfasst</div>
+            <div className="p-8 text-center text-muted-foreground">Keine Ausgaben erfasst</div>
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="border-b border-white/5 text-left text-xs text-gray-400">
+                <tr className="border-b border-white/5 text-left text-xs text-muted-foreground">
                   <th className="px-4 py-3">Mitarbeiter</th>
                   <th className="px-4 py-3">Material</th>
                   <th className="px-4 py-3">Menge</th>
@@ -312,11 +312,11 @@ export default function MaterialPage() {
               </thead>
               <tbody>
                 {assignments.map((a) => (
-                  <tr key={a.id} className="border-b border-white/5 text-sm text-white hover:bg-white/5">
+                  <tr key={a.id} className="border-b border-white/5 text-sm text-foreground hover:bg-white/5">
                     <td className="px-4 py-3">{a.employee?.last_name}, {a.employee?.first_name}</td>
                     <td className="px-4 py-3">{a.material?.name}</td>
                     <td className="px-4 py-3">{a.quantity} {a.material?.unit}</td>
-                    <td className="px-4 py-3 text-gray-400">{new Date(a.issued_at).toLocaleDateString('de-DE')}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{new Date(a.issued_at).toLocaleDateString('de-DE')}</td>
                     <td className="px-4 py-3">
                       {a.returned_at ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-green-500/10 px-2 py-0.5 text-xs text-green-400">
@@ -347,36 +347,36 @@ export default function MaterialPage() {
       {/* Add Material Modal */}
       {showMaterialForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#1a1a1a] p-6">
-            <h3 className="mb-4 text-lg font-medium text-white">Material hinzufuegen</h3>
+          <div className="w-full max-w-md rounded-xl bg-card p-6">
+            <h3 className="mb-4 text-lg font-medium text-foreground">Material hinzufuegen</h3>
             <form onSubmit={handleAddMaterial} className="space-y-4">
               <div>
-                <label className="mb-1 block text-sm text-gray-400">Name</label>
+                <label className="mb-1 block text-sm text-muted-foreground">Name</label>
                 <input type="text" value={matName} onChange={(e) => setMatName(e.target.value)} required
-                  className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+                  className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
               </div>
               <div>
-                <label className="mb-1 block text-sm text-gray-400">Beschreibung</label>
+                <label className="mb-1 block text-sm text-muted-foreground">Beschreibung</label>
                 <input type="text" value={matDesc} onChange={(e) => setMatDesc(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+                  className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
               </div>
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className="mb-1 block text-sm text-gray-400">Bestand</label>
+                  <label className="mb-1 block text-sm text-muted-foreground">Bestand</label>
                   <input type="number" min={0} value={matQty} onChange={(e) => setMatQty(parseInt(e.target.value) || 0)}
-                    className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+                    className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
                 </div>
                 <div className="flex-1">
-                  <label className="mb-1 block text-sm text-gray-400">Einheit</label>
+                  <label className="mb-1 block text-sm text-muted-foreground">Einheit</label>
                   <input type="text" value={matUnit} onChange={(e) => setMatUnit(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+                    className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <button type="button" onClick={() => setShowMaterialForm(false)}
-                  className="rounded-lg px-4 py-2 text-sm text-gray-400 hover:text-white">Abbrechen</button>
+                  className="rounded-lg px-4 py-2 text-sm text-muted-foreground hover:text-foreground">Abbrechen</button>
                 <button type="submit"
-                  className="rounded-lg bg-[#d0ff59] px-4 py-2 text-sm font-medium text-black hover:opacity-90">Speichern</button>
+                  className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-black hover:opacity-90">Speichern</button>
               </div>
             </form>
           </div>
@@ -386,13 +386,13 @@ export default function MaterialPage() {
       {/* Assign Material Modal */}
       {showAssignForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#1a1a1a] p-6">
-            <h3 className="mb-4 text-lg font-medium text-white">Material ausgeben</h3>
+          <div className="w-full max-w-md rounded-xl bg-card p-6">
+            <h3 className="mb-4 text-lg font-medium text-foreground">Material ausgeben</h3>
             <form onSubmit={handleAssign} className="space-y-4">
               <div>
-                <label className="mb-1 block text-sm text-gray-400">Material</label>
+                <label className="mb-1 block text-sm text-muted-foreground">Material</label>
                 <select value={assignMaterialId} onChange={(e) => setAssignMaterialId(e.target.value)} required
-                  className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none">
+                  className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none">
                   <option value="">Bitte waehlen</option>
                   {materials.map((m) => (
                     <option key={m.id} value={m.id}>{m.name} ({m.quantity} {m.unit})</option>
@@ -400,9 +400,9 @@ export default function MaterialPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-sm text-gray-400">Mitarbeiter</label>
+                <label className="mb-1 block text-sm text-muted-foreground">Mitarbeiter</label>
                 <select value={assignEmployeeId} onChange={(e) => setAssignEmployeeId(e.target.value)} required
-                  className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none">
+                  className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none">
                   <option value="">Bitte waehlen</option>
                   {employees.map((e) => (
                     <option key={e.id} value={e.id}>{e.last_name}, {e.first_name}</option>
@@ -410,20 +410,20 @@ export default function MaterialPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-sm text-gray-400">Menge</label>
+                <label className="mb-1 block text-sm text-muted-foreground">Menge</label>
                 <input type="number" min={1} value={assignQty} onChange={(e) => setAssignQty(parseInt(e.target.value) || 1)}
-                  className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+                  className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
               </div>
               <div>
-                <label className="mb-1 block text-sm text-gray-400">Notizen</label>
+                <label className="mb-1 block text-sm text-muted-foreground">Notizen</label>
                 <input type="text" value={assignNotes} onChange={(e) => setAssignNotes(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2 text-sm text-white focus:border-[#d0ff59] focus:outline-none" />
+                  className="w-full rounded-lg border border-border/30 bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none" />
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <button type="button" onClick={() => setShowAssignForm(false)}
-                  className="rounded-lg px-4 py-2 text-sm text-gray-400 hover:text-white">Abbrechen</button>
+                  className="rounded-lg px-4 py-2 text-sm text-muted-foreground hover:text-foreground">Abbrechen</button>
                 <button type="submit"
-                  className="rounded-lg bg-[#d0ff59] px-4 py-2 text-sm font-medium text-black hover:opacity-90">Ausgeben</button>
+                  className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-black hover:opacity-90">Ausgeben</button>
               </div>
             </form>
           </div>
