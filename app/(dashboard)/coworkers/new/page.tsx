@@ -6,6 +6,7 @@ import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { createClient } from '@/lib/supabase/client';
 import { COUNTRIES } from '@/lib/utils/helpers';
+import { validateQrIban } from '@/lib/iban';
 
 export default function NewCompanyPage() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function NewCompanyPage() {
     vat_id: '',
     bank_name: '',
     iban: '',
+    qr_iban: '',
     bic: '',
   });
 
@@ -59,6 +61,15 @@ export default function NewCompanyPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (formData.qr_iban) {
+      const result = validateQrIban(formData.qr_iban);
+      if (!result.valid) {
+        toast.error(`Invalid QR-IBAN: ${result.error}`);
+        return;
+      }
+    }
+
     setLoading(true);
 
     try {
@@ -318,6 +329,22 @@ export default function NewCompanyPage() {
                   value={formData.iban}
                   onChange={handleChange}
                 />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="qr_iban" className="label">
+                  QR-IBAN (optional)
+                </label>
+                <input
+                  type="text"
+                  name="qr_iban"
+                  id="qr_iban"
+                  className="input"
+                  value={formData.qr_iban}
+                  onChange={handleChange}
+                  placeholder="CHxx 3xxx xxxx xxxx xxxx x"
+                />
+                <p className="mt-1 text-xs text-gray-500">If empty, the existing payment information page is used.</p>
               </div>
 
               <div>

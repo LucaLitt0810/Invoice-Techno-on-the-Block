@@ -24,6 +24,7 @@ export interface Database {
           vat_id: string | null
           bank_name: string | null
           iban: string | null
+          qr_iban: string | null
           bic: string | null
           logo_url: string | null
           created_at: string
@@ -43,6 +44,7 @@ export interface Database {
           vat_id?: string | null
           bank_name?: string | null
           iban?: string | null
+          qr_iban?: string | null
           bic?: string | null
           logo_url?: string | null
           created_at?: string
@@ -62,6 +64,7 @@ export interface Database {
           vat_id?: string | null
           bank_name?: string | null
           iban?: string | null
+          qr_iban?: string | null
           bic?: string | null
           logo_url?: string | null
           created_at?: string

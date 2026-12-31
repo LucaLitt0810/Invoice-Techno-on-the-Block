@@ -1,4 +1,5 @@
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { PDFDocument, PDFPage, PDFFont, StandardFonts, rgb } from 'pdf-lib';
+import { drawSwissQrBillOnPage, isQrIban } from './swiss-qr-bill';
 
 export async function generateInvoicePdf(invoice: any): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
@@ -198,9 +199,158 @@ export async function generateInvoicePdf(invoice: any): Promise<Uint8Array> {
   y -= 12;
   page1.drawText('Payment information on next page', { x: 50, y, size: 8, font });
 
-  // Page 2 - Payment Information
+  // Page 2 - QR bill or legacy payment information
   const page2 = pdfDoc.addPage([595.28, 841.89]);
+  const qrIban = invoice.company?.qr_iban;
 
+  if (qrIban && isQrIban(qrIban)) {
+    await drawQrPaymentPage(page2, pdfDoc, invoice, font, fontBold, currency);
+  } else {
+    drawLegacyPaymentPage(page2, invoice, font, fontBold, currency, formatNumber);
+  }
+
+  return await pdfDoc.save();
+}
+
+async function drawQrPaymentPage(
+  page2: PDFPage,
+  pdfDoc: PDFDocument,
+  invoice: any,
+  font: PDFFont,
+  fontBold: PDFFont,
+  currency: string
+) {
+  const mm2pt = (mm: number) => mm * 2.83465;
+  const margin = 55;
+  const { width, height } = page2.getSize();
+  const black = rgb(0, 0, 0);
+  const gray = rgb(0.4, 0.4, 0.4);
+  const darkGray = rgb(0.2, 0.2, 0.2);
+  const company = invoice.company || {};
+  const customer = invoice.customer || {};
+
+  page2.drawText(company.name || '', {
+    x: margin,
+    y: height - margin,
+    size: 14,
+    font: fontBold,
+    color: black,
+  });
+  page2.drawText('Zahlteil / QR-Rechnung', {
+    x: margin,
+    y: height - margin - 22,
+    size: 11,
+    font: fontBold,
+    color: darkGray,
+  });
+  page2.drawText(`Rechnung ${invoice.invoice_number}`, {
+    x: width - margin - 200,
+    y: height - margin - 22,
+    size: 10,
+    font,
+    color: gray,
+  });
+
+  const qrBillY = mm2pt(35);
+  try {
+    const qrError = await drawSwissQrBillOnPage(page2, pdfDoc, 0, qrBillY, {
+      creditor: {
+        name: company.name || '',
+        address: company.street || '',
+        postalCode: company.postal_code || '',
+        city: company.city || '',
+        country: company.country || 'CH',
+      },
+      debtor: customer.company_name || customer.email
+        ? {
+            name: customer.company_name || customer.email || '',
+            address: customer.street || '',
+            postalCode: customer.postal_code || '',
+            city: customer.city || '',
+            country: customer.country || 'CH',
+          }
+        : undefined,
+      amount: invoice.total,
+      currency,
+      iban: company.qr_iban,
+      isQrIban: true,
+      reference: invoice.invoice_number,
+      additionalInformation: `Rechnung ${invoice.invoice_number}`,
+    });
+
+    if (qrError) {
+      console.error('[QR-Bill] generation failed:', qrError);
+      page2.drawText('Hinweis: QR-Zahlschein konnte nicht erzeugt werden.', {
+        x: margin,
+        y: qrBillY + mm2pt(110),
+        size: 9,
+        font: fontBold,
+        color: rgb(0.8, 0.2, 0.2),
+      });
+      page2.drawText(qrError, {
+        x: margin,
+        y: qrBillY + mm2pt(100),
+        size: 8,
+        font,
+        color: rgb(0.5, 0.5, 0.5),
+      });
+    }
+  } catch (err) {
+    console.error('[QR-Bill] unexpected error:', err);
+  }
+
+  const footerLeft = [
+    company.name,
+    [company.street, `${company.postal_code || ''} ${company.city || ''}`.trim()].filter(Boolean).join(', '),
+    company.vat_id || company.tax_number ? `UID: ${company.vat_id || company.tax_number}` : undefined,
+  ].filter(Boolean) as string[];
+
+  const footerMiddle = [
+    company.phone ? `Telefon: ${company.phone}` : undefined,
+    company.email ? `E-Mail: ${company.email}` : undefined,
+  ].filter(Boolean) as string[];
+
+  const footerRight = [
+    company.bank_name,
+    company.bic ? `BIC: ${company.bic}` : undefined,
+    company.iban ? `IBAN: ${company.iban}` : undefined,
+  ].filter(Boolean) as string[];
+
+  const footerY = mm2pt(8);
+  page2.drawLine({
+    start: { x: margin, y: footerY + mm2pt(22) },
+    end: { x: width - margin, y: footerY + mm2pt(22) },
+    thickness: 0.5,
+    color: gray,
+  });
+
+  let fy = footerY + mm2pt(14);
+  for (const line of footerLeft) {
+    page2.drawText(line, { x: margin, y: fy, size: 8, font, color: gray });
+    fy -= 11;
+  }
+
+  fy = footerY + mm2pt(14);
+  for (const line of footerMiddle) {
+    page2.drawText(line, { x: margin + 170, y: fy, size: 8, font, color: gray });
+    fy -= 11;
+  }
+
+  fy = footerY + mm2pt(14);
+  for (const line of footerRight) {
+    page2.drawText(line, { x: width - margin - 150, y: fy, size: 8, font, color: gray });
+    fy -= 11;
+  }
+}
+
+function drawLegacyPaymentPage(
+  page2: PDFPage,
+  invoice: any,
+  font: PDFFont,
+  fontBold: PDFFont,
+  currency: string,
+  formatNumber: (num: number) => string
+) {
   page2.drawText('Techno on the Block', { x: 50, y: 780, size: 14, font: fontBold });
   page2.drawText('Invoice Center', { x: 50, y: 765, size: 10, font });
 
@@ -278,6 +428,4 @@ export async function generateInvoicePdf(invoice: any): Promise<Uint8Array> {
   const footerY = boxTopY - boxHeight - 50;
   page2.drawText('Please use the invoice number as payment reference.', { x: 150, y: footerY, size: 10, font });
   page2.drawText('Thank you for your business!', { x: 210, y: footerY - 20, size: 10, font });
-
-  return await pdfDoc.save();
 }

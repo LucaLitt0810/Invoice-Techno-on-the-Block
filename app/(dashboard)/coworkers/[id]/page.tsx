@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { createClient } from '@/lib/supabase/client';
 import { Company } from '@/types';
 import { COUNTRIES } from '@/lib/utils/helpers';
+import { validateQrIban } from '@/lib/iban';
 
 export default function EditCompanyPage() {
   const params = useParams();
@@ -30,6 +31,7 @@ export default function EditCompanyPage() {
     vat_id: '',
     bank_name: '',
     iban: '',
+    qr_iban: '',
     bic: '',
   });
 
@@ -65,6 +67,7 @@ export default function EditCompanyPage() {
         vat_id: company.vat_id || '',
         bank_name: company.bank_name || '',
         iban: company.iban || '',
+        qr_iban: company.qr_iban || '',
         bic: company.bic || '',
       });
       setLogoUrl(company.logo_url);
@@ -106,6 +109,15 @@ export default function EditCompanyPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (formData.qr_iban) {
+      const result = validateQrIban(formData.qr_iban);
+      if (!result.valid) {
+        toast.error(`Invalid QR-IBAN: ${result.error}`);
+        return;
+      }
+    }
+
     setSaving(true);
 
     try {
@@ -386,6 +398,22 @@ export default function EditCompanyPage() {
                   value={formData.iban}
                   onChange={handleChange}
                 />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="qr_iban" className="label">
+                  QR-IBAN (optional)
+                </label>
+                <input
+                  type="text"
+                  name="qr_iban"
+                  id="qr_iban"
+                  className="input bg-dark-800 border-dark-500 text-white"
+                  value={formData.qr_iban}
+                  onChange={handleChange}
+                  placeholder="CHxx 3xxx xxxx xxxx xxxx x"
+                />
+                <p className="mt-1 text-xs text-gray-500">If empty, the existing payment information page is used.</p>
               </div>
 
               <div>
