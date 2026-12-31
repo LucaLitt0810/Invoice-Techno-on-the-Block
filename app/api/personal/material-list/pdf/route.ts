@@ -9,8 +9,27 @@ export async function GET(request: NextRequest) {
   try {
     const supabase = createClient();
     const { searchParams } = new URL(request.url);
-    const eventName = searchParams.get('event') || 'Event';
-    const eventDate = searchParams.get('date') || new Date().toLocaleDateString('de-DE');
+    const listId = searchParams.get('list');
+    let eventName = searchParams.get('event') || 'Event';
+    let eventDate = searchParams.get('date') || new Date().toLocaleDateString('de-DE');
+    let listEntries: any[] = [];
+
+    if (listId) {
+      const { data: list, error: listError } = await (supabase.from('material_lists') as any)
+        .select('*')
+        .eq('id', listId)
+        .single();
+      if (listError) throw listError;
+
+      const { data: entries, error: entriesError } = await (supabase.from('material_list_entries') as any)
+        .select('*')
+        .eq('list_id', listId);
+      if (entriesError) throw entriesError;
+
+      eventName = list.event_name;
+      eventDate = new Date(`${list.event_date}T12:00:00`).toLocaleDateString('de-DE');
+      listEntries = entries || [];
+    }
 
     const { data: employees, error: empError } = await supabase
       .from('employees')
@@ -49,6 +68,15 @@ export async function GET(request: NextRequest) {
     const headers = ['Name', 'Gegenstaende', 'Unterschrift Ausgabe', 'Unterschrift Abgabe', 'Notizen'];
 
     const matList = (materials || []).map((m: any) => `${m.name} (${m.quantity} ${m.unit})`).join('  |  ');
+    const entriesByEmployee = new Map(listEntries.map((entry) => [entry.employee_id, entry]));
+    const fitText = (text: string, maxWidth: number, size = 7) => {
+      if (font.widthOfTextAtSize(text, size) <= maxWidth) return text;
+      let fitted = text;
+      while (fitted.length > 1 && font.widthOfTextAtSize(`${fitted}...`, size) > maxWidth) {
+        fitted = fitted.slice(0, -1);
+      }
+      return `${fitted}...`;
+    };
 
     let page = pdfDoc.addPage([width, height]);
 
@@ -195,10 +223,13 @@ export async function GET(request: NextRequest) {
       });
 
       // Assigned materials for this employee
+      const savedEntry = entriesByEmployee.get(emp.id);
       const empAssignments = (assignments || []).filter((a: any) => a.employee_id === emp.id && !a.returned_at);
-      const matText = empAssignments.length > 0
-        ? empAssignments.map((a: any) => `${a.material?.name} (${a.quantity})`).join(', ')
-        : '';
+      const matText = listId
+        ? savedEntry?.items || ''
+        : empAssignments.length > 0
+          ? empAssignments.map((a: any) => `${a.material?.name} (${a.quantity})`).join(', ')
+          : '';
 
       if (matText) {
         const maxMatWidth = colWidths[1] - 12;
@@ -235,6 +266,34 @@ export async function GET(request: NextRequest) {
         thickness: 0.5,
         color: rgb(0.5, 0.5, 0.5),
       });
+
+      if (savedEntry?.issue_signature) {
+        p.drawText(fitText(savedEntry.issue_signature, colWidths[2] - 20), {
+          x: margin + colWidths[0] + colWidths[1] + 10,
+          y: sigY + 4,
+          size: 7,
+          font,
+          color: rgb(0.15, 0.15, 0.15),
+        });
+      }
+      if (savedEntry?.return_signature) {
+        p.drawText(fitText(savedEntry.return_signature, colWidths[3] - 20), {
+          x: margin + colWidths[0] + colWidths[1] + colWidths[2] + 10,
+          y: sigY + 4,
+          size: 7,
+          font,
+          color: rgb(0.15, 0.15, 0.15),
+        });
+      }
+      if (savedEntry?.notes) {
+        p.drawText(fitText(savedEntry.notes, colWidths[4] - 12), {
+          x: margin + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + 6,
+          y: py - rowHeight + 10,
+          size: 7,
+          font,
+          color: rgb(0.25, 0.25, 0.25),
+        });
+      }
 
       return py - rowHeight;
     };

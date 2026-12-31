@@ -9,8 +9,27 @@ export async function GET(request: NextRequest) {
   try {
     const supabase = createClient();
     const { searchParams } = new URL(request.url);
-    const eventName = searchParams.get('event') || 'Event';
-    const eventDate = searchParams.get('date') || new Date().toLocaleDateString('de-DE');
+    const listId = searchParams.get('list');
+    let eventName = searchParams.get('event') || 'Event';
+    let eventDate = searchParams.get('date') || new Date().toLocaleDateString('de-DE');
+    let listEntries: any[] = [];
+
+    if (listId) {
+      const { data: list, error: listError } = await (supabase.from('attendance_lists') as any)
+        .select('*')
+        .eq('id', listId)
+        .single();
+      if (listError) throw listError;
+
+      const { data: entries, error: entriesError } = await (supabase.from('attendance_entries') as any)
+        .select('*')
+        .eq('list_id', listId);
+      if (entriesError) throw entriesError;
+
+      eventName = list.event_name;
+      eventDate = new Date(`${list.event_date}T12:00:00`).toLocaleDateString('de-DE');
+      listEntries = entries || [];
+    }
 
     const { data: employees, error } = await supabase
       .from('employees')
@@ -34,6 +53,15 @@ export async function GET(request: NextRequest) {
     const headerHeight = 26;
 
     const headers = ['Name', 'Anwesend', 'Abwesend', 'Bemerkung'];
+    const entriesByEmployee = new Map(listEntries.map((entry) => [entry.employee_id, entry]));
+    const fitText = (text: string, maxWidth: number, size = 8) => {
+      if (font.widthOfTextAtSize(text, size) <= maxWidth) return text;
+      let fitted = text;
+      while (fitted.length > 1 && font.widthOfTextAtSize(`${fitted}...`, size) > maxWidth) {
+        fitted = fitted.slice(0, -1);
+      }
+      return `${fitted}...`;
+    };
 
     let page = pdfDoc.addPage([width, height]);
 
@@ -176,6 +204,33 @@ export async function GET(request: NextRequest) {
         borderWidth: 0.8,
         borderColor: rgb(0.4, 0.4, 0.4),
       });
+
+      const entry = entriesByEmployee.get(emp.id);
+      const drawCheck = (cbX: number) => {
+        p.drawLine({
+          start: { x: cbX + 2, y: cbY + 2 },
+          end: { x: cbX + cbSize - 2, y: cbY + cbSize - 2 },
+          thickness: 1.2,
+          color: rgb(0.1, 0.1, 0.1),
+        });
+        p.drawLine({
+          start: { x: cbX + 2, y: cbY + cbSize - 2 },
+          end: { x: cbX + cbSize - 2, y: cbY + 2 },
+          thickness: 1.2,
+          color: rgb(0.1, 0.1, 0.1),
+        });
+      };
+      if (entry?.status === 'present') drawCheck(cbX1);
+      if (entry?.status === 'absent') drawCheck(cbX2);
+      if (entry?.notes) {
+        p.drawText(fitText(entry.notes, colWidths[3] - 16), {
+          x: margin + colWidths[0] + colWidths[1] + colWidths[2] + 8,
+          y: y - rowHeight + 10,
+          size: 8,
+          font,
+          color: rgb(0.25, 0.25, 0.25),
+        });
+      }
 
       return y - rowHeight;
     };

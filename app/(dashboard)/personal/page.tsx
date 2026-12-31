@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { createClient } from '@/lib/supabase/client';
-import { Employee, Department } from '@/types';
+import { Employee, Department, EventList } from '@/types';
 import { PlusIcon, MagnifyingGlassIcon, TrashIcon, FolderIcon, EnvelopeIcon, PhoneIcon, MapPinIcon, CalendarIcon, ArrowRightIcon, CloudArrowUpIcon, XMarkIcon, ClipboardDocumentListIcon, WrenchScrewdriverIcon, DocumentArrowDownIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 
 export default function PersonalPage() {
@@ -20,6 +20,8 @@ export default function PersonalPage() {
   const [showAttendanceForm, setShowAttendanceForm] = useState(false);
   const [attEvent, setAttEvent] = useState('');
   const [attDate, setAttDate] = useState(new Date().toISOString().split('T')[0]);
+  const [attendanceLists, setAttendanceLists] = useState<EventList[]>([]);
+  const [creatingAttendance, setCreatingAttendance] = useState(false);
   const supabase = createClient();
 
   useEffect(() => {
@@ -43,6 +45,14 @@ export default function PersonalPage() {
 
       if (empError) throw empError;
       setEmployees(emps || []);
+
+      const { data: lists, error: listsError } = await (supabase.from('attendance_lists') as any)
+        .select('*')
+        .order('event_date', { ascending: false })
+        .order('created_at', { ascending: false });
+
+      if (listsError) throw listsError;
+      setAttendanceLists(lists || []);
     } catch (error) {
       console.error('Error fetching personnel:', error);
       toast.error('Failed to load personnel');
@@ -297,6 +307,49 @@ export default function PersonalPage() {
     }
   };
 
+  const handleCreateAttendance = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!attEvent.trim() || !attDate) return;
+
+    setCreatingAttendance(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      const { data, error } = await (supabase.from('attendance_lists') as any)
+        .insert({ event_name: attEvent.trim(), event_date: attDate, created_by: user?.id || null })
+        .select()
+        .single();
+      if (error) throw error;
+
+      setAttendanceLists((prev) => [data, ...prev]);
+      setAttEvent('');
+      setShowAttendanceForm(false);
+      toast.success('Anwesenheitsliste erstellt und unten hinzugefügt');
+    } catch (error: any) {
+      console.error('Error creating attendance list:', error);
+      toast.error(error.message || 'Anwesenheitsliste konnte nicht erstellt werden');
+    } finally {
+      setCreatingAttendance(false);
+    }
+  };
+
+  const downloadBlankAttendance = () => {
+    const event = attEvent.trim() || 'Event';
+    const date = attDate ? new Date(`${attDate}T12:00:00`).toLocaleDateString('de-DE') : new Date().toLocaleDateString('de-DE');
+    window.open(`/api/personal/attendance/pdf?event=${encodeURIComponent(event)}&date=${encodeURIComponent(date)}`, '_blank');
+  };
+
+  const handleDeleteAttendance = async (id: string) => {
+    if (!confirm('Anwesenheitsliste mit allen Einträgen löschen?')) return;
+    try {
+      const { error } = await (supabase.from('attendance_lists') as any).delete().eq('id', id);
+      if (error) throw error;
+      setAttendanceLists((prev) => prev.filter((list) => list.id !== id));
+      toast.success('Anwesenheitsliste gelöscht');
+    } catch (error: any) {
+      toast.error(error.message || 'Fehler beim Löschen');
+    }
+  };
+
   const filteredEmployees = employees.filter((emp) => {
     const matchesSearch =
       emp.first_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -403,39 +456,79 @@ export default function PersonalPage() {
         <div className="card bg-dark-800 border border-white/20">
           <div className="card-body space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium text-white">Anwesenheitsliste generieren</h3>
-              <button onClick={() => setShowAttendanceForm(false)} className="text-gray-400 hover:text-white">
+              <div>
+                <h3 className="text-lg font-medium text-white">Anwesenheitsliste erstellen</h3>
+                <p className="mt-1 text-sm text-gray-400">Alle Mitarbeiter werden automatisch zur digitalen Liste hinzugefügt.</p>
+              </div>
+              <button onClick={() => setShowAttendanceForm(false)} className="text-gray-400 hover:text-white" title="Schliessen">
                 <XMarkIcon className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex flex-wrap items-end gap-3">
+            <form onSubmit={handleCreateAttendance} className="flex flex-wrap items-end gap-3">
               <div>
                 <label className="mb-1 block text-xs text-gray-400">Event Name</label>
                 <input type="text" value={attEvent} onChange={(e) => setAttEvent(e.target.value)}
-                  placeholder="z.B. Outdoor Basel"
+                  placeholder="z.B. Outdoor Basel" required
                   className="input w-64" />
               </div>
               <div>
                 <label className="mb-1 block text-xs text-gray-400">Datum</label>
-                <input type="date" value={attDate} onChange={(e) => setAttDate(e.target.value)}
+                <input type="date" value={attDate} onChange={(e) => setAttDate(e.target.value)} required
                   className="input w-40" />
               </div>
-              <button
-                onClick={() => {
-                  const event = attEvent || 'Event';
-                  const date = attDate ? new Date(attDate).toLocaleDateString('de-DE') : new Date().toLocaleDateString('de-DE');
-                  window.open(`/api/personal/attendance/pdf?event=${encodeURIComponent(event)}&date=${encodeURIComponent(date)}`, '_blank');
-                  setShowAttendanceForm(false);
-                }}
-                className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider"
-              >
-                <DocumentArrowDownIcon className="mr-2 h-5 w-5" />
-                PDF herunterladen
+              <button type="submit" disabled={creatingAttendance}
+                className="inline-flex items-center px-4 py-2 border border-white bg-white text-black hover:bg-transparent hover:text-white transition-colors text-sm font-medium uppercase tracking-wider disabled:opacity-50">
+                <PlusIcon className="mr-2 h-5 w-5" />
+                {creatingAttendance ? 'Wird erstellt...' : 'Digitale Liste erstellen'}
               </button>
-            </div>
+              <button type="button" onClick={downloadBlankAttendance}
+                className="inline-flex items-center px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors text-sm font-medium uppercase tracking-wider">
+                <DocumentArrowDownIcon className="mr-2 h-5 w-5" />
+                Leere PDF
+              </button>
+            </form>
           </div>
         </div>
       )}
+
+      <section className="card bg-dark-800 border-dark-500">
+        <div className="card-header flex items-center justify-between">
+          <div>
+            <h3 className="text-lg font-medium text-white">Anwesenheitslisten</h3>
+            <p className="mt-1 text-sm text-gray-400">Angelegte Listen öffnen, ausfüllen und als PDF exportieren.</p>
+          </div>
+          <span className="text-sm text-gray-500">{attendanceLists.length}</span>
+        </div>
+        {attendanceLists.length === 0 ? (
+          <div className="p-8 text-center text-sm text-gray-500">Noch keine Anwesenheitsliste angelegt.</div>
+        ) : (
+          <div className="divide-y divide-white/[0.06]">
+            {attendanceLists.map((list) => (
+              <div key={list.id} className="flex flex-wrap items-center gap-3 px-6 py-4 hover:bg-white/[0.02]">
+                <div className="min-w-0 flex-1">
+                  <Link href={`/personal/attendance/${list.id}`} className="font-medium text-white hover:underline">
+                    {list.event_name}
+                  </Link>
+                  <p className="mt-1 text-sm text-gray-400">
+                    {new Date(`${list.event_date}T12:00:00`).toLocaleDateString('de-DE')}
+                  </p>
+                </div>
+                <Link href={`/personal/attendance/${list.id}`}
+                  className="px-4 py-2 border border-white/30 text-sm text-white hover:bg-white hover:text-black transition-colors">
+                  Öffnen
+                </Link>
+                <a href={`/api/personal/attendance/pdf?list=${list.id}`} target="_blank" rel="noreferrer"
+                  className="p-2 text-gray-400 hover:text-white" title="PDF herunterladen">
+                  <DocumentArrowDownIcon className="h-5 w-5" />
+                </a>
+                <button onClick={() => handleDeleteAttendance(list.id)} className="p-2 text-gray-600 hover:text-red-400" title="Liste löschen">
+                  <TrashIcon className="h-5 w-5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Search */}
       <div className="relative max-w-md">

@@ -363,6 +363,39 @@ export type MaterialAssignment = {
   employee?: Employee;
 };
 
+export type EventList = {
+  id: string;
+  event_name: string;
+  event_date: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type AttendanceStatus = 'unmarked' | 'present' | 'absent';
+
+export type AttendanceEntry = {
+  id: string;
+  list_id: string;
+  employee_id: string;
+  status: AttendanceStatus;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type MaterialListEntry = {
+  id: string;
+  list_id: string;
+  employee_id: string;
+  items: string;
+  issue_signature: string | null;
+  return_signature: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 export type MeetingStatus = 'planned' | 'in_progress' | 'completed' | 'cancelled';
 
 export const MEETING_STATUS_OPTIONS = [
